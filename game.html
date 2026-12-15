@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secret Wars - The Arena</title>
   <link rel="stylesheet" href="style.css">
-
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -24,7 +24,9 @@
       <div>
         <p class="eyebrow">BATTLEWORLD CHAMPIONSHIP</p>
         <h1>THE <span>ARENA</span></h1>
-        <p class="welcome-player" id="welcomePlayer">WELCOME, CHAMPION</p>
+        <p class="welcome-player" id="welcomePlayer">
+          WELCOME, CHAMPION
+        </p>
       </div>
 
       <div class="scoreboard">
@@ -116,8 +118,10 @@
     </div>
 
     <div class="utility-controls">
-      <button id="nextRoundBtn">NEXT ROUND</button>
-      <button id="resetBtn">RESTART CHAMPIONSHIP</button>
+      <button id="nextRoundBtn" type="button">NEXT ROUND</button>
+      <button id="resetBtn" type="button">
+        RESTART CHAMPIONSHIP
+      </button>
     </div>
 
   </main>
@@ -127,11 +131,11 @@
       <p class="eyebrow">BATTLEWORLD CHAMPIONSHIP</p>
       <h2 id="popupTitle">VICTORY!</h2>
       <p id="popupMessage">THE BATTLE IS OVER.</p>
-      <button id="popupButton">CONTINUE</button>
+      <button id="popupButton" type="button">CONTINUE</button>
     </div>
   </div>
 
 </div>
-  <script src="script.js" defer></script>
+
 </body>
 </html>
