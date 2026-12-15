@@ -6,168 +6,155 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secret Wars - Battleworld</title>
   <link rel="stylesheet" href="menu.css">
-  <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<div class="comic-background"></div>
+  <div class="comic-background"></div>
 
-<header class="menu-header">
-  <div class="mini-logo">THE ULTIMATE COMIC BATTLE</div>
-  <h1>SECRET <span>WARS</span></h1>
-  <p class="header-subtitle">THE BATTLE FOR BATTLEWORLD</p>
-</header>
+  <header class="menu-header">
+    <div class="mini-logo">MARVEL-STYLE COMIC GAME</div>
+    <h1>SECRET <span>WARS</span></h1>
+    <p class="header-subtitle">THE BATTLE FOR BATTLEWORLD</p>
+  </header>
 
-<main class="menu-container">
+  <main class="menu-container">
 
-  <section class="comic-panel introduction">
-    <div class="panel-label">ISSUE #001</div>
-    <h2>THREE CHAMPIONS. ONE WORLD.</h2>
-    <p>
-      Battleworld is under threat. Three powerful champions enter
-      the arena. Choose your fighter, face a randomly selected
-      opponent and fight for the championship!
-    </p>
+    <section class="comic-panel introduction">
+      <div class="panel-label">ISSUE #001</div>
+      <h2>THREE CHAMPIONS. ONE WORLD.</h2>
 
-    <button class="ready-button" id="readyButton" type="button">
-      READY TO PLAY!
-    </button>
+      <p>
+        Battleworld is under threat. Three powerful champions
+        enter the arena to decide who deserves to rule.
+        Choose your fighter and battle for the championship!
+      </p>
 
-    <div class="comic-sound">POW! BOOM! CLASH!</div>
-  </section>
+      <a href="#registration" class="ready-button">
+        READY TO PLAY!
+      </a>
+    </section>
 
-  <section class="comic-panel rules-panel">
-    <div class="panel-label">THE RULES</div>
-    <h2>HOW TO PLAY</h2>
+    <section class="comic-panel rules-panel">
+      <div class="panel-label">THE RULES</div>
+      <h2>HOW TO PLAY</h2>
 
-    <div class="rules-grid">
-      <div class="rule">
-        <span>01</span>
-        <p>Enter your name.</p>
+      <div class="rules-grid">
+        <div class="rule">
+          <span>01</span>
+          <p>Enter your name.</p>
+        </div>
+
+        <div class="rule">
+          <span>02</span>
+          <p>Choose Captain America, Iron Man or Thanos.</p>
+        </div>
+
+        <div class="rule">
+          <span>03</span>
+          <p>The computer randomly chooses an opponent.</p>
+        </div>
+
+        <div class="rule">
+          <span>04</span>
+          <p>Watch the automatic battle and score 3 points first!</p>
+        </div>
       </div>
-      <div class="rule">
-        <span>02</span>
-        <p>Choose your champion.</p>
+    </section>
+
+    <section class="comic-panel champions-panel">
+      <div class="panel-label">KNOW YOUR CHAMPIONS</div>
+      <h2>WHO HAS THE ADVANTAGE?</h2>
+
+      <div class="champion-list">
+
+        <article class="champion-info captain-info">
+          <div class="champion-number">01</div>
+          <div>
+            <h3>CAPTAIN AMERICA</h3>
+            <p>Leadership, strategy and determination give him the edge over Iron Man.</p>
+            <strong>BEATS IRON MAN</strong>
+          </div>
+        </article>
+
+        <article class="champion-info iron-info">
+          <div class="champion-number">02</div>
+          <div>
+            <h3>IRON MAN</h3>
+            <p>Advanced technology and powerful armor give him the edge over Thanos.</p>
+            <strong>BEATS THANOS</strong>
+          </div>
+        </article>
+
+        <article class="champion-info thanos-info">
+          <div class="champion-number">03</div>
+          <div>
+            <h3>THANOS</h3>
+            <p>Incredible strength and cosmic power give him the edge over Captain America.</p>
+            <strong>BEATS CAPTAIN AMERICA</strong>
+          </div>
+        </article>
+
       </div>
-      <div class="rule">
-        <span>03</span>
-        <p>The computer randomly chooses an opponent.</p>
-      </div>
-      <div class="rule">
-        <span>04</span>
-        <p>Watch the automatic battle. First to 3 wins!</p>
-      </div>
+
+      <p class="draw-note">SAME CHARACTER VS SAME CHARACTER = DRAW!</p>
+    </section>
+
+    <footer>
+      SECRET WARS // BATTLEWORLD CHAMPIONSHIP
+    </footer>
+
+  </main>
+
+  <!-- VISUAL NAME AND FIGHTER SELECTION -->
+  <section class="selection-section" id="registration">
+    <div class="selection-box">
+      <p class="modal-label">BATTLEWORLD REGISTRATION</p>
+      <h2>WHO ARE YOU, CHAMPION?</h2>
+      <p>Enter your name before entering the arena.</p>
+
+      <form action="game.html" method="get">
+        <input
+          type="text"
+          name="playerName"
+          maxlength="20"
+          placeholder="ENTER YOUR NAME"
+          required
+        >
+
+        <h2>SELECT YOUR FIGHTER</h2>
+
+        <div class="character-choices">
+
+          <label class="choose-character">
+            <input type="radio" name="character" value="CA" required>
+            <img src="images/CA.png" alt="Captain America">
+            <h3>CAPTAIN AMERICA</h3>
+            <span>THE FIRST AVENGER</span>
+          </label>
+
+          <label class="choose-character">
+            <input type="radio" name="character" value="Iron Man">
+            <img src="images/Iron_Man.png" alt="Iron Man">
+            <h3>IRON MAN</h3>
+            <span>THE ARMORED AVENGER</span>
+          </label>
+
+          <label class="choose-character">
+            <input type="radio" name="character" value="Thanos">
+            <img src="images/Thanos.png" alt="Thanos">
+            <h3>THANOS</h3>
+            <span>THE MAD TITAN</span>
+          </label>
+
+        </div>
+
+        <button class="ready-button" type="submit">
+          ENTER THE BATTLE ARENA
+        </button>
+      </form>
     </div>
   </section>
-
-  <section class="comic-panel champions-panel">
-    <div class="panel-label">KNOW YOUR CHAMPIONS</div>
-    <h2>WHO HAS THE ADVANTAGE?</h2>
-
-    <div class="champion-list">
-
-      <article class="champion-info captain-info">
-        <div class="champion-number">01</div>
-        <div>
-          <h3>CAPTAIN AMERICA</h3>
-          <p>Leadership, strategy and determination.</p>
-          <strong>BEATS IRON MAN</strong>
-        </div>
-      </article>
-
-      <article class="champion-info iron-info">
-        <div class="champion-number">02</div>
-        <div>
-          <h3>IRON MAN</h3>
-          <p>Advanced technology and powerful armor.</p>
-          <strong>BEATS THANOS</strong>
-        </div>
-      </article>
-
-      <article class="champion-info thanos-info">
-        <div class="champion-number">03</div>
-        <div>
-          <h3>THANOS</h3>
-          <p>Incredible strength and cosmic power.</p>
-          <strong>BEATS CAPTAIN AMERICA</strong>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="draw-note">SAME CHARACTER VS SAME CHARACTER = DRAW!</p>
-  </section>
-
-  <footer>
-    SECRET WARS // BATTLEWORLD CHAMPIONSHIP
-  </footer>
-
-</main>
-
-<!-- PLAYER NAME POPUP -->
-<div class="modal" id="nameModal">
-  <div class="modal-box">
-
-    <p class="modal-label">BATTLEWORLD REGISTRATION</p>
-    <h2>WHO ARE YOU, CHAMPION?</h2>
-    <p>Enter your name before entering the arena.</p>
-
-    <input
-      id="playerNameInput"
-      type="text"
-      maxlength="20"
-      placeholder="ENTER YOUR NAME"
-    >
-
-    <button id="nameContinue" type="button">
-      CONTINUE →
-    </button>
-
-    <button class="cancel-button" id="nameCancel" type="button">
-      GO BACK
-    </button>
-
-  </div>
-</div>
-
-<!-- FIGHTER SELECTION POPUP -->
-<div class="modal" id="characterModal">
-  <div class="character-modal-box">
-
-    <p class="modal-label">CHOOSE YOUR DESTINY</p>
-    <h2>SELECT YOUR FIGHTER</h2>
-
-    <div class="character-choices">
-
-      <button class="choose-character"
-              type="button" data-character="CA">
-        <img src="images/CA.png" alt="Captain America">
-        <h3>CAPTAIN AMERICA</h3>
-        <span>THE FIRST AVENGER</span>
-      </button>
-
-      <button class="choose-character"
-              type="button" data-character="Iron Man">
-        <img src="images/Iron_Man.png" alt="Iron Man">
-        <h3>IRON MAN</h3>
-        <span>THE ARMORED AVENGER</span>
-      </button>
-
-      <button class="choose-character"
-              type="button" data-character="Thanos">
-        <img src="images/Thanos.png" alt="Thanos">
-        <h3>THANOS</h3>
-        <span>THE MAD TITAN</span>
-      </button>
-
-    </div>
-
-    <button class="cancel-button" id="characterCancel" type="button">
-      GO BACK
-    </button>
-
-  </div>
-</div>
 
 </body>
 </html>
