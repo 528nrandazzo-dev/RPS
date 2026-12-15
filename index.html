@@ -1,31 +1,41 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a12">
 
     <title>Avengers Battle | Main Menu</title>
 
     <link rel="stylesheet" href="./menu.css">
-
 </head>
 
 <body>
 
+    <!-- BACKGROUND EFFECTS -->
+
     <div class="background-glow"></div>
+    <div class="background-grid"></div>
+    <div class="background-stars"></div>
+
 
     <!-- NAVIGATION -->
 
     <header class="navbar">
 
-        <div class="logo">
+        <a href="#" class="logo">
             MARVEL <span>BATTLE</span>
-        </div>
+        </a>
 
         <div class="nav-label">
             THE SUPERHERO SHOWDOWN
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            BATTLEWORLD ONLINE
         </div>
 
     </header>
@@ -37,33 +47,80 @@
 
         <section class="hero">
 
-            <div class="comic-label">
-                THE ULTIMATE BATTLE BEGINS
+            <div class="hero-decoration hero-decoration-left">
+                ✦
             </div>
 
-            <h1>
-                AVENGERS<br>
-                <span>BATTLE</span>
-            </h1>
+            <div class="hero-decoration hero-decoration-right">
+                ✦
+            </div>
 
-            <p class="hero-subtitle">
-                THREE HEROES. THREE POWERS. ONE CHAMPION.
-            </p>
+            <div class="hero-content">
 
-            <p class="hero-description">
-                Choose your fighter and enter the ultimate
-                Rock Paper Scissors superhero showdown!
-            </p>
+                <div class="comic-label">
+                    THE ULTIMATE BATTLE BEGINS
+                </div>
 
-            <div class="main-buttons">
+                <h1>
+                    AVENGERS<br>
+                    <span>BATTLE</span>
+                </h1>
 
-                <a href="#howToPlayModal" class="btn btn-blue">
-                    HOW TO PLAY
-                </a>
+                <div class="hero-divider"></div>
 
-                <a href="game.html" class="btn btn-red">
-                    READY TO PLAY ➜
-                </a>
+                <p class="hero-subtitle">
+                    THREE HEROES. THREE POWERS. ONE CHAMPION.
+                </p>
+
+                <p class="hero-description">
+                    Choose your fighter and enter the ultimate
+                    Rock Paper Scissors superhero showdown!
+                    Every decision could change the fate of the universe.
+                </p>
+
+                <div class="main-buttons">
+
+                    <a href="#howToPlayModal" class="btn btn-blue">
+                        HOW TO PLAY
+                    </a>
+
+                    <a href="game.html" class="btn btn-red">
+                        READY TO PLAY <span>➜</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div class="hero-stat">
+                        <strong>03</strong>
+                        <span>FIGHTERS</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>01</strong>
+                        <span>CHAMPION</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>∞</strong>
+                        <span>POSSIBILITIES</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-side-decoration">
+
+                <div class="hero-circle circle-one"></div>
+                <div class="hero-circle circle-two"></div>
+                <div class="hero-cross">✦</div>
+                <div class="hero-number">001</div>
 
             </div>
 
@@ -76,7 +133,7 @@
 
         <!-- BATTLE SYSTEM -->
 
-        <section class="battle-section">
+        <section class="battle-section" id="battleSystem">
 
             <div class="section-heading">
 
@@ -85,7 +142,8 @@
                 <h2>WHO BEATS WHO?</h2>
 
                 <p>
-                    Every hero has a rival. Learn the battle cycle.
+                    Every hero has a rival. Learn the battle cycle
+                    before entering the arena.
                 </p>
 
             </div>
@@ -95,71 +153,98 @@
 
                 <!-- CAPTAIN AMERICA -->
 
-                <div class="fighter-card captain">
+                <article class="fighter-card captain">
 
                     <div class="fighter-number">01</div>
+
+                    <div class="card-top-label">
+                        THE AVENGER
+                    </div>
 
                     <div class="fighter-symbol">🛡️</div>
 
                     <h3>CAPTAIN AMERICA</h3>
 
-                    <p>DEFEATS</p>
+                    <p class="defeats-label">DEFEATS</p>
 
                     <div class="defeats">
                         IRON MAN
+                    </div>
+
+                    <div class="card-description">
+                        The First Avenger stands for courage,
+                        loyalty, and never giving up.
                     </div>
 
                     <div class="card-bottom">
                         THE FIRST AVENGER
                     </div>
 
-                </div>
+                </article>
 
 
                 <!-- IRON MAN -->
 
-                <div class="fighter-card ironman">
+                <article class="fighter-card ironman">
 
                     <div class="fighter-number">02</div>
+
+                    <div class="card-top-label">
+                        THE GENIUS
+                    </div>
 
                     <div class="fighter-symbol">⚡</div>
 
                     <h3>IRON MAN</h3>
 
-                    <p>DEFEATS</p>
+                    <p class="defeats-label">DEFEATS</p>
 
                     <div class="defeats">
                         THANOS
+                    </div>
+
+                    <div class="card-description">
+                        Genius, billionaire, inventor.
+                        Technology is his greatest weapon.
                     </div>
 
                     <div class="card-bottom">
                         GENIUS. BILLIONAIRE. HERO.
                     </div>
 
-                </div>
+                </article>
 
 
                 <!-- THANOS -->
 
-                <div class="fighter-card thanos">
+                <article class="fighter-card thanos">
 
                     <div class="fighter-number">03</div>
+
+                    <div class="card-top-label">
+                        THE TITAN
+                    </div>
 
                     <div class="fighter-symbol">💜</div>
 
                     <h3>THANOS</h3>
 
-                    <p>DEFEATS</p>
+                    <p class="defeats-label">DEFEATS</p>
 
                     <div class="defeats">
                         CAPTAIN AMERICA
+                    </div>
+
+                    <div class="card-description">
+                        The Mad Titan believes the universe
+                        must be balanced.
                     </div>
 
                     <div class="card-bottom">
                         THE MAD TITAN
                     </div>
 
-                </div>
+                </article>
 
             </div>
 
@@ -168,19 +253,110 @@
 
             <div class="battle-rule">
 
-                <span>CAPTAIN AMERICA</span>
+                <div class="rule-heading">
+                    THE BATTLE CYCLE
+                </div>
 
-                <span class="cycle-arrow">➜</span>
+                <div class="cycle-content">
 
-                <span>IRON MAN</span>
+                    <span>CAPTAIN AMERICA</span>
 
-                <span class="cycle-arrow">➜</span>
+                    <span class="cycle-arrow">➜</span>
 
-                <span>THANOS</span>
+                    <span>IRON MAN</span>
 
-                <span class="cycle-arrow">➜</span>
+                    <span class="cycle-arrow">➜</span>
 
-                <span>CAPTAIN AMERICA</span>
+                    <span>THANOS</span>
+
+                    <span class="cycle-arrow">➜</span>
+
+                    <span>CAPTAIN AMERICA</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMIC BOOK SECTION -->
+
+        <section class="comic-section">
+
+            <div class="section-heading">
+
+                <span>02 / THE STORY</span>
+
+                <h2>EVERY BATTLE HAS A STORY</h2>
+
+                <p>
+                    Three legendary rivalries. One unusual battle system.
+                </p>
+
+            </div>
+
+
+            <div class="comic-grid">
+
+                <article class="comic-panel comic-panel-blue">
+
+                    <div class="comic-panel-number">PANEL 01</div>
+
+                    <div class="comic-panel-art">🛡️</div>
+
+                    <div class="comic-burst">CLASH!</div>
+
+                    <div class="comic-panel-text">
+                        <h3>THE CIVIL WAR</h3>
+
+                        <p>
+                            Captain America and Iron Man find
+                            themselves on opposite sides.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="comic-panel comic-panel-red">
+
+                    <div class="comic-panel-number">PANEL 02</div>
+
+                    <div class="comic-panel-art">⚡</div>
+
+                    <div class="comic-burst">BOOM!</div>
+
+                    <div class="comic-panel-text">
+                        <h3>THE FINAL STAND</h3>
+
+                        <p>
+                            Iron Man faces the Mad Titan in
+                            a battle that changes everything.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="comic-panel comic-panel-purple">
+
+                    <div class="comic-panel-number">PANEL 03</div>
+
+                    <div class="comic-panel-art">💜</div>
+
+                    <div class="comic-burst">SMASH!</div>
+
+                    <div class="comic-panel-text">
+                        <h3>THE MAD TITAN</h3>
+
+                        <p>
+                            Thanos faces Earth's heroes
+                            in the ultimate showdown.
+                        </p>
+                    </div>
+
+                </article>
 
             </div>
 
@@ -191,30 +367,35 @@
 
         <section class="final-section">
 
+            <div class="final-decoration">✦</div>
+
             <div class="comic-label">
                 YOUR DESTINY AWAITS
             </div>
 
             <h2>
-                ARE YOU READY, AVENGER?
+                ARE YOU READY,<br>
+                <span>AVENGER?</span>
             </h2>
 
             <p>
                 Enter the arena and prove you are the ultimate champion.
             </p>
 
-            <a href="game.html" class="btn btn-red">
+            <a href="game.html" class="btn btn-red final-button">
                 ENTER THE BATTLE ➜
             </a>
+
+            <div class="final-stamp">
+                CHOOSE YOUR HERO
+            </div>
 
         </section>
 
     </main>
 
 
-    <!-- ================================= -->
-    <!-- HOW TO PLAY POPUP                -->
-    <!-- ================================= -->
+    <!-- HOW TO PLAY POPUP -->
 
     <div class="modal-overlay" id="howToPlayModal">
 
@@ -227,205 +408,206 @@
             </a>
 
 
-            <div class="comic-label">
-                BATTLE INSTRUCTIONS
+            <div class="modal-content">
+
+                <div class="comic-label">
+                    BATTLE INSTRUCTIONS
+                </div>
+
+                <h2>HOW TO PLAY</h2>
+
+                <p class="modal-intro">
+                    Welcome to Avengers Battle!
+
+                    Three fighters. Three matchups.
+                    Learn the battle rules inspired by
+                    some of the biggest moments in the
+                    Marvel Cinematic Universe.
+                </p>
+
+
+                <!-- CAPTAIN AMERICA RULE -->
+
+                <div class="rule-row">
+
+                    <div class="rule-icon cap-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+
+                        <h3>CAPTAIN AMERICA DEFEATS IRON MAN</h3>
+
+                        <p>
+                            Inspired by Captain America: Civil War,
+                            Steve Rogers and Tony Stark become enemies
+                            after their different beliefs about the
+                            Avengers lead to a major confrontation.
+                            Their disagreement eventually turns into
+                            an intense battle between the two heroes.
+                            In their final fight, Captain America
+                            manages to defeat Iron Man.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- IRON MAN RULE -->
+
+                <div class="rule-row">
+
+                    <div class="rule-icon iron-icon">
+                        ⚡
+                    </div>
+
+                    <div>
+
+                        <h3>IRON MAN DEFEATS THANOS</h3>
+
+                        <p>
+                            Inspired by Avengers: Endgame, Tony Stark
+                            faces Thanos during the final battle to
+                            save the universe. When Thanos attempts
+                            to use the Infinity Stones, Iron Man
+                            takes them for himself and performs the
+                            final snap. This defeats Thanos and his
+                            army, but comes at the ultimate cost
+                            for Tony Stark.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- THANOS RULE -->
+
+                <div class="rule-row">
+
+                    <div class="rule-icon thanos-icon">
+                        💜
+                    </div>
+
+                    <div>
+
+                        <h3>THANOS DEFEATS CAPTAIN AMERICA</h3>
+
+                        <p>
+                            Inspired by Avengers: Endgame, Captain
+                            America stands against Thanos during
+                            the final battle. Even when faced with
+                            overwhelming odds, Steve Rogers refuses
+                            to give up and continues fighting to
+                            protect the universe. However, Thanos
+                            ultimately proves too powerful during
+                            their confrontation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DRAW RULE -->
+
+                <div class="draw-rule">
+
+                    <strong>DRAW RULE:</strong>
+
+                    If both players choose the same character,
+                    nobody wins that round.
+
+                </div>
+
+
+                <!-- FIGHT ARCHIVE -->
+
+                <div class="popup-video-section">
+
+                    <div class="popup-video-heading">
+
+                        <span>02 / FIGHT ARCHIVE</span>
+
+                        <h3>WATCH THE BATTLES</h3>
+
+                        <p>
+                            Watch the three legendary matchups.
+                        </p>
+
+                    </div>
+
+
+                    <!-- VIDEO 1 -->
+
+                    <div class="popup-video-card">
+
+                        <h4>
+                            FIGHT 01 — CAPTAIN AMERICA VS IRON MAN
+                        </h4>
+
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/3Esr1y2ZXIg"
+                            title="Captain America vs Iron Man"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+
+                    <!-- VIDEO 2 -->
+
+                    <div class="popup-video-card">
+
+                        <h4>
+                            FIGHT 02 — CAPTAIN AMERICA VS THANOS
+                        </h4>
+
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/lQLTQiFktLg"
+                            title="Captain America vs Thanos"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+
+                    <!-- VIDEO 3 -->
+
+                    <div class="popup-video-card">
+
+                        <h4>
+                            FIGHT 03 — IRON MAN VS THANOS
+                        </h4>
+
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/TWB31WFomz4?start=23"
+                            title="Iron Man vs Thanos"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAY BUTTON -->
+
+                <a href="game.html" class="btn btn-red modal-play">
+                    GOT IT! LET'S PLAY ➜
+                </a>
+
             </div>
-
-            <h2>HOW TO PLAY</h2>
-
-            <p class="modal-intro">
-                Welcome to Avengers Battle!
-
-                Three fighters. Three matchups.
-                Learn the battle rules inspired by
-                some of the biggest moments in the
-                Marvel Cinematic Universe.
-            </p>
-
-
-            <!-- CAPTAIN AMERICA RULE -->
-
-            <div class="rule-row">
-
-                <div class="rule-icon cap-icon">
-                    🛡️
-                </div>
-
-                <div>
-
-                    <h3>CAPTAIN AMERICA DEFEATS IRON MAN</h3>
-
-                    <p>
-                        Inspired by Captain America: Civil War,
-                        Steve Rogers and Tony Stark become enemies
-                        after their different beliefs about the
-                        Avengers lead to a major confrontation.
-                        Their disagreement eventually turns into
-                        an intense battle between the two heroes.
-                        In their final fight, Captain America
-                        manages to defeat Iron Man.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- IRON MAN RULE -->
-
-            <div class="rule-row">
-
-                <div class="rule-icon iron-icon">
-                    ⚡
-                </div>
-
-                <div>
-
-                    <h3>IRON MAN DEFEATS THANOS</h3>
-
-                    <p>
-                        Inspired by Avengers: Endgame, Tony Stark
-                        faces Thanos during the final battle to
-                        save the universe. When Thanos attempts
-                        to use the Infinity Stones, Iron Man
-                        takes them for himself and performs the
-                        final snap. This defeats Thanos and his
-                        army, but comes at the ultimate cost
-                        for Tony Stark.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- THANOS RULE -->
-
-            <div class="rule-row">
-
-                <div class="rule-icon thanos-icon">
-                    💜
-                </div>
-
-                <div>
-
-                    <h3>THANOS DEFEATS CAPTAIN AMERICA</h3>
-
-                    <p>
-                        Inspired by Avengers: Endgame, Captain
-                        America stands against Thanos during
-                        the final battle. Even when faced with
-                        overwhelming odds, Steve Rogers refuses
-                        to give up and continues fighting to
-                        protect the universe. However, Thanos
-                        ultimately proves too powerful during
-                        their confrontation.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- DRAW RULE -->
-
-            <div class="draw-rule">
-
-                <strong>DRAW RULE:</strong>
-
-                If both players choose the same character,
-                nobody wins that round.
-
-            </div>
-
-
-            <!-- ================================= -->
-            <!-- FIGHT ARCHIVE                     -->
-            <!-- ================================= -->
-
-            <div class="popup-video-section">
-
-                <div class="popup-video-heading">
-
-                    <span>02 / FIGHT ARCHIVE</span>
-
-                    <h3>WATCH THE BATTLES</h3>
-
-                    <p>
-                        Watch the three legendary matchups.
-                    </p>
-
-                </div>
-
-
-                <!-- VIDEO 1: CAPTAIN AMERICA VS IRON MAN -->
-
-                <div class="popup-video-card">
-
-                    <h4>
-                        FIGHT 01 — CAPTAIN AMERICA VS IRON MAN
-                    </h4>
-
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/3Esr1y2ZXIg"
-                        title="Captain America vs Iron Man"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
-
-                </div>
-
-
-                <!-- VIDEO 2: CAPTAIN AMERICA VS THANOS -->
-
-                <div class="popup-video-card">
-
-                    <h4>
-                        FIGHT 02 — CAPTAIN AMERICA VS THANOS
-                    </h4>
-
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/lQLTQiFktLg"
-                        title="Captain America vs Thanos"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
-
-                </div>
-
-
-                <!-- VIDEO 3: IRON MAN VS THANOS -->
-                <!-- Starts at 23 seconds -->
-
-                <div class="popup-video-card">
-
-                    <h4>
-                        FIGHT 03 — IRON MAN VS THANOS
-                    </h4>
-
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/TWB31WFomz4?start=23"
-                        title="Iron Man vs Thanos"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
-
-                </div>
-
-            </div>
-
-
-            <!-- PLAY BUTTON -->
-
-            <a href="game.html" class="btn btn-red modal-play">
-                GOT IT! LET'S PLAY ➜
-            </a>
 
         </div>
 
@@ -436,14 +618,21 @@
 
     <footer>
 
+        <div class="footer-logo">
+            MARVEL <span>BATTLE</span>
+        </div>
+
         <p>
             AVENGERS BATTLE &copy; 2026 |
             CHOOSE YOUR HERO.
         </p>
+
+        <a href="#top" class="footer-top">
+            BACK TO TOP ↑
+        </a>
 
     </footer>
 
 
 </body>
 </html>
-```
