@@ -1,229 +1,343 @@
+const characters = {
+  "CA": {
+    name: "CAPTAIN AMERICA",
+    selection: "images/CA.png",
+    battle: "images/CA_battle.png"
+  },
+  "Iron Man": {
+    name: "IRON MAN",
+    selection: "images/Iron_Man.png",
+    battle: "images/Iron_Man_battle.png"
+  },
+  "Thanos": {
+    name: "THANOS",
+    selection: "images/Thanos.png",
+    battle: "images/Thanos_battle.png"
+  }
+};
 
-// GET PLAYER NAME
-let playerName = prompt("What Is Your Name?");
+const selectionScreen = document.getElementById("selectionScreen");
+const battleScreen = document.getElementById("battleScreen");
+const battleArena = document.getElementById("battleArena");
 
-if (playerName === null || playerName.trim() === "") {
-    playerName = "Spoiled little kid";
-}
+const playerImg = document.getElementById("playerImg");
+const computerImg = document.getElementById("computerImg");
 
-let normalizedName = playerName.trim().toLowerCase();
+const playerName = document.getElementById("playerName");
+const computerName = document.getElementById("computerName");
 
-// UPDATE GREETING
-document.getElementById("greeting").textContent =
-    "WELCOME, " + playerName + "!";
+const playerScoreDisplay = document.getElementById("playerScore");
+const computerScoreDisplay = document.getElementById("computerScore");
 
-document.getElementById("playerLabel").textContent = playerName;
+const roundMessage = document.getElementById("roundMessage");
+const impactText = document.getElementById("impactText");
 
-document.querySelector(".player-side .fighter-name").textContent =
-    playerName;
+const resultPopup = document.getElementById("resultPopup");
+const popupTitle = document.getElementById("popupTitle");
+const popupMessage = document.getElementById("popupMessage");
+const popupButton = document.getElementById("popupButton");
 
-// UNLOCK DOCTOR DOOM
-document.getElementById("doomBtn").hidden =
-    normalizedName !== "doctor doom";
+const moveButtons = document.querySelectorAll(".move-button");
+const characterButtons = document.querySelectorAll(".character-card");
 
-// GAME VARIABLES
+let playerCharacter = null;
+let computerCharacter = null;
+
 let playerWins = 0;
 let computerWins = 0;
-let gameOver = false;
+
 let animationLocked = false;
-let animationTimer;
+let animationTimer = null;
+let gameOver = false;
 
-const buttons = document.querySelectorAll(
-    "#CAbtn, #IMbtn, #THbtn, #doomBtn"
-);
+// PICK A CHARACTER
 
-const playerImage = document.getElementById("playerImg");
-const computerImage = document.getElementById("computerImg");
-const arena = document.getElementById("battleArena");
+characterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const chosenCharacter = button.dataset.character;
+    startBattle(chosenCharacter);
+  });
+});
 
-// COMPUTER RANDOM CHOICE
-function getComputerChoice() {
-    let choices = ["CA", "Iron Man", "Thanos"];
+// START A BATTLE
 
-    return choices[Math.floor(Math.random() * choices.length)];
+function startBattle(chosenCharacter) {
+  if (gameOver) return;
+
+  playerCharacter = chosenCharacter;
+
+  const possibleOpponents = Object.keys(characters)
+    .filter(name => name !== playerCharacter);
+
+  computerCharacter =
+    possibleOpponents[
+      Math.floor(Math.random() * possibleOpponents.length)
+    ];
+
+  const player = characters[playerCharacter];
+  const computer = characters[computerCharacter];
+
+  playerImg.src = player.battle;
+  computerImg.src = computer.battle;
+
+  playerImg.alt = player.name;
+  computerImg.alt = computer.name;
+
+  playerName.textContent = player.name;
+  computerName.textContent = computer.name;
+
+  selectionScreen.classList.add("hidden");
+  battleScreen.classList.remove("hidden");
+
+  resultPopup.classList.add("hidden");
+
+  roundMessage.textContent = "CHOOSE YOUR ATTACK";
+
+  updateScore();
 }
 
-// DETERMINE WINNER
-function determineWinner(playerChoice, computerChoice) {
+// PLAY ROCK PAPER SCISSORS
 
-    if (playerChoice === "Doctor Doom") {
-        return "player";
-    }
+moveButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    if (animationLocked || gameOver) return;
 
-    if (playerChoice === computerChoice) {
-        return "tie";
-    }
+    const playerMove = button.dataset.move;
 
-    if (
-        (playerChoice === "CA" && computerChoice === "Iron Man") ||
-        (playerChoice === "Iron Man" && computerChoice === "Thanos") ||
-        (playerChoice === "Thanos" && computerChoice === "CA")
-    ) {
-        return "player";
-    }
+    playRound(playerMove);
+  });
+});
 
-    return "computer";
+function playRound(playerMove) {
+  animationLocked = true;
+  setButtonsDisabled(true);
+
+  const moves = ["rock", "paper", "scissors"];
+
+  const computerMove =
+    moves[Math.floor(Math.random() * moves.length)];
+
+  let result = "tie";
+
+  if (playerMove === computerMove) {
+    result = "tie";
+  } else if (
+    (playerMove === "rock" && computerMove === "scissors") ||
+    (playerMove === "paper" && computerMove === "rock") ||
+    (playerMove === "scissors" && computerMove === "paper")
+  ) {
+    result = "player";
+    playerWins++;
+  } else {
+    result = "computer";
+    computerWins++;
+  }
+
+  updateScore();
+
+  runBattleAnimation(result);
+
+  animationTimer = setTimeout(() => {
+    finishRound(result, playerMove, computerMove);
+  }, 1200);
 }
 
-// PLAY ROUND
-function playRound(playerChoice) {
+// ANIMATIONS
 
-    if (gameOver || animationLocked) return;
 
-    if (
-        playerChoice === "Doctor Doom" &&
-        normalizedName !== "doctor doom"
-    ) return;
+function runBattleAnimation(result) {
+  battleArena.classList.remove(
+    "battle-running",
+    "attack-player",
+    "attack-computer",
+    "snap-scene"
+  );
 
-    animationLocked = true;
+  impactText.classList.remove("show-impact");
 
-    buttons.forEach(button => button.disabled = true);
+  void battleArena.offsetWidth;
 
-    clearTimeout(animationTimer);
+  battleArena.classList.add("battle-running");
 
-    // SHOW BATTLE ARENA
-    document.body.classList.add("battle-mode");
+  if (result === "player") {
+    battleArena.classList.add("attack-player");
+    showImpact("POW!");
+  } else if (result === "computer") {
+    battleArena.classList.add("attack-computer");
+    showImpact("BAM!");
+  } else {
+    showImpact("CLASH!");
+  }
 
-    // COMPUTER CHOOSES
-    let computerChoice = getComputerChoice();
-
-    // RESTART ANIMATIONS
-    arena.classList.remove("battle-running");
-
-    playerImage.src = "images/mystery.svg";
-    computerImage.src = "images/mystery.svg";
-
-    void arena.offsetWidth;
-
-    // SET PLAYER IMAGE
-    playerImage.src =
-        playerChoice === "Doctor Doom"
-        ? "images/Doctor Doom.png"
-        : "images/" + playerChoice + ".png";
-
-    // SET COMPUTER IMAGE
-    computerImage.src = "images/" + computerChoice + ".png";
-
-    console.log("Player picked:", playerChoice);
-    console.log("Computer picked:", computerChoice);
-
-    // DETERMINE WINNER
-    let result = determineWinner(playerChoice, computerChoice);
-
-    // SET ANIMATION OUTCOME
-    arena.dataset.outcome = result;
-
-    void arena.offsetWidth;
-
-    arena.classList.add("battle-running");
-
-    // UPDATE SCORE
-    let resultText = document.getElementById("roundResult");
-
-    if (result === "player") {
-        playerWins++;
-        resultText.textContent = playerName + " WINS THE ROUND!";
-    } else if (result === "computer") {
-        computerWins++;
-        resultText.textContent = "COMPUTER WINS THE ROUND!";
-    } else {
-        resultText.textContent = "IT'S A TIE!";
-    }
-
-    document.getElementById("playerScore").textContent = playerWins;
-    document.getElementById("computerScore").textContent = computerWins;
-
-    // FIRST TO THREE WINS
-    if (playerWins >= 3 || computerWins >= 3) {
-        gameOver = true;
-    }
-
-    // FINISH ANIMATION
-    animationTimer = setTimeout(function() {
-
-        animationLocked = false;
-
-        arena.classList.remove("battle-running");
-
-        if (gameOver) {
-
-            let winBanner = document.getElementById("winBanner");
-            let winMessage = document.getElementById("winMessage");
-
-            winBanner.style.display = "block";
-
-            if (playerWins >= 3) {
-                winMessage.textContent =
-                    playerName + " WINS THE CHAMPIONSHIP!";
-
-                winBanner.classList.add("player-victory");
-            } else {
-                winMessage.textContent =
-                    "COMPUTER WINS THE CHAMPIONSHIP!";
-
-                winBanner.classList.add("computer-victory");
-            }
-        }
-
-        buttons.forEach(button => button.disabled = gameOver);
-
-    }, 3400);
+  // Cosmic energy effect when Thanos is involved.
+  if (
+    playerCharacter === "Thanos" ||
+    computerCharacter === "Thanos"
+  ) {
+    battleArena.classList.add("snap-scene");
+  }
 }
 
-// RESET GAME
-function resetGame() {
 
-    clearTimeout(animationTimer);
+function showImpact(word) {
+  impactText.textContent = word;
 
-    playerWins = 0;
-    computerWins = 0;
-    gameOver = false;
-    animationLocked = false;
+  void impactText.offsetWidth;
 
-    document.getElementById("playerScore").textContent = "0";
-    document.getElementById("computerScore").textContent = "0";
+  impactText.classList.add("show-impact");
+}
 
-    playerImage.src = "images/mystery.svg";
-    computerImage.src = "images/mystery.svg";
+// FINISH THE ROUND
 
-    arena.classList.remove("battle-running");
-    arena.dataset.outcome = "tie";
+function finishRound(result, playerMove, computerMove) {
+  clearTimeout(animationTimer);
 
-    document.getElementById("roundResult").textContent =
-        "WAITING FOR BATTLE...";
+  battleArena.classList.remove(
+    "battle-running",
+    "attack-player",
+    "attack-computer",
+    "snap-scene"
+  );
 
-    let winBanner = document.getElementById("winBanner");
+  impactText.classList.remove("show-impact");
 
-    winBanner.style.display = "none";
+  animationLocked = false;
+  setButtonsDisabled(false);
 
-    winBanner.classList.remove(
-        "player-victory",
-        "computer-victory"
+  let message = "";
+
+  if (result === "player") {
+    message =
+      `${characters[playerCharacter].name} wins this round!`;
+  } else if (result === "computer") {
+    message =
+      `${characters[computerCharacter].name} wins this round!`;
+  } else {
+    message = "It's a tie! Nobody gets a point.";
+  }
+
+  // CHECK FOR THE CHAMPION
+
+  if (playerWins >= 3) {
+    gameOver = true;
+
+    showPopup(
+      "VICTORY!",
+      "You are the Battleworld Champion!",
+      "PLAY AGAIN"
     );
 
-    buttons.forEach(button => button.disabled = false);
+    return;
+  }
+
+  if (computerWins >= 3) {
+    gameOver = true;
+
+    showPopup(
+      "DEFEATED!",
+      "Your opponent has conquered Battleworld.",
+      "PLAY AGAIN"
+    );
+
+    return;
+  }
+
+  showPopup(
+    "ROUND COMPLETE!",
+    message,
+    "CHOOSE NEXT FIGHTER"
+  );
 }
 
-// CONNECT CHARACTER BUTTONS
-buttons.forEach(button => {
-    button.addEventListener("click", function() {
-        playRound(this.dataset.character);
-    });
-});
+// POPUP BUTTON
 
-// CONNECT RESET BUTTON
-document.getElementById("resetBtn").addEventListener("click", resetGame);
+popupButton.addEventListener("click", () => {
+  resultPopup.classList.add("hidden");
 
-// RETURN TO CHARACTER SELECT
-document.getElementById("backToSelect").addEventListener("click", function() {
+  if (gameOver) {
     resetGame();
-    document.body.classList.remove("battle-mode");
+    return;
+  }
+
+  // Keep the score, but let the player choose
+  // a fighter for the next round.
+  battleScreen.classList.add("hidden");
+  selectionScreen.classList.remove("hidden");
 });
 
-// SKIP SCENE
-document.getElementById("skipScene").addEventListener("click", function() {
-    clearTimeout(animationTimer);
-    animationLocked = false;
-    arena.classList.remove("battle-running");
-    buttons.forEach(button => button.disabled = gameOver);
+function showPopup(title, message, buttonText) {
+  popupTitle.textContent = title;
+  popupMessage.textContent = message;
+  popupButton.textContent = buttonText;
+
+  resultPopup.classList.remove("hidden");
+}
+
+// SCOREBOARD
+
+function updateScore() {
+  playerScoreDisplay.textContent = playerWins;
+  computerScoreDisplay.textContent = computerWins;
+}
+
+// DISABLE MOVE BUTTONS DURING ANIMATIONS
+
+function setButtonsDisabled(disabled) {
+  moveButtons.forEach(button => {
+    button.disabled = disabled;
+  });
+}
+
+// SKIP ANIMATION
+
+document.getElementById("skipScene").addEventListener("click", () => {
+  if (!animationLocked) return;
+
+  clearTimeout(animationTimer);
+
+  finishRound("tie", "", "");
+});
+
+// RESET GAME
+
+function resetGame() {
+  clearTimeout(animationTimer);
+
+  playerWins = 0;
+  computerWins = 0;
+
+  playerCharacter = null;
+  computerCharacter = null;
+
+  animationLocked = false;
+  gameOver = false;
+
+  updateScore();
+  setButtonsDisabled(false);
+
+  battleArena.classList.remove(
+    "battle-running",
+    "attack-player",
+    "attack-computer",
+    "snap-scene"
+  );
+
+  resultPopup.classList.add("hidden");
+  battleScreen.classList.add("hidden");
+  selectionScreen.classList.remove("hidden");
+
+  roundMessage.textContent = "CHOOSE YOUR ATTACK";
+  impactText.textContent = "";
+}
+
+// RESET BUTTON
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  resetGame();
+});
+
+// BACK BUTTON
+
+document.getElementById("backToSelect").addEventListener("click", () => {
+  resetGame();
 });
