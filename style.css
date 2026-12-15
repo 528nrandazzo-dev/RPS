@@ -1031,3 +1031,100 @@ button {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================
+   GAME SCREEN SWITCHING
+========================================== */
+
+.battle-screen {
+    display: none;
+}
+
+.selection-screen {
+    display: flex;
+}
+
+.popup-overlay {
+    display: none;
+}
+
+.popup-overlay.show {
+    display: flex;
+}
+
+/* ==========================================
+   COMIC BOOK FIGHT EFFECTS
+========================================== */
+
+.battle-arena.battle-running .player-side {
+    animation: comicPlayerAttack .65s ease-in-out;
+}
+
+.battle-arena.battle-running .opponent-side {
+    animation: comicOpponentAttack .65s ease-in-out;
+}
+
+.battle-arena.battle-running .impact-effect {
+    animation: comicImpact .65s ease-out;
+}
+
+.battle-arena.battle-running .flash-effect {
+    animation: comicFlash .3s ease-out;
+}
+
+.battle-arena.special-move {
+    box-shadow: 0 0 45px #e4bd68;
+}
+
+.battle-arena.defending .player-side {
+    animation: comicDefend .5s ease;
+}
+
+.attack-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@keyframes comicPlayerAttack {
+    0%, 100% { translate: 0 0; }
+    45% { translate: 65px -10px; }
+}
+
+@keyframes comicOpponentAttack {
+    0%, 100% { translate: 0 0; }
+    45% { translate: -65px -10px; }
+}
+
+@keyframes comicImpact {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(.1) rotate(0deg);
+    }
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(5) rotate(35deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(7) rotate(70deg);
+    }
+}
+
+@keyframes comicFlash {
+    0% { opacity: .65; }
+    100% { opacity: 0; }
+}
+
+@keyframes comicDefend {
+    0%, 100% { translate: 0 0; }
+    50% { translate: -12px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
