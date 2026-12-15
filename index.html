@@ -9,15 +9,86 @@
     <title>Avengers Battle | Main Menu</title>
 
     <link rel="stylesheet" href="./menu.css">
+
+    <style>
+        /* POPUP VIDEO ARCHIVE */
+
+        .popup-video-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px solid #c5a45b;
+        }
+
+        .popup-video-heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .popup-video-heading span {
+            color: #c5a45b;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .popup-video-heading h3 {
+            margin: 10px 0;
+            font-family: 'Bangers', cursive;
+            font-size: 35px;
+            letter-spacing: 2px;
+        }
+
+        .popup-video-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .popup-video-card {
+            margin-top: 20px;
+            padding: 15px;
+            background: #0e0e16;
+            border: 1px solid #c5a45b55;
+        }
+
+        .popup-video-card h4 {
+            margin-bottom: 12px;
+            color: #c5a45b;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .popup-video-card iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            background: #030509;
+        }
+
+        .modal-box {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 480px) {
+            .popup-video-card {
+                padding: 10px;
+            }
+
+            .popup-video-heading h3 {
+                font-size: 29px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
     <div class="background-glow"></div>
 
-    <!-- ================================= -->
-    <!-- NAVIGATION                        -->
-    <!-- ================================= -->
+    <!-- NAVIGATION -->
 
     <header class="navbar">
 
@@ -34,9 +105,7 @@
 
     <main>
 
-        <!-- ================================= -->
-        <!-- HERO SECTION                      -->
-        <!-- ================================= -->
+        <!-- HERO SECTION -->
 
         <section class="hero">
 
@@ -60,12 +129,10 @@
 
             <div class="main-buttons">
 
-                <!-- HOW TO PLAY BUTTON -->
                 <a href="#howToPlayModal" class="btn btn-blue">
                     HOW TO PLAY
                 </a>
 
-                <!-- START GAME BUTTON -->
                 <a href="game.html" class="btn btn-red">
                     READY TO PLAY ➜
                 </a>
@@ -79,9 +146,7 @@
         </section>
 
 
-        <!-- ================================= -->
-        <!-- BATTLE SYSTEM                     -->
-        <!-- ================================= -->
+        <!-- BATTLE SYSTEM -->
 
         <section class="battle-section">
 
@@ -194,9 +259,7 @@
         </section>
 
 
-        <!-- ================================= -->
-        <!-- FINAL PLAY SECTION                -->
-        <!-- ================================= -->
+        <!-- FINAL PLAY SECTION -->
 
         <section class="final-section">
 
@@ -222,7 +285,7 @@
 
 
     <!-- ================================= -->
-    <!-- HOW TO PLAY POPUP                  -->
+    <!-- HOW TO PLAY POPUP                -->
     <!-- ================================= -->
 
     <div class="modal-overlay" id="howToPlayModal">
@@ -250,9 +313,7 @@
             </p>
 
 
-            <!-- ================================= -->
-            <!-- CAPTAIN AMERICA RULE              -->
-            <!-- ================================= -->
+            <!-- CAPTAIN AMERICA RULE -->
 
             <div class="rule-row">
 
@@ -273,9 +334,7 @@
             </div>
 
 
-            <!-- ================================= -->
-            <!-- IRON MAN RULE                     -->
-            <!-- ================================= -->
+            <!-- IRON MAN RULE -->
 
             <div class="rule-row">
 
@@ -296,9 +355,7 @@
             </div>
 
 
-            <!-- ================================= -->
-            <!-- THANOS RULE                       -->
-            <!-- ================================= -->
+            <!-- THANOS RULE -->
 
             <div class="rule-row">
 
@@ -319,9 +376,7 @@
             </div>
 
 
-            <!-- ================================= -->
-            <!-- DRAW RULE                         -->
-            <!-- ================================= -->
+            <!-- DRAW RULE -->
 
             <div class="draw-rule">
 
@@ -334,7 +389,7 @@
 
 
             <!-- ================================= -->
-            <!-- SECRET WARS FIGHT ARCHIVE          -->
+            <!-- FIGHT ARCHIVE                     -->
             <!-- ================================= -->
 
             <div class="popup-video-section">
@@ -346,16 +401,13 @@
                     <h3>WATCH THE BATTLES</h3>
 
                     <p>
-                        Watch the fights that inspired this game.
+                        Watch the three legendary matchups.
                     </p>
 
                 </div>
 
 
-                <!-- ================================= -->
-                <!-- VIDEO 1                           -->
-                <!-- CAPTAIN AMERICA VS IRON MAN       -->
-                <!-- ================================= -->
+                <!-- VIDEO 1: CAPTAIN AMERICA VS IRON MAN -->
 
                 <div class="popup-video-card">
 
@@ -363,81 +415,62 @@
                         FIGHT 01 — CAPTAIN AMERICA VS IRON MAN
                     </h4>
 
-                    <!--
-                    PASTE VIDEO 1 EMBED CODE BELOW THIS COMMENT.
-
-                    For a local MP4 video, use:
-
-                    <video controls preload="metadata">
-                        <source src="videos/cap-vs-ironman.mp4"
-                                type="video/mp4">
-                    </video>
-
-                    For YouTube, paste the iframe embed code here.
-                    -->
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/3Esr1y2ZXIg"
+                        title="Captain America vs Iron Man"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
 
                 </div>
 
 
-                <!-- ================================= -->
-                <!-- VIDEO 2                           -->
-                <!-- IRON MAN VS THANOS                -->
-                <!-- ================================= -->
+                <!-- VIDEO 2: CAPTAIN AMERICA VS THANOS -->
 
                 <div class="popup-video-card">
 
                     <h4>
-                        FIGHT 02 — IRON MAN VS THANOS
+                        FIGHT 02 — CAPTAIN AMERICA VS THANOS
                     </h4>
 
-                    <!--
-                    PASTE VIDEO 2 EMBED CODE BELOW THIS COMMENT.
-
-                    Local MP4 file:
-
-                    <video controls preload="metadata">
-                        <source src="videos/ironman-vs-thanos.mp4"
-                                type="video/mp4">
-                    </video>
-
-                    Or paste your YouTube iframe embed code here.
-                    -->
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/lQLTQiFktLg"
+                        title="Captain America vs Thanos"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
 
                 </div>
 
 
-                <!-- ================================= -->
-                <!-- VIDEO 3                           -->
-                <!-- THANOS VS CAPTAIN AMERICA         -->
-                <!-- ================================= -->
+                <!-- VIDEO 3: IRON MAN VS THANOS -->
+                <!-- Starts at 23 seconds -->
 
                 <div class="popup-video-card">
 
                     <h4>
-                        FIGHT 03 — THANOS VS CAPTAIN AMERICA
+                        FIGHT 03 — IRON MAN VS THANOS
                     </h4>
 
-                    <!--
-                    PASTE VIDEO 3 EMBED CODE BELOW THIS COMMENT.
-
-                    Local MP4 file:
-
-                    <video controls preload="metadata">
-                        <source src="videos/thanos-vs-cap.mp4"
-                                type="video/mp4">
-                    </video>
-
-                    Or paste your YouTube iframe embed code here.
-                    -->
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/TWB31WFomz4?start=23"
+                        title="Iron Man vs Thanos"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
 
                 </div>
 
             </div>
 
 
-            <!-- ================================= -->
-            <!-- PLAY BUTTON                       -->
-            <!-- ================================= -->
+            <!-- PLAY BUTTON -->
 
             <a href="game.html" class="btn btn-red modal-play">
                 GOT IT! LET'S PLAY ➜
@@ -448,9 +481,7 @@
     </div>
 
 
-    <!-- ================================= -->
-    <!-- FOOTER                            -->
-    <!-- ================================= -->
+    <!-- FOOTER -->
 
     <footer>
 
