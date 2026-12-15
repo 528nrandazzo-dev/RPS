@@ -7,9 +7,18 @@
   padding: 0;
 }
 
+:root {
+  --gold: #f4bd45;
+  --red: #bd1424;
+  --dark: #080609;
+  --panel: #16080c;
+  --blue: #35caff;
+  --purple: #9a42ff;
+}
+
 body {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   color: white;
   font-family: 'Barlow Condensed', sans-serif;
   background:
@@ -20,7 +29,7 @@ body {
 
 .game-shell {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -35,15 +44,19 @@ body {
   align-items: center;
   gap: 12px;
   background: linear-gradient(90deg, #090609, #420b12, #090609);
-  border-bottom: 4px solid #f4bd45;
-  box-shadow: 0 4px 0 #080609;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 4px 0 var(--dark);
 }
 
 .back-link {
-  color: #f4bd45;
+  color: var(--gold);
   text-decoration: none;
   font-weight: 900;
   letter-spacing: 2px;
+}
+
+.back-link:hover {
+  color: white;
 }
 
 .game-logo {
@@ -51,15 +64,15 @@ body {
   font-size: 32px;
   letter-spacing: 3px;
   color: white;
-  text-shadow: 3px 3px #bd1424;
+  text-shadow: 3px 3px var(--red);
 }
 
 .game-logo span {
-  color: #f4bd45;
+  color: var(--gold);
 }
 
 .world-status {
-  color: #f4bd45;
+  color: var(--gold);
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -69,13 +82,12 @@ body {
 
 .battle-screen {
   width: min(1200px, 96%);
-  flex: 1;
   min-height: 0;
   margin: auto;
   padding: 12px 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 12px;
 }
 
 .battle-heading {
@@ -86,7 +98,7 @@ body {
 }
 
 .eyebrow {
-  color: #f4bd45;
+  color: var(--gold);
   font-weight: 900;
   letter-spacing: 3px;
   font-size: 12px;
@@ -96,11 +108,11 @@ body {
   font-family: 'Bangers', cursive;
   font-size: clamp(32px, 5vw, 48px);
   letter-spacing: 3px;
-  text-shadow: 3px 3px #bd1424;
+  text-shadow: 3px 3px var(--red);
 }
 
 .battle-heading h1 span {
-  color: #f4bd45;
+  color: var(--gold);
 }
 
 .welcome-player {
@@ -108,14 +120,17 @@ body {
   color: #e8d5b4;
 }
 
+/* SCOREBOARD */
+
 .scoreboard {
   display: flex;
   align-items: center;
+  justify-content: space-around;
   gap: 20px;
-  padding: 9px 22px;
-  background: #16080c;
-  border: 3px solid #f4bd45;
-  box-shadow: 4px 4px #080609;
+  padding: 12px 22px;
+  background: linear-gradient(90deg, #16080c, #301018, #16080c);
+  border: 3px solid var(--gold);
+  box-shadow: 4px 4px var(--dark);
 }
 
 .scoreboard div:not(.score-divider) {
@@ -125,19 +140,22 @@ body {
 }
 
 .scoreboard small {
-  color: #f4bd45;
+  color: var(--gold);
   font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .scoreboard strong {
   font-family: 'Bangers', cursive;
-  font-size: 32px;
+  font-size: 36px;
+  text-shadow: 2px 2px var(--red);
 }
 
 .score-divider {
   font-family: 'Bangers', cursive;
-  font-size: 30px;
-  color: #bd1424;
+  font-size: 32px;
+  color: var(--red);
+  text-shadow: 2px 2px black;
 }
 
 /* ARENA */
@@ -145,17 +163,30 @@ body {
 .battle-arena {
   position: relative;
   flex: 1;
-  min-height: 250px;
+  min-height: 380px;
   overflow: hidden;
   isolation: isolate;
-  border: 5px solid #080609;
-  outline: 2px solid #f4bd45;
+  border: 5px solid var(--dark);
+  outline: 2px solid var(--gold);
   background:
     linear-gradient(180deg, #45101a 0%, #8a2930 35%, #292027 75%, #100c10 100%);
-  box-shadow: 8px 8px 0 #bd1424;
+  box-shadow: 8px 8px 0 var(--red);
 }
 
-/* SUN */
+/* SKY AND SUN */
+
+.battle-arena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      120deg,
+      transparent 0 80px,
+      #ffffff08 82px 84px
+    );
+}
 
 .sun {
   position: absolute;
@@ -165,8 +196,9 @@ body {
   left: 50%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle, #fff4c0, #f6a33d 55%, #bd1424);
+  background: radial-gradient(circle, #fff4c0, #f6a33d 55%, var(--red));
   box-shadow: 0 0 65px #f7a23d;
+  animation: sunPulse 4s ease-in-out infinite alternate;
 }
 
 .sun-glow {
@@ -177,6 +209,11 @@ body {
   left: 50%;
   transform: translateX(-50%);
   background: radial-gradient(ellipse, #f5a23d45, transparent 70%);
+}
+
+@keyframes sunPulse {
+  from { filter: brightness(.85); }
+  to { filter: brightness(1.3); }
 }
 
 /* CITY */
@@ -244,22 +281,9 @@ body {
   animation: smokeMove 5s ease-in-out infinite alternate;
 }
 
-.smoke-one {
-  left: 12%;
-  bottom: 28%;
-}
-
-.smoke-two {
-  right: 12%;
-  bottom: 35%;
-  animation-delay: 1.5s;
-}
-
-.smoke-three {
-  left: 45%;
-  bottom: 25%;
-  animation-delay: 2s;
-}
+.smoke-one { left: 12%; bottom: 28%; }
+.smoke-two { right: 12%; bottom: 35%; animation-delay: 1.5s; }
+.smoke-three { left: 45%; bottom: 25%; animation-delay: 2s; }
 
 @keyframes smokeMove {
   from {
@@ -279,20 +303,14 @@ body {
   bottom: 18%;
   width: 50px;
   height: 75px;
-  background: linear-gradient(to top, #bd1424, #ff8a23, #ffe18b);
+  background: linear-gradient(to top, var(--red), #ff8a23, #ffe18b);
   clip-path: polygon(50% 0, 80% 45%, 100% 100%, 0 100%, 20% 45%);
   filter: drop-shadow(0 0 15px #ff6b1a);
   animation: fireFlicker .3s infinite alternate;
 }
 
-.fire-left {
-  left: 5%;
-}
-
-.fire-right {
-  right: 5%;
-  transform: scale(.8);
-}
+.fire-left { left: 5%; }
+.fire-right { right: 5%; }
 
 @keyframes fireFlicker {
   from { transform: scaleY(.85); }
@@ -309,8 +327,6 @@ body {
 
 .sparks i {
   position: absolute;
-  left: calc(var(--i, 1) * 9%);
-  top: calc(var(--i, 1) * 7%);
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -364,7 +380,12 @@ body {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(5px 5px 0 #080609);
+  filter: drop-shadow(5px 5px 0 var(--dark));
+  transition: filter .3s, transform .3s;
+}
+
+.fighter img:hover {
+  filter: drop-shadow(0 0 18px var(--gold));
 }
 
 .fighter-name {
@@ -376,7 +397,7 @@ body {
   white-space: nowrap;
   padding: 6px 15px;
   background: #10080c;
-  border: 2px solid #f4bd45;
+  border: 2px solid var(--gold);
   font-family: 'Bangers', cursive;
   letter-spacing: 2px;
 }
@@ -389,10 +410,16 @@ body {
   border-radius: 50%;
   background: radial-gradient(ellipse, #267ce955, transparent 70%);
   filter: blur(12px);
+  animation: auraPulse 2s infinite alternate;
 }
 
 .opponent-aura {
   background: radial-gradient(ellipse, #bd142455, transparent 70%);
+}
+
+@keyframes auraPulse {
+  from { opacity: .35; transform: scale(.9); }
+  to { opacity: .85; transform: scale(1.12); }
 }
 
 .fighter-shadow {
@@ -415,7 +442,21 @@ body {
   to { transform: translateY(4px); }
 }
 
-/* VS */
+/* CHARACTER-SPECIFIC AURAS */
+
+.captain-aura {
+  background: radial-gradient(ellipse, #246bdc70, transparent 70%);
+}
+
+.iron-aura {
+  background: radial-gradient(ellipse, #38caff70, transparent 70%);
+}
+
+.thanos-aura {
+  background: radial-gradient(ellipse, #9c48ff70, transparent 70%);
+}
+
+/* VERSUS */
 
 .versus-mark {
   position: absolute;
@@ -424,14 +465,14 @@ body {
   left: 50%;
   transform: translate(-50%, -50%) rotate(-8deg);
   padding: 15px 23px;
-  background: #bd1424;
+  background: var(--red);
   color: #fff4d4;
-  border: 5px solid #080609;
-  outline: 3px solid #f4bd45;
+  border: 5px solid var(--dark);
+  outline: 3px solid var(--gold);
   font-family: 'Bangers', cursive;
   font-size: clamp(30px, 5vw, 55px);
-  text-shadow: 3px 3px #080609;
-  box-shadow: 5px 5px 0 #080609;
+  text-shadow: 3px 3px var(--dark);
+  box-shadow: 5px 5px 0 var(--dark);
 }
 
 /* FLOOR */
@@ -453,17 +494,8 @@ body {
   opacity: .5;
 }
 
-.line-one {
-  top: 35%;
-  left: 0;
-  width: 100%;
-}
-
-.line-two {
-  top: 70%;
-  left: 20%;
-  width: 60%;
-}
+.line-one { top: 35%; left: 0; width: 100%; }
+.line-two { top: 70%; left: 20%; width: 60%; }
 
 .floor-crack {
   position: absolute;
@@ -488,16 +520,10 @@ body {
 
 /* BATTLE EFFECTS */
 
-.impact-effect {
-  position: absolute;
-  z-index: 20;
-  inset: 20%;
-  pointer-events: none;
-}
-
+.impact-effect,
 .flash-effect {
   position: absolute;
-  z-index: 25;
+  z-index: 20;
   inset: 0;
   pointer-events: none;
 }
@@ -511,16 +537,141 @@ body {
   color: #ffe18b;
   font-family: 'Bangers', cursive;
   font-size: clamp(35px, 7vw, 75px);
-  text-shadow: 5px 5px #bd1424, 8px 8px #080609;
+  text-shadow: 5px 5px var(--red), 8px 8px var(--dark);
   pointer-events: none;
 }
+
+.impact-active {
+  animation: arenaImpact .5s ease-in-out;
+}
+
+@keyframes arenaImpact {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+.flash-active {
+  animation: battleFlash .5s ease-out;
+}
+
+@keyframes battleFlash {
+  0% { background: white; opacity: .9; }
+  100% { background: white; opacity: 0; }
+}
+
+/* CAPTAIN AMERICA SHIELD */
+
+.shield-effect {
+  position: absolute;
+  z-index: 15;
+  top: 35%;
+  left: 30%;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 5px solid silver;
+  background: radial-gradient(
+    circle,
+    white 0 15%,
+    #bd1717 16% 35%,
+    white 36% 55%,
+    #174caa 56% 75%,
+    #bd1717 76%
+  );
+  box-shadow: 0 0 15px #6dbaff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attacking .shield-effect {
+  animation: shieldThrow 1.1s ease-in-out;
+}
+
+@keyframes shieldThrow {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(400px, -100px) rotate(1000deg);
+  }
+}
+
+/* IRON MAN REPULSOR */
+
+.iron-blast {
+  position: absolute;
+  z-index: 15;
+  top: 42%;
+  left: 55%;
+  width: 120px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 15px var(--blue), 0 0 35px #168dff, 0 0 65px #0066ff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attacking .iron-blast {
+  animation: repulsorBlast .8s ease-out;
+}
+
+@keyframes repulsorBlast {
+  0% { opacity: 0; transform: scaleX(.1); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(350px) scaleX(2); }
+}
+
+/* THANOS GAUNTLET */
+
+.gauntlet-effect {
+  position: absolute;
+  z-index: 15;
+  top: 25%;
+  left: 40%;
+  width: 100px;
+  height: 130px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #d5a42c, #75440c);
+  border: 3px solid #ffdb75;
+  box-shadow: 0 0 20px #ffb52b;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attacking .gauntlet-effect {
+  animation: gauntletPower 1.5s ease-in-out;
+}
+
+@keyframes gauntletPower {
+  0% {
+    opacity: 0;
+    transform: scale(.5) rotate(-15deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(0);
+    box-shadow: 0 0 50px gold;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+    box-shadow: 0 0 100px purple;
+  }
+}
+
+/* STATUS */
 
 .battle-status {
   padding: 10px;
   text-align: center;
-  color: #f4bd45;
+  color: var(--gold);
   background: #10080c;
-  border: 3px solid #f4bd45;
+  border: 3px solid var(--gold);
   font-family: 'Bangers', cursive;
   font-size: 21px;
   letter-spacing: 3px;
@@ -549,31 +700,98 @@ body {
   50% { opacity: .3; transform: scale(.7); }
 }
 
-/* CONTROLS */
+/* BUTTONS */
 
 .utility-controls {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 15px;
 }
 
 .utility-controls button,
 .result-box button {
   padding: 10px 20px;
-  background: #bd1424;
+  background: var(--red);
   color: white;
-  border: 3px solid #080609;
-  box-shadow: 4px 4px #f4bd45;
+  border: 3px solid var(--dark);
+  box-shadow: 4px 4px var(--gold);
   font-family: 'Bangers', cursive;
   font-size: 19px;
   letter-spacing: 2px;
   cursor: pointer;
+  transition: .2s;
 }
 
 .utility-controls button:hover,
 .result-box button:hover {
-  background: #f4bd45;
-  color: #080609;
+  background: var(--gold);
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+/* SPECIAL IRON MAN VS THANOS FINALE */
+
+.endgame-finale {
+  animation: finaleDarkness 3s ease-in-out;
+}
+
+@keyframes finaleDarkness {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(.2); }
+  70% { filter: brightness(.6); }
+  100% { filter: brightness(1); }
+}
+
+.stones-glow {
+  animation: infinityStones 2s infinite alternate;
+}
+
+@keyframes infinityStones {
+  from { filter: drop-shadow(0 0 5px gold); }
+  to {
+    filter: drop-shadow(0 0 20px gold) drop-shadow(0 0 35px purple);
+  }
+}
+
+.snap-flash {
+  animation: snapFlash 1.5s ease-out;
+}
+
+@keyframes snapFlash {
+  0% { opacity: 0; background: white; }
+  15% { opacity: 1; background: white; }
+  100% { opacity: 0; background: transparent; }
+}
+
+.iron-man-finale {
+  animation: ironManFinale 2s ease-in-out;
+}
+
+@keyframes ironManFinale {
+  0% { transform: scale(1); filter: brightness(1); }
+  40% { transform: scale(1.08); filter: brightness(2); }
+  70% { transform: scale(1.03); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.final-energy {
+  position: absolute;
+  z-index: 18;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #fff7c8a8, #f5bd4560, transparent 70%);
+}
+
+.final-energy.active {
+  animation: finalEnergyBurst 2s ease-out;
+}
+
+@keyframes finalEnergyBurst {
+  0% { opacity: 0; transform: scale(.2); }
+  40% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(2); }
 }
 
 /* RESULT POPUP */
@@ -594,14 +812,20 @@ body {
   padding: 30px;
   text-align: center;
   background: linear-gradient(145deg, #450d14, #10080b);
-  border: 6px solid #080609;
-  outline: 3px solid #f4bd45;
-  box-shadow: 10px 10px #bd1424;
+  border: 6px solid var(--dark);
+  outline: 3px solid var(--gold);
+  box-shadow: 10px 10px var(--red);
+  animation: popupEntrance .5s ease-out;
+}
+
+@keyframes popupEntrance {
+  from { opacity: 0; transform: scale(.7) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .result-box h2 {
   margin: 15px 0;
-  color: #f4bd45;
+  color: var(--gold);
   font-family: 'Bangers', cursive;
   font-size: 50px;
 }
@@ -610,7 +834,18 @@ body {
   margin-bottom: 18px;
 }
 
-/* SMALL SCREENS */
+.winner-star {
+  color: gold;
+  font-size: 55px;
+  animation: starPulse 1s infinite alternate;
+}
+
+@keyframes starPulse {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(1.2); filter: brightness(1.8); }
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 650px) {
   .top-bar {
@@ -621,16 +856,22 @@ body {
     font-size: 22px;
   }
 
-  .world-status {
-    font-size: 9px;
-  }
-
+  .world-status,
   .back-link {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .battle-screen {
     width: 94%;
+  }
+
+  .battle-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .battle-arena {
+    min-height: 300px;
   }
 
   .fighter {
@@ -640,12 +881,26 @@ body {
 
   .scoreboard {
     gap: 10px;
-    padding: 6px 12px;
+    padding: 8px 12px;
   }
 
   .utility-controls button {
     padding: 8px 10px;
     font-size: 14px;
+  }
+
+  .shield-effect {
+    width: 55px;
+    height: 55px;
+  }
+
+  .iron-blast {
+    width: 70px;
+  }
+
+  .gauntlet-effect {
+    width: 65px;
+    height: 90px;
   }
 }
 
@@ -664,7 +919,7 @@ body {
   }
 
   .battle-arena {
-    min-height: 180px;
+    min-height: 240px;
   }
 
   .fighter {
@@ -684,257 +939,4 @@ body {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
-}
-
-/* =================================
-   SECRET WARS CINEMATIC BATTLE FX
-================================= */
-
-/* General fighter movement */
-.fighter {
-    position: relative;
-    animation: fighterEntrance 1s ease-out;
-    transform-origin: center bottom;
-}
-
-@keyframes fighterEntrance {
-    0% {
-        opacity: 0;
-        transform: translateY(50px) scale(.7);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* CAPTAIN AMERICA SHIELD THROW */
-.playerSide.attacking .fighter,
-.opponentSide.attacking .fighter {
-    animation: shieldAttack .8s ease-in-out;
-}
-
-.shield-effect {
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle,
-        #fff 0 15%,
-        #bd1717 16% 35%,
-        #fff 36% 55%,
-        #174caa 56% 75%,
-        #bd1717 76%);
-    border: 4px solid silver;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.attacking .shield-effect {
-    animation: shieldThrow 1.1s ease-in-out;
-}
-
-@keyframes shieldThrow {
-    0% {
-        opacity: 0;
-        transform: translate(0, 0) rotate(0);
-    }
-    15% {
-        opacity: 1;
-    }
-    85% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(400px, -100px) rotate(1000deg);
-    }
-}
-
-@keyframes shieldAttack {
-    0%, 100% { transform: translateX(0); }
-    30% { transform: translateX(35px) rotate(-8deg); }
-    60% { transform: translateX(-10px); }
-}
-
-/* IRON MAN BLUE REPULSOR BLAST */
-.iron-blast {
-    position: absolute;
-    width: 120px;
-    height: 25px;
-    border-radius: 50%;
-    background: #35caff;
-    box-shadow:
-        0 0 15px #35caff,
-        0 0 35px #168dff,
-        0 0 65px #0066ff;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.attacking .iron-blast {
-    animation: repulsorBlast .8s ease-out;
-}
-
-@keyframes repulsorBlast {
-    0% {
-        opacity: 0;
-        transform: scaleX(.1);
-    }
-    20% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translateX(350px) scaleX(2);
-    }
-}
-
-/* THANOS INFINITY GAUNTLET */
-.gauntlet-effect {
-    position: absolute;
-    width: 100px;
-    height: 130px;
-    border-radius: 35px;
-    background: linear-gradient(135deg, #d5a42c, #75440c);
-    box-shadow: 0 0 20px #ffb52b;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.attacking .gauntlet-effect {
-    animation: gauntletPower 1.5s ease-in-out;
-}
-
-@keyframes gauntletPower {
-    0% {
-        opacity: 0;
-        transform: scale(.5) rotate(-15deg);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1.2) rotate(0);
-        box-shadow: 0 0 50px gold;
-    }
-    100% {
-        opacity: 0;
-        transform: scale(1.5);
-        box-shadow: 0 0 100px purple;
-    }
-}
-
-/* CINEMATIC IMPACT */
-.impact-active {
-    animation: arenaImpact .5s ease-in-out;
-}
-
-@keyframes arenaImpact {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-12px); }
-    40% { transform: translateX(12px); }
-    60% { transform: translateX(-8px); }
-    80% { transform: translateX(8px); }
-}
-
-/* SCREEN FLASH */
-.flash-active {
-    animation: battleFlash .5s ease-out;
-}
-
-@keyframes battleFlash {
-    0% { background: white; opacity: .9; }
-    100% { background: white; opacity: 0; }
-}
-
-/* =================================
-   IRON MAN VS THANOS SPECIAL FINALE
-================================= */
-
-.endgame-finale {
-    animation: finaleDarkness 2s ease-in-out;
-}
-
-@keyframes finaleDarkness {
-    0% { filter: brightness(1); }
-    40% { filter: brightness(.2); }
-    75% { filter: brightness(.5); }
-    100% { filter: brightness(1); }
-}
-
-.stones-glow {
-    animation: infinityStones 2s infinite alternate;
-}
-
-@keyframes infinityStones {
-    from {
-        filter: drop-shadow(0 0 5px gold);
-    }
-    to {
-        filter:
-            drop-shadow(0 0 20px gold)
-            drop-shadow(0 0 35px purple);
-    }
-}
-
-.snap-flash {
-    animation: snapFlash 1.5s ease-out;
-}
-
-@keyframes snapFlash {
-    0% {
-        opacity: 0;
-        background: white;
-    }
-    15% {
-        opacity: 1;
-        background: white;
-    }
-    100% {
-        opacity: 0;
-        background: transparent;
-    }
-}
-
-.iron-man-finale {
-    animation: ironManFinale 2s ease-in-out;
-}
-
-@keyframes ironManFinale {
-    0% { transform: scale(1); filter: brightness(1); }
-    40% { transform: scale(1.08); filter: brightness(2); }
-    70% { transform: scale(1.03); filter: brightness(1.5); }
-    100% { transform: scale(1); filter: brightness(1); }
-}
-
-/* RESPONSIVE EFFECTS */
-@media (max-width: 600px) {
-    .shield-effect {
-        width: 55px;
-        height: 55px;
-    }
-
-    .iron-blast {
-        width: 70px;
-    }
-
-    .gauntlet-effect {
-        width: 65px;
-        height: 90px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .fighter,
-    .shield-effect,
-    .iron-blast,
-    .gauntlet-effect,
-    .impact-active,
-    .flash-active,
-    .endgame-finale,
-    .stones-glow,
-    .snap-flash,
-    .iron-man-finale {
-        animation-duration: 0.01ms !important;
-    }
 }
