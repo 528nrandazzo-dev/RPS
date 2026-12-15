@@ -1,200 +1,442 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Avengers Battle - Main Menu</title>
+    <title>Avengers Battle | Main Menu</title>
 
-    <link rel="stylesheet" href="./style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap"
-          rel="stylesheet">
-
-    <style>
-        .menu-screen {
-            min-height: 85vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 35px 15px;
-        }
-
-        .menu-box {
-            width: 100%;
-            max-width: 750px;
-            text-align: center;
-            background: white;
-            border: 5px solid #171717;
-            box-shadow: 10px 10px 0 #171717;
-            padding: 45px 25px;
-        }
-
-        .menu-title {
-            font-family: 'Bangers', cursive;
-            font-size: clamp(55px, 10vw, 95px);
-            color: #e32636;
-            text-shadow: 4px 4px 0 #171717;
-            margin-bottom: 5px;
-        }
-
-        .menu-subtitle {
-            font-family: 'Bangers', cursive;
-            font-size: 30px;
-            color: #1769aa;
-            margin-bottom: 25px;
-        }
-
-        .menu-description {
-            font-family: 'Comic Neue', cursive;
-            font-size: 19px;
-            font-weight: bold;
-            margin-bottom: 30px;
-        }
-
-        .menu-button {
-            display: block;
-            width: 100%;
-            max-width: 350px;
-            margin: 15px auto;
-            padding: 16px;
-            border: 3px solid #171717;
-            font-family: 'Bangers', cursive;
-            font-size: 27px;
-            color: white;
-            cursor: pointer;
-            box-shadow: 5px 5px 0 #171717;
-            transition: 0.2s;
-        }
-
-        .menu-button:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 8px 8px 0 #171717;
-        }
-
-        .how-button {
-            background: #1769aa;
-        }
-
-        .ready-button {
-            background: #e32636;
-        }
-
-        .instructions {
-            display: none;
-            margin: 25px auto 0;
-            padding: 20px;
-            max-width: 500px;
-            border: 3px dashed #171717;
-            background: #fff3cd;
-            text-align: left;
-            font-family: 'Comic Neue', cursive;
-        }
-
-        .instructions h2 {
-            font-family: 'Bangers', cursive;
-            color: #e32636;
-            text-align: center;
-        }
-
-        .instructions li {
-            margin: 10px 0;
-            font-size: 17px;
-            font-weight: bold;
-        }
-
-        .menu-footer {
-            font-family: 'Bangers', cursive;
-            margin-top: 30px;
-            color: #555;
-            letter-spacing: 2px;
-        }
-    </style>
+    <link rel="stylesheet" href="./menu.css">
 </head>
 
 <body>
 
-<div class="comic-page">
+    <div class="background-glow"></div>
 
-    <nav class="site-nav">
-        <a class="navbar-brand" href="index.html">MARVEL</a>
-        <span class="nav-tag">BATTLE WORLD</span>
-    </nav>
+    <!-- NAVIGATION -->
+    <header class="navbar">
 
-    <main class="menu-screen">
+        <div class="logo">
+            MARVEL <span>BATTLE</span>
+        </div>
 
-        <div class="menu-box">
+        <div class="nav-label">
+            THE SUPERHERO SHOWDOWN
+        </div>
 
-            <div class="issue-strip">
-                <span>AVENGERS BATTLE CHRONICLES</span>
-                <span>MAIN MENU</span>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="comic-label">
+                THE ULTIMATE BATTLE BEGINS
             </div>
 
-            <h1 class="menu-title">AVENGERS BATTLE</h1>
+            <h1>
+                AVENGERS<br>
+                <span>BATTLE</span>
+            </h1>
 
-            <div class="menu-subtitle">
-                THE ULTIMATE SUPERHERO SHOWDOWN!
-            </div>
-
-            <p class="menu-description">
-                Choose your hero. Challenge your opponent.
-                Are you ready to become the champion?
+            <p class="hero-subtitle">
+                THREE HEROES. THREE POWERS. ONE CHAMPION.
             </p>
 
-            <button class="menu-button how-button"
-                    onclick="toggleInstructions()">
-                HOW TO PLAY
-            </button>
+            <p class="hero-description">
+                Choose your fighter and enter the ultimate
+                Rock Paper Scissors superhero showdown!
+            </p>
 
-            <div class="instructions" id="instructions">
 
-                <h2>HOW TO PLAY</h2>
+            <div class="main-buttons">
 
-                <ol>
-                    <li>Enter your name when the game starts.</li>
-                    <li>Choose your favorite superhero.</li>
-                    <li>The computer will choose its own fighter.</li>
-                    <li>Rock beats Scissors.</li>
-                    <li>Scissors beats Paper.</li>
-                    <li>Paper beats Rock.</li>
-                    <li>Win rounds to increase your score!</li>
-                </ol>
+                <!-- HOW TO PLAY -->
+                <a href="#howToPlayModal" class="btn btn-blue">
+                    HOW TO PLAY
+                </a>
 
-                <p><strong>Good luck, hero!</strong></p>
+                <!-- READY TO PLAY -->
+                <a href="game.html" class="btn btn-red">
+                    READY TO PLAY ➜
+                </a>
 
             </div>
 
-            <button class="menu-button ready-button"
-                    onclick="window.location.href='game.html'">
-                READY TO PLAY!
-            </button>
-
-            <div class="menu-footer">
-                ★ CHOOSE YOUR HERO. CLAIM VICTORY. ★
+            <div class="scroll-text">
+                ▼ DISCOVER THE BATTLE SYSTEM ▼
             </div>
 
-        </div>
+        </section>
+
+
+        <!-- BATTLE SYSTEM -->
+        <section class="battle-section">
+
+            <div class="section-heading">
+
+                <span>01 / THE BATTLE SYSTEM</span>
+
+                <h2>WHO BEATS WHO?</h2>
+
+                <p>
+                    Every hero has a rival. Learn the battle cycle.
+                </p>
+
+            </div>
+
+
+            <div class="battle-grid">
+
+                <!-- CAPTAIN AMERICA -->
+                <div class="fighter-card captain">
+
+                    <div class="fighter-number">01</div>
+
+                    <div class="fighter-symbol">🛡️</div>
+
+                    <h3>CAPTAIN AMERICA</h3>
+
+                    <p>DEFEATS</p>
+
+                    <div class="defeats">
+                        IRON MAN
+                    </div>
+
+                    <div class="card-bottom">
+                        THE FIRST AVENGER
+                    </div>
+
+                </div>
+
+
+                <!-- IRON MAN -->
+                <div class="fighter-card ironman">
+
+                    <div class="fighter-number">02</div>
+
+                    <div class="fighter-symbol">⚡</div>
+
+                    <h3>IRON MAN</h3>
+
+                    <p>DEFEATS</p>
+
+                    <div class="defeats">
+                        THANOS
+                    </div>
+
+                    <div class="card-bottom">
+                        GENIUS. BILLIONAIRE. HERO.
+                    </div>
+
+                </div>
+
+
+                <!-- THANOS -->
+                <div class="fighter-card thanos">
+
+                    <div class="fighter-number">03</div>
+
+                    <div class="fighter-symbol">💜</div>
+
+                    <h3>THANOS</h3>
+
+                    <p>DEFEATS</p>
+
+                    <div class="defeats">
+                        CAPTAIN AMERICA
+                    </div>
+
+                    <div class="card-bottom">
+                        THE MAD TITAN
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BATTLE CYCLE -->
+            <div class="battle-rule">
+
+                <span>CAPTAIN AMERICA</span>
+
+                <span class="cycle-arrow">➜</span>
+
+                <span>IRON MAN</span>
+
+                <span class="cycle-arrow">➜</span>
+
+                <span>THANOS</span>
+
+                <span class="cycle-arrow">➜</span>
+
+                <span>CAPTAIN AMERICA</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIDEO SECTION -->
+        <section class="video-section">
+
+            <div class="section-heading">
+
+                <span>02 / FIGHT ARCHIVE</span>
+
+                <h2>WATCH THE BATTLES</h2>
+
+                <p>
+                    Watch the fights that inspired this game.
+                </p>
+
+            </div>
+
+
+            <div class="video-grid">
+
+                <!-- VIDEO 1 -->
+                <div class="video-card">
+
+                    <div class="video-heading">
+
+                        <span class="video-number">
+                            FIGHT 01
+                        </span>
+
+                        <h3>
+                            CAPTAIN AMERICA VS IRON MAN
+                        </h3>
+
+                    </div>
+
+                    <video controls preload="metadata">
+
+                        <source
+                            src="videos/cap-vs-ironman.mp4"
+                            type="video/mp4">
+
+                        Your browser does not support video.
+
+                    </video>
+
+                    <p>CAPTAIN AMERICA WINS</p>
+
+                </div>
+
+
+                <!-- VIDEO 2 -->
+                <div class="video-card">
+
+                    <div class="video-heading">
+
+                        <span class="video-number">
+                            FIGHT 02
+                        </span>
+
+                        <h3>
+                            IRON MAN VS THANOS
+                        </h3>
+
+                    </div>
+
+                    <video controls preload="metadata">
+
+                        <source
+                            src="videos/ironman-vs-thanos.mp4"
+                            type="video/mp4">
+
+                        Your browser does not support video.
+
+                    </video>
+
+                    <p>IRON MAN WINS</p>
+
+                </div>
+
+
+                <!-- VIDEO 3 -->
+                <div class="video-card">
+
+                    <div class="video-heading">
+
+                        <span class="video-number">
+                            FIGHT 03
+                        </span>
+
+                        <h3>
+                            THANOS VS CAPTAIN AMERICA
+                        </h3>
+
+                    </div>
+
+                    <video controls preload="metadata">
+
+                        <source
+                            src="videos/thanos-vs-cap.mp4"
+                            type="video/mp4">
+
+                        Your browser does not support video.
+
+                    </video>
+
+                    <p>THANOS WINS</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL PLAY SECTION -->
+        <section class="final-section">
+
+            <div class="comic-label">
+                YOUR DESTINY AWAITS
+            </div>
+
+            <h2>
+                ARE YOU READY, AVENGER?
+            </h2>
+
+            <p>
+                Enter the arena and prove you are the ultimate champion.
+            </p>
+
+            <a href="game.html" class="btn btn-red">
+                ENTER THE BATTLE ➜
+            </a>
+
+        </section>
 
     </main>
 
-</div>
 
-<script>
-    function toggleInstructions() {
-        const instructions =
-            document.getElementById("instructions");
+    <!-- ================================= -->
+    <!-- HOW TO PLAY POPUP - CSS ONLY      -->
+    <!-- ================================= -->
 
-        if (instructions.style.display === "block") {
-            instructions.style.display = "none";
-        } else {
-            instructions.style.display = "block";
-        }
-    }
-</script>
+    <div class="modal-overlay" id="howToPlayModal">
+
+        <div class="modal-box">
+
+            <!-- CLOSE BUTTON -->
+            <a href="#" class="close-modal" aria-label="Close popup">
+                &times;
+            </a>
+
+
+            <div class="comic-label">
+                BATTLE INSTRUCTIONS
+            </div>
+
+            <h2>HOW TO PLAY</h2>
+
+            <p class="modal-intro">
+                Welcome to Avengers Battle!
+
+                Three fighters. Three matchups.
+                Learn the rules below.
+            </p>
+
+
+            <!-- CAPTAIN AMERICA -->
+            <div class="rule-row">
+
+                <div class="rule-icon cap-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <h3>CAPTAIN AMERICA</h3>
+
+                    <p>
+                        Captain America defeats Iron Man.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- IRON MAN -->
+            <div class="rule-row">
+
+                <div class="rule-icon iron-icon">
+                    ⚡
+                </div>
+
+                <div>
+
+                    <h3>IRON MAN</h3>
+
+                    <p>
+                        Iron Man defeats Thanos.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- THANOS -->
+            <div class="rule-row">
+
+                <div class="rule-icon thanos-icon">
+                    💜
+                </div>
+
+                <div>
+
+                    <h3>THANOS</h3>
+
+                    <p>
+                        Thanos defeats Captain America.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DRAW RULE -->
+            <div class="draw-rule">
+
+                <strong>DRAW RULE:</strong>
+
+                If both players choose the same character,
+                nobody wins that round.
+
+            </div>
+
+
+            <!-- PLAY BUTTON -->
+            <a href="game.html" class="btn btn-red modal-play">
+                GOT IT! LET'S PLAY ➜
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            AVENGERS BATTLE &copy; 2026 |
+            CHOOSE YOUR HERO.
+        </p>
+
+    </footer>
+
 
 </body>
 </html>
