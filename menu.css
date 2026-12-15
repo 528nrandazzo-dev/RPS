@@ -350,3 +350,152 @@ footer {
     padding: 20px;
   }
 }
+
+/* =================================
+   SECRET WARS CHARACTER SELECTION
+================================= */
+
+.character-modal-box {
+  width: min(900px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 24px;
+  background:
+    radial-gradient(#5b151a 1px, transparent 1.5px),
+    linear-gradient(145deg, #31090e, #10090c);
+  background-size: 7px 7px, auto;
+  border: 6px solid #080609;
+  outline: 3px solid #f4bd45;
+  box-shadow: 10px 10px 0 #c81724;
+  text-align: center;
+}
+
+.character-modal-box h2 {
+  color: #f4bd45;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: 3px;
+  text-shadow: 4px 4px #080609;
+  margin-bottom: 20px;
+}
+
+.character-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.choose-character {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 270px;
+  padding: 12px 8px;
+  color: #fff7e8;
+  background:
+    radial-gradient(#ffffff20 1px, transparent 1.5px),
+    linear-gradient(145deg, #4b1017, #13090c);
+  background-size: 7px 7px, auto;
+  border: 4px solid #080609;
+  box-shadow: 5px 5px 0 #080609;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease,
+              box-shadow .18s ease, background .18s ease;
+}
+
+.choose-character:hover {
+  transform: translateY(-7px) rotate(-1deg);
+  border-color: #f4bd45;
+  box-shadow: 7px 7px 0 #c81724;
+}
+
+.choose-character:focus-visible {
+  outline: 4px solid #ffe4a0;
+  outline-offset: 4px;
+}
+
+.choose-character img {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: contain;
+  filter: drop-shadow(4px 4px 0 #080609);
+}
+
+.choose-character h3 {
+  margin-top: 10px;
+  color: #f4bd45;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(16px, 2vw, 23px);
+  letter-spacing: 1px;
+  text-shadow: 2px 2px #080609;
+}
+
+.choose-character span {
+  margin-top: 5px;
+  color: #fff7e8;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Selected fighter appearance */
+.choose-character.selected,
+.choose-character[aria-pressed="true"] {
+  border: 5px solid #ffe078;
+  background:
+    radial-gradient(#f4bd4540 1px, transparent 1.5px),
+    linear-gradient(145deg, #8c2021, #26090e);
+  background-size: 7px 7px, auto;
+  box-shadow:
+    0 0 0 3px #c81724,
+    7px 7px 0 #080609;
+  transform: translateY(-5px);
+}
+
+.choose-character.selected::after,
+.choose-character[aria-pressed="true"]::after {
+  content: "SELECTED!";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 5px 9px;
+  color: #080609;
+  background: #f4bd45;
+  border: 2px solid #080609;
+  font-family: 'Bangers', cursive;
+  font-size: 15px;
+  transform: rotate(-5deg);
+}
+
+@media (max-width: 600px) {
+  .character-modal-box {
+    padding: 15px 9px;
+  }
+
+  .character-choices {
+    gap: 7px;
+  }
+
+  .choose-character {
+    min-height: 190px;
+    padding: 7px 4px;
+    border-width: 3px;
+  }
+
+  .choose-character img {
+    height: 115px;
+  }
+
+  .choose-character h3 {
+    font-size: 13px;
+  }
+
+  .choose-character span {
+    font-size: 8px;
+  }
+}
