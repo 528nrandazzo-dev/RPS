@@ -685,3 +685,256 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+/* =================================
+   SECRET WARS CINEMATIC BATTLE FX
+================================= */
+
+/* General fighter movement */
+.fighter {
+    position: relative;
+    animation: fighterEntrance 1s ease-out;
+    transform-origin: center bottom;
+}
+
+@keyframes fighterEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(.7);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CAPTAIN AMERICA SHIELD THROW */
+.playerSide.attacking .fighter,
+.opponentSide.attacking .fighter {
+    animation: shieldAttack .8s ease-in-out;
+}
+
+.shield-effect {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle,
+        #fff 0 15%,
+        #bd1717 16% 35%,
+        #fff 36% 55%,
+        #174caa 56% 75%,
+        #bd1717 76%);
+    border: 4px solid silver;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.attacking .shield-effect {
+    animation: shieldThrow 1.1s ease-in-out;
+}
+
+@keyframes shieldThrow {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0);
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(400px, -100px) rotate(1000deg);
+    }
+}
+
+@keyframes shieldAttack {
+    0%, 100% { transform: translateX(0); }
+    30% { transform: translateX(35px) rotate(-8deg); }
+    60% { transform: translateX(-10px); }
+}
+
+/* IRON MAN BLUE REPULSOR BLAST */
+.iron-blast {
+    position: absolute;
+    width: 120px;
+    height: 25px;
+    border-radius: 50%;
+    background: #35caff;
+    box-shadow:
+        0 0 15px #35caff,
+        0 0 35px #168dff,
+        0 0 65px #0066ff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.attacking .iron-blast {
+    animation: repulsorBlast .8s ease-out;
+}
+
+@keyframes repulsorBlast {
+    0% {
+        opacity: 0;
+        transform: scaleX(.1);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(350px) scaleX(2);
+    }
+}
+
+/* THANOS INFINITY GAUNTLET */
+.gauntlet-effect {
+    position: absolute;
+    width: 100px;
+    height: 130px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #d5a42c, #75440c);
+    box-shadow: 0 0 20px #ffb52b;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.attacking .gauntlet-effect {
+    animation: gauntletPower 1.5s ease-in-out;
+}
+
+@keyframes gauntletPower {
+    0% {
+        opacity: 0;
+        transform: scale(.5) rotate(-15deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(0);
+        box-shadow: 0 0 50px gold;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+        box-shadow: 0 0 100px purple;
+    }
+}
+
+/* CINEMATIC IMPACT */
+.impact-active {
+    animation: arenaImpact .5s ease-in-out;
+}
+
+@keyframes arenaImpact {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-12px); }
+    40% { transform: translateX(12px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+}
+
+/* SCREEN FLASH */
+.flash-active {
+    animation: battleFlash .5s ease-out;
+}
+
+@keyframes battleFlash {
+    0% { background: white; opacity: .9; }
+    100% { background: white; opacity: 0; }
+}
+
+/* =================================
+   IRON MAN VS THANOS SPECIAL FINALE
+================================= */
+
+.endgame-finale {
+    animation: finaleDarkness 2s ease-in-out;
+}
+
+@keyframes finaleDarkness {
+    0% { filter: brightness(1); }
+    40% { filter: brightness(.2); }
+    75% { filter: brightness(.5); }
+    100% { filter: brightness(1); }
+}
+
+.stones-glow {
+    animation: infinityStones 2s infinite alternate;
+}
+
+@keyframes infinityStones {
+    from {
+        filter: drop-shadow(0 0 5px gold);
+    }
+    to {
+        filter:
+            drop-shadow(0 0 20px gold)
+            drop-shadow(0 0 35px purple);
+    }
+}
+
+.snap-flash {
+    animation: snapFlash 1.5s ease-out;
+}
+
+@keyframes snapFlash {
+    0% {
+        opacity: 0;
+        background: white;
+    }
+    15% {
+        opacity: 1;
+        background: white;
+    }
+    100% {
+        opacity: 0;
+        background: transparent;
+    }
+}
+
+.iron-man-finale {
+    animation: ironManFinale 2s ease-in-out;
+}
+
+@keyframes ironManFinale {
+    0% { transform: scale(1); filter: brightness(1); }
+    40% { transform: scale(1.08); filter: brightness(2); }
+    70% { transform: scale(1.03); filter: brightness(1.5); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* RESPONSIVE EFFECTS */
+@media (max-width: 600px) {
+    .shield-effect {
+        width: 55px;
+        height: 55px;
+    }
+
+    .iron-blast {
+        width: 70px;
+    }
+
+    .gauntlet-effect {
+        width: 65px;
+        height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fighter,
+    .shield-effect,
+    .iron-blast,
+    .gauntlet-effect,
+    .impact-active,
+    .flash-active,
+    .endgame-finale,
+    .stones-glow,
+    .snap-flash,
+    .iron-man-finale {
+        animation-duration: 0.01ms !important;
+    }
+}
