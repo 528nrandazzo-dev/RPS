@@ -17,11 +17,9 @@ document.getElementById("playerLabel").textContent = playerName;
 document.querySelector(".player-side .fighter-name").textContent =
     playerName;
 
-
 // UNLOCK DOCTOR DOOM
 document.getElementById("doomBtn").hidden =
     normalizedName !== "doctor doom";
-
 
 // GAME VARIABLES
 let playerWins = 0;
@@ -38,14 +36,12 @@ const playerImage = document.getElementById("playerImg");
 const computerImage = document.getElementById("computerImg");
 const arena = document.getElementById("battleArena");
 
-
 // COMPUTER RANDOM CHOICE
 function getComputerChoice() {
     let choices = ["CA", "Iron Man", "Thanos"];
 
     return choices[Math.floor(Math.random() * choices.length)];
 }
-
 
 // DETERMINE WINNER
 function determineWinner(playerChoice, computerChoice) {
@@ -69,7 +65,6 @@ function determineWinner(playerChoice, computerChoice) {
     return "computer";
 }
 
-
 // PLAY ROUND
 function playRound(playerChoice) {
 
@@ -80,17 +75,21 @@ function playRound(playerChoice) {
         normalizedName !== "doctor doom"
     ) return;
 
-    // LOCK BUTTONS DURING ANIMATION
     animationLocked = true;
 
     buttons.forEach(button => button.disabled = true);
 
     clearTimeout(animationTimer);
 
-    // COMPUTER ALWAYS CHOOSES A CHARACTER
+    // SHOW BATTLE ARENA
+    document.body.classList.add("battle-mode");
+
+    // COMPUTER CHOOSES
     let computerChoice = getComputerChoice();
 
-    // RESET IMAGES TO RESTART ANIMATIONS
+    // RESTART ANIMATIONS
+    arena.classList.remove("battle-running");
+
     playerImage.src = "images/mystery.svg";
     computerImage.src = "images/mystery.svg";
 
@@ -105,13 +104,18 @@ function playRound(playerChoice) {
     // SET COMPUTER IMAGE
     computerImage.src = "images/" + computerChoice + ".png";
 
-    void arena.offsetWidth;
-
     console.log("Player picked:", playerChoice);
     console.log("Computer picked:", computerChoice);
 
     // DETERMINE WINNER
     let result = determineWinner(playerChoice, computerChoice);
+
+    // SET ANIMATION OUTCOME
+    arena.dataset.outcome = result;
+
+    void arena.offsetWidth;
+
+    arena.classList.add("battle-running");
 
     // UPDATE SCORE
     let resultText = document.getElementById("roundResult");
@@ -134,10 +138,12 @@ function playRound(playerChoice) {
         gameOver = true;
     }
 
-    // UNLOCK OR SHOW FINAL WINNER AFTER ANIMATION
+    // FINISH ANIMATION
     animationTimer = setTimeout(function() {
 
         animationLocked = false;
+
+        arena.classList.remove("battle-running");
 
         if (gameOver) {
 
@@ -157,15 +163,12 @@ function playRound(playerChoice) {
 
                 winBanner.classList.add("computer-victory");
             }
-
         }
 
         buttons.forEach(button => button.disabled = gameOver);
 
     }, 3400);
-
 }
-
 
 // RESET GAME
 function resetGame() {
@@ -183,7 +186,8 @@ function resetGame() {
     playerImage.src = "images/mystery.svg";
     computerImage.src = "images/mystery.svg";
 
-    void arena.offsetWidth;
+    arena.classList.remove("battle-running");
+    arena.dataset.outcome = "tie";
 
     document.getElementById("roundResult").textContent =
         "WAITING FOR BATTLE...";
@@ -199,3 +203,27 @@ function resetGame() {
 
     buttons.forEach(button => button.disabled = false);
 }
+
+// CONNECT CHARACTER BUTTONS
+buttons.forEach(button => {
+    button.addEventListener("click", function() {
+        playRound(this.dataset.character);
+    });
+});
+
+// CONNECT RESET BUTTON
+document.getElementById("resetBtn").addEventListener("click", resetGame);
+
+// RETURN TO CHARACTER SELECT
+document.getElementById("backToSelect").addEventListener("click", function() {
+    resetGame();
+    document.body.classList.remove("battle-mode");
+});
+
+// SKIP SCENE
+document.getElementById("skipScene").addEventListener("click", function() {
+    clearTimeout(animationTimer);
+    animationLocked = false;
+    arena.classList.remove("battle-running");
+    buttons.forEach(button => button.disabled = gameOver);
+});
