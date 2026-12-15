@@ -5,180 +5,176 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secret Wars - Battle Arena</title>
-
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header class="top-bar">
-  <a href="index.html" class="back-button">← BACK TO MENU</a>
-  <div class="mini-logo">SECRET <span>WARS</span></div>
-  <div class="top-label">BATTLEWORLD CHAMPIONSHIP</div>
-</header>
+  <header class="top-bar">
+    <a href="index.html" class="back-button">← BACK TO BATTLEWORLD</a>
+    <div class="mini-logo">MARVEL SECRET WARS</div>
+  </header>
 
-<main class="battle-screen">
+  <main class="battle-screen">
 
-  <section class="battle-heading">
-    <p class="battle-subtitle">THE ULTIMATE SHOWDOWN</p>
-    <h1>SECRET <span>WARS</span></h1>
-    <p id="welcomePlayer">WELCOME, CHAMPION!</p>
-  </section>
+    <h1 class="battle-heading" id="welcomePlayer">
+      WELCOME TO BATTLEWORLD!
+    </h1>
 
-  <!-- SCOREBOARD -->
-  <section class="scoreboard">
-
-    <div class="score-box player-score">
-      <span class="score-label">YOUR SCORE</span>
-      <strong id="playerScore">0</strong>
-    </div>
-
-    <div class="score-divider">VS</div>
-
-    <div class="score-box computer-score">
-      <span class="score-label">COMPUTER SCORE</span>
-      <strong id="computerScore">0</strong>
-    </div>
-
-  </section>
-
-  <!-- ARENA -->
-  <section class="battle-arena" id="battleArena">
-
-    <div class="sun-glow"></div>
-
-    <div class="city-buildings">
-      <div class="building building-one"></div>
-      <div class="building building-two"></div>
-      <div class="building building-three"></div>
-      <div class="building building-four"></div>
-      <div class="building building-five"></div>
-    </div>
-
-    <div class="smoke smoke-one"></div>
-    <div class="smoke smoke-two"></div>
-    <div class="smoke smoke-three"></div>
-
-    <div class="fire fire-one"></div>
-    <div class="fire fire-two"></div>
-
-    <div class="sparks"></div>
-
-    <!-- PLAYER -->
-    <div class="fighter player-side" id="playerSide">
-
-      <div class="fighter-aura"></div>
-      <div class="fighter-shadow"></div>
-
-      <div class="fighter-image-frame">
-        <img
-          id="playerImg"
-          src="images/CA.png"
-          alt="Your champion"
-        >
+    <div class="scoreboard">
+      <div class="score-card player-score">
+        <span class="score-label">YOUR SCORE</span>
+        <span class="score-number" id="playerScore">0</span>
       </div>
 
-      <h2 class="fighter-name" id="playerName">
-        YOUR CHAMPION
-      </h2>
+      <div class="score-divider">VS</div>
 
-      <p class="fighter-title">PLAYER</p>
-
+      <div class="score-card computer-score">
+        <span class="score-label">COMPUTER SCORE</span>
+        <span class="score-number" id="computerScore">0</span>
+      </div>
     </div>
 
-    <!-- VS -->
-    <div class="versus-mark">VS</div>
+    <section class="battle-arena" id="battleArena">
 
-    <!-- COMPUTER -->
-    <div class="fighter opponent-side" id="opponentSide">
+      <div class="sun-glow"></div>
 
-      <div class="fighter-aura"></div>
-      <div class="fighter-shadow"></div>
-
-      <div class="fighter-image-frame">
-        <img
-          id="computerImg"
-          src="images/Thanos.png"
-          alt="Computer opponent"
-        >
+      <div class="city-buildings">
+        <div class="building building-one"></div>
+        <div class="building building-two"></div>
+        <div class="building building-three"></div>
+        <div class="building building-four"></div>
+        <div class="building building-five"></div>
       </div>
 
-      <h2 class="fighter-name" id="computerName">
-        COMPUTER
-      </h2>
+      <div class="smoke smoke-one"></div>
+      <div class="smoke smoke-two"></div>
+      <div class="smoke smoke-three"></div>
 
-      <p class="fighter-title">OPPONENT</p>
+      <div class="fire fire-one"></div>
+      <div class="fire fire-two"></div>
 
-    </div>
+      <div class="sparks"></div>
 
-    <div class="arena-floor">
-      <div class="floor-crack crack-one"></div>
-      <div class="floor-crack crack-two"></div>
-      <div class="floor-crack crack-three"></div>
-    </div>
+      <!-- PLAYER -->
+      <div class="fighter player-side" id="playerSide">
 
-    <!-- EFFECTS -->
-    <div class="impact-effect" id="impactEffect">
+        <div class="fighter-aura"></div>
+        <div class="fighter-shadow"></div>
+
+        <div class="fighter-image-frame">
+          <img
+            id="playerImg"
+            src="images/CA.png"
+            alt="Captain America"
+          >
+        </div>
+
+        <h2 class="fighter-name" id="playerName">
+          Captain America
+        </h2>
+
+        <p class="fighter-title">YOUR CHAMPION</p>
+      </div>
+
+      <div class="versus-mark">VS</div>
+
+      <!-- COMPUTER -->
+      <div class="fighter opponent-side" id="opponentSide">
+
+        <div class="fighter-aura"></div>
+        <div class="fighter-shadow"></div>
+
+        <div class="fighter-image-frame">
+          <img
+            id="computerImg"
+            src="images/Thanos.png"
+            alt="Computer opponent"
+          >
+        </div>
+
+        <h2 class="fighter-name" id="computerName">
+          COMPUTER
+        </h2>
+
+        <p class="fighter-title">COMPUTER CHAMPION</p>
+      </div>
+
+      <div class="arena-floor"></div>
+      <div class="floor-crack"></div>
+
+      <div class="impact-effect" id="impactEffect"></div>
       <div class="shield-effect"></div>
       <div class="iron-blast"></div>
       <div class="gauntlet-effect"></div>
-    </div>
+      <div class="flash-effect" id="flashEffect"></div>
 
-    <div class="flash-effect" id="flashEffect"></div>
-    <div class="impact-text" id="impactText"></div>
+      <div class="impact-text" id="impactText"></div>
 
-  </section>
+    </section>
 
-  <!-- STATUS -->
-  <section class="battle-status">
+    <!-- BATTLE STATUS -->
+    <section class="battle-status">
+      <p class="automatic-label">
+        <span class="pulse-dot"></span>
+        BATTLE STATUS
+      </p>
 
-    <div class="automatic-label">
-      <span class="pulse-dot"></span>
-      AUTOMATIC BATTLE SYSTEM
-    </div>
+      <h2 id="roundMessage">
+        PREPARE FOR BATTLE!
+      </h2>
+    </section>
 
-    <h2 id="roundMessage">PREPARE FOR BATTLE!</h2>
+    <!-- BATTLE CONTROLS -->
+    <div class="battle-controls">
 
-    <p class="battle-instructions">
-      First champion to reach 3 points wins!
-    </p>
+      <button type="button" id="nextRoundBtn" class="battle-button">
+        NEXT ROUND →
+      </button>
 
-  </section>
-
-  <!-- BUTTONS -->
-  <section class="battle-controls">
-
-    <button type="button" id="nextRoundBtn" class="battle-button">
-      START / NEXT ROUND
-    </button>
-
-    <button type="button" id="resetBtn" class="reset-button">
-      RESET GAME
-    </button>
-
-  </section>
-
-  <!-- RESULT POPUP -->
-  <div class="popup-overlay" id="resultPopup">
-
-    <div class="result-popup">
-
-      <p class="popup-label">BATTLEWORLD RESULTS</p>
-
-      <h2 id="popupTitle">VICTORY!</h2>
-
-      <p id="popupMessage">THE BATTLE IS OVER!</p>
-
-      <button type="button" id="popupButton" class="battle-button">
-        CONTINUE
+      <button type="button" id="resetBtn" class="reset-button">
+        RESET BATTLE
       </button>
 
     </div>
 
-  </div>
+    <!-- ORIGINAL JAVASCRIPT COMPATIBILITY -->
+    <!-- Kept hidden so the original script can still find its elements. -->
+    <div hidden aria-hidden="true">
 
-</main>
+      <button type="button" id="captain">Captain America</button>
+      <button type="button" id="ironman">Iron Man</button>
+      <button type="button" id="thanos">Thanos</button>
+
+      <p id="result"></p>
+      <p id="playerChoice"></p>
+      <p id="computerChoice"></p>
+      <p id="score"></p>
+
+    </div>
+
+    <!-- WINNER POPUP -->
+    <div class="popup-overlay" id="resultPopup">
+
+      <div class="result-popup">
+
+        <h1 id="popupTitle">VICTORY!</h1>
+
+        <p id="popupMessage">
+          THE BATTLE IS OVER!
+        </p>
+
+        <button type="button" id="popupButton">
+          PLAY AGAIN
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="script.js" defer></script>
 
 </body>
 </html>

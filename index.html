@@ -1,10 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Secret Wars - Battleworld</title>
+
   <link rel="stylesheet" href="menu.css">
 </head>
 
@@ -12,16 +15,26 @@
 
   <div class="comic-background"></div>
 
+  <!-- HEADER -->
   <header class="menu-header">
     <div class="mini-logo">MARVEL-STYLE COMIC GAME</div>
+
     <h1>SECRET <span>WARS</span></h1>
-    <p class="header-subtitle">THE BATTLE FOR BATTLEWORLD</p>
+
+    <p class="header-subtitle">
+      THE BATTLE FOR BATTLEWORLD
+    </p>
   </header>
 
+
+  <!-- MAIN MENU -->
   <main class="menu-container">
 
+    <!-- INTRODUCTION -->
     <section class="comic-panel introduction">
+
       <div class="panel-label">ISSUE #001</div>
+
       <h2>THREE CHAMPIONS. ONE WORLD.</h2>
 
       <p>
@@ -33,13 +46,19 @@
       <a href="#registration" class="ready-button">
         READY TO PLAY!
       </a>
+
     </section>
 
+
+    <!-- RULES -->
     <section class="comic-panel rules-panel">
+
       <div class="panel-label">THE RULES</div>
+
       <h2>HOW TO PLAY</h2>
 
       <div class="rules-grid">
+
         <div class="rule">
           <span>01</span>
           <p>Enter your name.</p>
@@ -59,17 +78,24 @@
           <span>04</span>
           <p>Watch the automatic battle and score 3 points first!</p>
         </div>
+
       </div>
+
     </section>
 
+
+    <!-- CHAMPIONS -->
     <section class="comic-panel champions-panel">
+
       <div class="panel-label">KNOW YOUR CHAMPIONS</div>
+
       <h2>WHO HAS THE ADVANTAGE?</h2>
 
       <div class="champion-list">
 
         <article class="champion-info captain-info">
           <div class="champion-number">01</div>
+
           <div>
             <h3>CAPTAIN AMERICA</h3>
             <p>Leadership, strategy and determination give him the edge over Iron Man.</p>
@@ -79,6 +105,7 @@
 
         <article class="champion-info iron-info">
           <div class="champion-number">02</div>
+
           <div>
             <h3>IRON MAN</h3>
             <p>Advanced technology and powerful armor give him the edge over Thanos.</p>
@@ -88,6 +115,7 @@
 
         <article class="champion-info thanos-info">
           <div class="champion-number">03</div>
+
           <div>
             <h3>THANOS</h3>
             <p>Incredible strength and cosmic power give him the edge over Captain America.</p>
@@ -97,8 +125,12 @@
 
       </div>
 
-      <p class="draw-note">SAME CHARACTER VS SAME CHARACTER = DRAW!</p>
+      <p class="draw-note">
+        SAME CHARACTER VS SAME CHARACTER = DRAW!
+      </p>
+
     </section>
+
 
     <footer>
       SECRET WARS // BATTLEWORLD CHAMPIONSHIP
@@ -106,14 +138,20 @@
 
   </main>
 
-  <!-- VISUAL NAME AND FIGHTER SELECTION -->
+
+  <!-- REGISTRATION AND CHARACTER SELECTION -->
   <section class="selection-section" id="registration">
+
     <div class="selection-box">
+
       <p class="modal-label">BATTLEWORLD REGISTRATION</p>
+
       <h2>WHO ARE YOU, CHAMPION?</h2>
+
       <p>Enter your name before entering the arena.</p>
 
       <form action="game.html" method="get">
+
         <input
           type="text"
           name="playerName"
@@ -127,33 +165,75 @@
         <div class="character-choices">
 
           <label class="choose-character">
-            <input type="radio" name="character" value="CA" required>
-            <img src="images/CA.png" alt="Captain America">
+
+            <input
+              type="radio"
+              name="character"
+              value="CA"
+              required
+            >
+
+            <img
+              src="images/CA.png"
+              alt="Captain America"
+            >
+
             <h3>CAPTAIN AMERICA</h3>
+
             <span>THE FIRST AVENGER</span>
+
           </label>
 
+
           <label class="choose-character">
-            <input type="radio" name="character" value="Iron Man">
-<img src="images/Iron Man.png" alt="Iron Man">
+
+            <input
+              type="radio"
+              name="character"
+              value="Iron Man"
+            >
+
+            <img
+              src="images/Iron Man.png"
+              alt="Iron Man"
+            >
+
             <h3>IRON MAN</h3>
+
             <span>THE ARMORED AVENGER</span>
+
           </label>
 
+
           <label class="choose-character">
-            <input type="radio" name="character" value="Thanos">
-            <img src="images/Thanos.png" alt="Thanos">
+
+            <input
+              type="radio"
+              name="character"
+              value="Thanos"
+            >
+
+            <img
+              src="images/Thanos.png"
+              alt="Thanos"
+            >
+
             <h3>THANOS</h3>
+
             <span>THE MAD TITAN</span>
+
           </label>
 
         </div>
 
         <button class="ready-button" type="submit">
-          ENTER THE BATTLE ARENA
+          ENTER THE BATTLE ARENA →
         </button>
+
       </form>
+
     </div>
+
   </section>
 
 </body>

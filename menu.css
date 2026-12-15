@@ -313,3 +313,201 @@ footer {
     padding: 20px;
   }
 }
+
+/* ==================================
+   SECRET WARS MENU IMPROVEMENTS
+================================== */
+
+/* REGISTRATION SECTION */
+
+.selection-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 20px;
+}
+
+.selection-box {
+  position: relative;
+  z-index: 2;
+  border-radius: 4px;
+  max-width: 1000px;
+}
+
+/* PLAYER NAME INPUT */
+
+.selection-box form > input {
+  display: block;
+  margin: 25px auto;
+  width: min(400px, 100%);
+  min-height: 52px;
+  padding: 14px 18px;
+  outline: none;
+  border-radius: 3px;
+  font-family: Arial, sans-serif;
+  transition: 0.25s ease;
+}
+
+.selection-box form > input:focus {
+  border-color: #ffcf58;
+  box-shadow: 0 0 15px rgba(255, 190, 50, 0.35);
+}
+
+.selection-box form > input::placeholder {
+  color: #999;
+  letter-spacing: 2px;
+}
+
+/* CHARACTER CARDS */
+
+.character-choices {
+  align-items: stretch;
+}
+
+.choose-character {
+  position: relative;
+  min-width: 0;
+  min-height: 290px;
+  border-radius: 4px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.choose-character:hover {
+  background: linear-gradient(145deg, #3a1717, #171717);
+}
+
+.choose-character:has(input:checked) {
+  border-color: #ffcf58;
+  background: linear-gradient(145deg, #481414, #202020);
+  box-shadow: 0 0 20px rgba(255, 190, 50, 0.3);
+}
+
+.choose-character input {
+  display: inline-block;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.choose-character img {
+  max-width: 100%;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.choose-character:hover img {
+  transform: scale(1.06);
+}
+
+.choose-character h3 {
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* BUTTON IMPROVEMENTS */
+
+.ready-button {
+  position: relative;
+  border-radius: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+}
+
+.ready-button:hover {
+  box-shadow: 0 0 18px rgba(255, 190, 50, 0.35);
+}
+
+.ready-button:active {
+  transform: scale(0.97);
+}
+
+.ready-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* COMIC PANEL EFFECTS */
+
+.comic-panel {
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.comic-panel:hover {
+  border-color: #e2b94f;
+}
+
+/* CHARACTER ADVANTAGES */
+
+.captain-info {
+  border-left-color: #347bc0;
+}
+
+.iron-info {
+  border-left-color: #c94b32;
+}
+
+.thanos-info {
+  border-left-color: #8050b8;
+}
+
+/* FOOTER */
+
+footer {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* MOBILE IMPROVEMENTS */
+
+@media (max-width: 650px) {
+
+  .menu-header {
+    padding-top: 25px;
+  }
+
+  .menu-header h1 {
+    font-size: clamp(42px, 12vw, 65px);
+  }
+
+  .header-subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .selection-section {
+    padding: 30px 12px;
+  }
+
+  .selection-box {
+    padding: 18px;
+  }
+
+  .choose-character {
+    min-height: 240px;
+  }
+
+  .choose-character img {
+    height: 170px;
+  }
+
+  .ready-button {
+    max-width: 100%;
+    font-size: 16px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -121,3 +121,54 @@ document.querySelectorAll(".choose-character").forEach(button => {
         window.location.href = "game.html";
     });
 });
+
+// ======================================
+// SECRET WARS - NEW ARENA CONNECTION
+// Original functions above remain unchanged
+// ======================================
+
+// Read registration information
+const gameParams = new URLSearchParams(window.location.search);
+
+const registeredName = gameParams.get("playerName");
+const registeredCharacter = gameParams.get("character");
+
+// Character information
+const arenaCharacters = {
+    "CA": {
+        name: "Captain America",
+        image: "images/CA.png"
+    },
+    "Iron Man": {
+        name: "Iron Man",
+        image: "images/Iron Man.png"
+    },
+    "Thanos": {
+        name: "Thanos",
+        image: "images/Thanos.png"
+    }
+};
+
+// Connect registration to arena
+if (document.getElementById("playerImg")) {
+
+    const chosen = arenaCharacters[registeredCharacter] ||
+                   arenaCharacters["CA"];
+
+    const nameDisplay = document.getElementById("playerName");
+    const imageDisplay = document.getElementById("playerImg");
+    const welcomeDisplay = document.getElementById("welcomePlayer");
+
+    if (nameDisplay) {
+        nameDisplay.textContent = chosen.name;
+    }
+
+    if (imageDisplay) {
+        imageDisplay.src = chosen.image;
+    }
+
+    if (welcomeDisplay) {
+        welcomeDisplay.textContent =
+            "WELCOME, " + (registeredName || "CHAMPION").toUpperCase() + "!";
+    }
+}
