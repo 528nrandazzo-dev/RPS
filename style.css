@@ -1,1241 +1,2193 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --red: #db242b;
-  --dark-red: #741319;
-  --gold: #e5b44f;
-  --gold-light: #ffdfa0;
-  --white: #f8f3e9;
-  --muted: #aaa19a;
-  --black: #08090c;
-}
+/* =========================================
+   1. PAGE
+========================================= */
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html,
-body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: 'Barlow Condensed', Impact, sans-serif;
-  color: var(--white);
-  background: #09090d;
+    margin: 0;
+    padding: 20px 12px;
+
+    background: #171717;
+    background-image:
+        radial-gradient(#ffffff 1px, transparent 1.5px);
+    background-size: 12px 12px;
+
+    color: #171717;
+    font-family: "Comic Neue", sans-serif;
+
+    overflow-x: hidden;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.comic-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+
+    background: #f2e5c9;
+
+    border: 7px solid #080808;
+    box-shadow: 10px 10px 0 #000;
 }
 
-/* PAGE STRUCTURE */
-
-.game-page {
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  display: grid;
-  grid-template-rows: 58px minmax(0, 1fr) 24px;
-  overflow: hidden;
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(113, 26, 27, 0.15), transparent 50%),
-    #0a090c;
+.container {
+    max-width: 1100px;
 }
 
-.game-page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.15;
-  background-image: radial-gradient(#aaa 0.7px, transparent 0.7px);
-  background-size: 6px 6px;
+/* =========================================
+   2. NAVBAR
+========================================= */
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 20px;
+
+    background: #c9232c;
+    border-bottom: 5px solid #111;
 }
 
-/* ROUTE TARGETS */
+.navbar-brand {
+    padding: 3px 12px;
 
-.route-target {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+    background: #f5e8ce;
+    color: #111;
+
+    border: 3px solid #111;
+
+    font-family: Bangers;
+    font-size: 33px;
+    letter-spacing: 2px;
+    text-decoration: none;
 }
 
-/* HEADER */
-
-.game-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 0 clamp(12px, 3vw, 42px);
-  background: rgba(7,7,9,0.97);
-  border-bottom: 1px solid rgba(229,180,79,0.45);
-  z-index: 3;
+.navbar-brand:hover {
+    color: #c9232c;
 }
 
-.game-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 2px;
+.nav-tag {
+    color: #ffe36b;
+
+    font-family: Bangers;
+    font-size: 22px;
+    letter-spacing: 2px;
+
+    text-shadow: 2px 2px #111;
 }
 
-.game-brand strong {
-  color: var(--gold);
+/* =========================================
+   3. COMIC HEADER
+========================================= */
+
+.comic-header {
+    margin: 22px 0 30px;
+    padding: 12px;
+
+    background: #e3242b;
+
+    border: 4px solid #111;
+    box-shadow: 6px 6px #111;
+
+    text-align: center;
 }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  color: white;
-  background: var(--red);
-  border: 2px solid var(--gold);
-  box-shadow: 3px 3px 0 #510c10;
-  font-family: Anton, Impact, sans-serif;
-  font-size: 19px;
-  transform: skew(-5deg);
+.issue-strip {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 5px 8px;
+
+    color: #ffe36b;
+    border-bottom: 3px solid #111;
+
+    font-family: Bangers;
+    font-size: 16px;
+    letter-spacing: 2px;
 }
 
-.arena-live {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #c7bcb0;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.comic-title {
+    padding: 20px 5px;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  display: inline-block;
-  border-radius: 50%;
-  background: #e12a31;
-  box-shadow: 0 0 12px #e12a31;
+.comic-title h1 {
+    margin: 0;
+
+    color: white;
+
+    font-family: Bangers;
+    font-size: clamp(38px, 7vw, 72px);
+    letter-spacing: 2px;
+
+    -webkit-text-stroke: 1px #111;
+
+    text-shadow:
+        4px 4px #111,
+        7px 7px #111;
 }
 
-.rules-link {
-  padding: 8px 13px;
-  color: var(--gold-light);
-  border: 1px solid #775d36;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1.4px;
-  transition: 0.2s ease;
+.title-caption {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 15px;
+
+    background: #111;
+    color: #ffe36b;
+
+    font-family: Bangers;
+    font-size: 20px;
+    letter-spacing: 2px;
+
+    transform: rotate(-1deg);
 }
 
-.rules-link:hover {
-  color: white;
-  background: #7b171e;
-  border-color: var(--gold);
+.header-bottom {
+    padding: 9px 5px;
+
+    background: #111;
+    color: #ffe36b;
+
+    font-family: Bangers;
+    font-size: 16px;
+    letter-spacing: 1.5px;
 }
 
-/* ARENA LAYOUT */
+/* =========================================
+   4. PANEL HEADINGS
+========================================= */
 
-.arena-layout {
-  min-height: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 10px;
-  padding: 10px clamp(12px, 2.5vw, 36px);
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    border-bottom: 4px solid #111;
+
+    font-family: Bangers;
+    font-size: 20px;
+    letter-spacing: 1.5px;
 }
 
-/* HEADING AND SCOREBOARD */
-
-.arena-heading {
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+.red-heading {
+    background: #c9232c;
+    color: white;
 }
 
-.section-kicker {
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2.2px;
+.blue-heading {
+    background: #173b69;
+    color: white;
 }
 
-.arena-title h1 {
-  margin-top: 2px;
-  font-family: Anton, Impact, sans-serif;
-  font-size: clamp(25px, 3vw, 38px);
-  line-height: 0.95;
-  letter-spacing: 1px;
+.yellow-heading {
+    background: #e8b92f;
+    color: #111;
 }
 
-.arena-title h1 span {
-  color: var(--red);
+/* =========================================
+   5. CHARACTER SELECTION
+========================================= */
+
+.selection-panel {
+    margin: 30px 0;
+
+    background: #e8d8b7;
+
+    border: 5px solid #111;
+    box-shadow: 6px 6px #c9232c;
 }
 
-.arena-title p {
-  margin-top: 5px;
-  color: #91867e;
-  font-size: 9px;
-  letter-spacing: 1.7px;
+.selection-content {
+    padding: 16px;
 }
+
+.fighters {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 18px;
+}
+
+/* Character cards */
+
+.fighter-button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 250px;
+
+    padding: 9px;
+
+    background: #fff5df;
+    color: #111;
+
+    border: 4px solid #111;
+    box-shadow: 5px 5px #c9232c;
+
+    cursor: pointer;
+    text-align: center;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+}
+
+.card-number {
+    padding: 5px;
+
+    background: #173b69;
+    color: white;
+
+    border: 2px solid #111;
+
+    font-family: Bangers;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.fighter-image-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 155px;
+    margin: 8px 0;
+
+    overflow: hidden;
+
+    background-color: #e8d8b7;
+    background-image: radial-gradient(#777 1px, transparent 1.5px);
+    background-size: 7px 7px;
+
+    border: 3px solid #111;
+}
+
+.fighter-image-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.fighter-button span {
+    display: block;
+
+    font-family: Bangers;
+    font-size: 23px;
+    line-height: 1.1;
+}
+
+.fighter-button small {
+    display: block;
+    margin-top: 4px;
+
+    color: #555;
+
+    font-family: "Comic Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.select-label {
+    margin-top: auto;
+    padding: 6px;
+
+    background: #e8b92f;
+    color: #111;
+
+    border: 2px solid #111;
+
+    font-family: Bangers;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.fighter-button:hover {
+    background: #ffe9a8;
+    transform: translateY(-5px);
+    box-shadow: 7px 7px #111;
+}
+
+.fighter-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px #111;
+}
+
+/* Disabled fighter buttons */
+
+.fighter-button:disabled {
+    opacity: 0.55;
+    filter: grayscale(0.5);
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: 3px 3px #111;
+}
+
+/* Doctor Doom card */
+
+.doom-button {
+    background: #d9e1c9;
+    border-color: #172b1b;
+    box-shadow: 5px 5px #315b35;
+}
+
+.doom-button:hover {
+    background: #c8d9ac;
+    box-shadow: 7px 7px #172b1b;
+}
+
+.doom-card-number {
+    background: #315b35;
+}
+
+.doom-image-frame {
+    background-color: #c8d3b9;
+}
+
+.doom-select {
+    background: #315b35;
+    color: white;
+}
+
+.doom-button[hidden] {
+    display: none !important;
+}
+
+.selection-caption {
+    margin-top: 17px;
+    padding: 9px;
+
+    background: #173b69;
+    color: #ffe36b;
+
+    border: 3px solid #111;
+
+    text-align: center;
+
+    font-family: Bangers;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   6. BATTLE PANEL
+========================================= */
+
+.battle-panel {
+    margin: 35px 0;
+    padding: 0 14px 14px;
+
+    background: #e8d8b7;
+
+    border: 5px solid #111;
+    box-shadow: 6px 6px #c9232c;
+}
+
+/* =========================================
+   7. SCOREBOARD
+========================================= */
 
 .scoreboard {
-  min-width: min(360px, 48%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 17px;
-  background: linear-gradient(100deg, #211619, #171519);
-  border: 1px solid #64503d;
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+
+    max-width: 550px;
+
+    margin: 18px auto;
+    padding: 12px;
+
+    background: #fff5df;
+
+    border: 4px solid #111;
+    box-shadow: 4px 4px #111;
+
+    text-align: center;
 }
 
-.score-side {
-  min-width: 65px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
+.score-card {
+    flex: 1;
+    min-width: 0;
 }
 
-.score-side span {
-  color: #c7bdb1;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.1px;
+.score-card h3 {
+    margin: 0;
+
+    color: #173b69;
+
+    font-family: Bangers;
+    font-size: 22px;
 }
 
-.score-side strong {
-  color: var(--gold-light);
-  font-family: Anton, Impact, sans-serif;
-  font-size: 30px;
-  line-height: 1;
+.score-card span {
+    display: block;
+
+    color: #c9232c;
+
+    font-family: Bangers;
+    font-size: 48px;
+
+    text-shadow: 2px 2px #e8b92f;
 }
 
-.score-vs {
-  color: var(--red);
-  font-family: Anton, Impact, sans-serif;
-  font-size: 21px;
-  font-style: italic;
+.score-versus {
+    color: #111;
+    font-family: Bangers;
+    font-size: 31px;
+
+    transform: rotate(-8deg);
 }
 
-/* BATTLE STAGE */
+/* =========================================
+   8. ARENA FRAME
+========================================= */
 
-.battle-stage {
-  min-height: 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    linear-gradient(180deg, rgba(25,21,28,0.8), rgba(11,11,15,0.95)),
-    #151216;
-  border: 1px solid #5b403d;
-  box-shadow: inset 0 0 70px rgba(0,0,0,0.7), 0 15px 35px rgba(0,0,0,0.4);
+.battle-arena {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #f5e8ce;
+
+    border: 5px solid #111;
+    box-shadow: 5px 5px #111;
 }
 
-.battle-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.23;
-  background-image: radial-gradient(#d0b6a3 0.7px, transparent 0.7px);
-  background-size: 7px 7px;
+.arena-top,
+.arena-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    padding: 9px 13px;
+
+    background: #c9232c;
+    color: white;
+
+    border-bottom: 4px solid #111;
+
+    font-family: Bangers;
+    font-size: 16px;
+    letter-spacing: 1px;
 }
-
-.stage-sun {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  z-index: -1;
-  width: min(45vw, 500px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(193,74,43,0.28), rgba(115,24,24,0.08) 46%, transparent 70%);
-  filter: blur(4px);
-}
-
-.stage-grid {
-  position: absolute;
-  inset: auto 0 0;
-  height: 43%;
-  z-index: -1;
-  opacity: 0.2;
-  background:
-    linear-gradient(rgba(214,48,43,0.4) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(214,48,43,0.4) 1px, transparent 1px);
-  background-size: 45px 25px;
-  transform: perspective(220px) rotateX(35deg) scale(1.4);
-  transform-origin: bottom;
-}
-
-.stage-horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 68%;
-  z-index: -1;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #db4531, transparent);
-  box-shadow: 0 0 20px #db4531;
-}
-
-/* CITY SILHOUETTE */
-
-.city-silhouette {
-  position: absolute;
-  inset: auto 0 8%;
-  height: 55%;
-  z-index: -1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.city-building {
-  width: 10%;
-  min-width: 28px;
-  border: 1px solid #493538;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 12px, rgba(221,115,67,0.18) 12px 14px),
-    repeating-linear-gradient(0deg, transparent 0 14px, rgba(221,115,67,0.16) 14px 16px),
-    linear-gradient(#292027, #100f13);
-}
-
-.city-one { height: 45%; }
-.city-two { height: 75%; }
-.city-three { height: 55%; }
-.city-four { height: 90%; }
-.city-five { height: 62%; }
-.city-six { height: 78%; }
-.city-seven { height: 47%; }
-
-.stage-smoke {
-  position: absolute;
-  z-index: -1;
-  width: 25%;
-  height: 50%;
-  bottom: 10%;
-  opacity: 0.2;
-  background: radial-gradient(ellipse, #8b777b, transparent 68%);
-  filter: blur(20px);
-  pointer-events: none;
-}
-
-.smoke-left {
-  left: 0;
-}
-
-.smoke-right {
-  right: 0;
-}
-
-.stage-fire {
-  position: absolute;
-  z-index: -1;
-  bottom: 9%;
-  width: 36px;
-  height: 55px;
-  opacity: 0.65;
-  background: radial-gradient(ellipse at bottom, #ffd36b 0 12%, #f04d20 35%, transparent 73%);
-  filter: blur(5px);
-}
-
-.fire-left {
-  left: 8%;
-}
-
-.fire-right {
-  right: 8%;
-}
-
-/* FIGHTER DISPLAY */
-
-.fighter-display,
-.computer-display {
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  text-align: center;
-}
-
-.fighter-display {
-  display: none;
-}
-
-/* DEFAULT CHAMPION VIEW */
-
-.player-default {
-  display: flex;
-  justify-content: center;
-  padding: 20px;
-}
-
-.unknown-fighter {
-  width: clamp(90px, 15vw, 170px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  margin: 12px 0;
-  color: var(--gold);
-  background: rgba(0,0,0,0.38);
-  border: 2px dashed #776247;
-  border-radius: 50%;
-}
-
-.unknown-fighter span {
-  font-family: Anton, Impact, sans-serif;
-  font-size: clamp(55px, 8vw, 90px);
-}
-
-.player-default h2 {
-  font-family: Anton, Impact, sans-serif;
-  font-size: clamp(17px, 2vw, 25px);
-}
-
-.player-default p {
-  max-width: 250px;
-  margin-top: 7px;
-  color: #bcb0a5;
-  font-size: 11px;
-}
-
-.player-default a {
-  margin-top: 13px;
-  padding: 8px 13px;
-  color: var(--gold-light);
-  border: 1px solid #80663c;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-/* CHARACTER ART */
-
-.fighter-side-label {
-  position: absolute;
-  top: 12px;
-  z-index: 2;
-  padding: 6px 11px;
-  color: #d9d0c6;
-  background: rgba(0,0,0,0.48);
-  border: 1px solid rgba(228,182,78,0.3);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1.2px;
-}
-
-.fighter-art {
-  min-height: 0;
-  width: 100%;
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  padding: 22px 10px 0;
-}
-
-.fighter-art img {
-  display: block;
-  max-width: 100%;
-  width: auto;
-  height: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 7px 9px rgba(0,0,0,0.9));
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.fighter-display:hover .fighter-art img {
-  transform: scale(1.035);
-  filter: drop-shadow(0 0 16px rgba(229,180,79,0.25));
-}
-
-.captain-art {
-  background: radial-gradient(ellipse at 50% 70%, rgba(40,102,169,0.32), transparent 65%);
-}
-
-.iron-art {
-  background: radial-gradient(ellipse at 50% 70%, rgba(224,74,33,0.3), transparent 65%);
-}
-
-.thanos-art {
-  background: radial-gradient(ellipse at 50% 70%, rgba(130,76,186,0.32), transparent 65%);
-}
-
-.fighter-caption {
-  width: 100%;
-  position: relative;
-  z-index: 2;
-  padding: 12px 5px 15px;
-  background: linear-gradient(transparent, rgba(5,5,8,0.96) 26%);
-}
-
-.fighter-caption > span {
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.fighter-caption h2 {
-  margin-top: 3px;
-  font-family: Anton, Impact, sans-serif;
-  font-size: clamp(22px, 3vw, 38px);
-  line-height: 1;
-  text-shadow: 0 3px 5px black;
-}
-
-.fighter-caption b {
-  display: inline-block;
-  margin-top: 7px;
-  color: #bdb3a9;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-/* CSS CHARACTER ROUTING */
-
-#captain-america:target ~ .game-page .player-default,
-#iron-man:target ~ .game-page .player-default,
-#thanos:target ~ .game-page .player-default {
-  display: none;
-}
-
-#captain-america:target ~ .game-page .player-captain,
-#iron-man:target ~ .game-page .player-iron,
-#thanos:target ~ .game-page .player-thanos {
-  display: flex;
-}
-
-/* VERSUS MARK */
-
-.stage-versus {
-  align-self: center;
-  position: relative;
-  z-index: 3;
-  width: 66px;
-  aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--gold);
-  background: linear-gradient(145deg, #a61720, #390d12);
-  box-shadow: 0 0 0 6px rgba(229,180,79,0.09), 0 0 25px rgba(217,36,43,0.5);
-  transform: rotate(-7deg);
-}
-
-.stage-versus span {
-  font-family: Anton, Impact, sans-serif;
-  font-size: 27px;
-  line-height: 1;
-  color: white;
-  font-style: italic;
-}
-
-.stage-versus small {
-  margin-top: 3px;
-  color: var(--gold-light);
-  font-size: 7px;
-  letter-spacing: 1px;
-}
-
-.stage-versus strong {
-  color: white;
-  font-family: Anton, Impact, sans-serif;
-  font-size: 12px;
-}
-
-/* COMPUTER SIDE */
-
-.computer-display {
-  justify-content: center;
-  padding: 55px 10px 20px;
-  background: radial-gradient(ellipse at center, rgba(96,24,28,0.14), transparent 68%);
-}
-
-.opponent-heading {
-  position: relative;
-  z-index: 1;
-}
-
-.opponent-glow {
-  width: 110px;
-  height: 110px;
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: -20px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: rgba(211,31,42,0.16);
-  filter: blur(20px);
-}
-
-.opponent-heading h2 {
-  font-family: Anton, Impact, sans-serif;
-  font-size: clamp(23px, 3.2vw, 40px);
-  line-height: 0.95;
-  text-shadow: 0 4px 8px black;
-}
-
-.opponent-heading p {
-  margin-top: 8px;
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.opponent-roster {
-  width: min(100%, 330px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.opponent-option {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 3px;
-  background: rgba(0,0,0,0.37);
-  border: 1px solid rgba(228,182,78,0.24);
-}
-
-.opponent-option img {
-  width: 100%;
-  height: clamp(65px, 12vh, 105px);
-  object-fit: contain;
-  filter: drop-shadow(0 3px 5px black);
-}
-
-.opponent-option span {
-  color: #c4b8ab;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-}
-
-.computer-tag {
-  margin-top: 13px;
-  padding: 6px 13px;
-  color: #f0c3a9;
-  border: 1px solid rgba(201,84,60,0.5);
-  background: rgba(104,20,24,0.27);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-}
-
-/* FLOOR AND DECORATION */
-
-.stage-floor {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 0;
-  height: 8%;
-  background: linear-gradient(180deg, rgba(42,32,35,0.4), #08090c);
-  border-top: 1px solid rgba(229,180,79,0.22);
-}
-
-.stage-crack {
-  position: absolute;
-  bottom: 4%;
-  left: 50%;
-  z-index: 0;
-  width: 160px;
-  height: 25px;
-  transform: translateX(-50%);
-  border-bottom: 2px solid rgba(214,79,55,0.42);
-  clip-path: polygon(0 0, 25% 40%, 35% 0, 50% 100%, 66% 15%, 80% 55%, 100% 0, 100% 100%, 0 100%);
-  background: rgba(183,52,42,0.12);
-}
-
-.stage-flash {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  z-index: -1;
-  background: rgba(229,180,79,0.35);
-  box-shadow: 0 0 25px rgba(229,180,79,0.3);
-}
-
-.stage-corner {
-  position: absolute;
-  bottom: 12%;
-  z-index: 2;
-  color: rgba(255,255,255,0.45);
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-.stage-corner-left {
-  left: 13px;
-}
-
-.stage-corner-right {
-  right: 13px;
-}
-
-/* BOTTOM INFORMATION */
 
 .arena-bottom {
-  min-height: 57px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 6px 12px;
-  background: rgba(22,19,21,0.96);
-  border: 1px solid #53423a;
+    justify-content: center;
+
+    background: #e8b92f;
+    color: #111;
+
+    border-top: 4px solid #111;
+    border-bottom: 0;
 }
 
-.battle-message {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* =========================================
+   9. COMIC BACKGROUND
+========================================= */
+
+.arena-background {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    min-height: 440px;
+
+    overflow: hidden;
+
+    background-color: #e52b2b;
+
+    background-image:
+        radial-gradient(#111 1px, transparent 1.5px),
+        linear-gradient(
+            180deg,
+            #e52b2b 0%,
+            #e52b2b 45%,
+            #f4ca45 45%,
+            #f4ca45 100%
+        );
+
+    background-size: 8px 8px, auto;
 }
 
-.message-icon {
-  width: 29px;
-  height: 29px;
-  flex: 0 0 29px;
-  display: grid;
-  place-items: center;
-  color: white;
-  background: var(--red);
-  font-family: Anton, Impact, sans-serif;
-  font-size: 19px;
-  transform: skew(-5deg);
+/* Comic rays */
+
+.arena-rays {
+    position: absolute;
+    z-index: 0;
+
+    inset: -70%;
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        #ffdc52 0deg 9deg,
+        #e52b2b 9deg 17deg,
+        #fff1c8 17deg 22deg
+    );
+
+    opacity: 0.38;
+
+    animation: comic-rays 45s linear infinite;
 }
 
-.battle-message div {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+@keyframes comic-rays {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-.battle-message strong {
-  color: var(--gold-light);
-  font-size: 12px;
-  letter-spacing: 1px;
+/* Stars */
+
+.arena-stars {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle, white 1px, transparent 2px),
+        radial-gradient(circle, #ffe36b 2px, transparent 3px);
+
+    background-size: 65px 65px, 113px 113px;
+
+    opacity: 0.55;
 }
 
-.battle-message span:last-child {
-  color: #a9a09a;
-  font-size: 10px;
+/* Halftone dots */
+
+.arena-halftone {
+    position: absolute;
+    z-index: 1;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 42%;
+
+    background-image:
+        radial-gradient(#111 1.2px, transparent 1.5px);
+
+    background-size: 7px 7px;
+
+    opacity: 0.28;
 }
 
-.arena-rule-summary {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 2vw, 25px);
-}
+/* =========================================
+   10. FIGHTERS
+========================================= */
 
-.arena-rule-summary div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+.fighter-side {
+    position: relative;
+    z-index: 3;
 
-.arena-rule-summary strong {
-  color: var(--red);
-  font-family: Anton, Impact, sans-serif;
-  font-size: 25px;
-}
-
-.arena-rule-summary span {
-  max-width: 55px;
-  color: #b7ada3;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-}
-
-.return-button {
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 13px;
-  color: white;
-  background: linear-gradient(110deg, #9e151c, #d52a30);
-  border: 1px solid #e9aa62;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  white-space: nowrap;
-  transition: 0.2s ease;
-}
-
-.return-button:hover {
-  background: #e6383a;
-  box-shadow: 0 0 17px rgba(219,36,43,0.3);
-}
-
-/* FOOTER */
-
-.game-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0 clamp(12px, 3vw, 40px);
-  color: #77716d;
-  background: #070708;
-  font-size: 8px;
-  letter-spacing: 1.4px;
-}
-
-/* RULES POP-UP */
-
-.arena-rules-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  background: rgba(0,0,0,0.9);
-  backdrop-filter: blur(8px);
-}
-
-.arena-rules-modal:target {
-  display: flex;
-}
-
-.arena-rules-card {
-  width: min(510px, 100%);
-  position: relative;
-  padding: 30px;
-  background:
-    radial-gradient(circle at 50% 0, rgba(157,25,32,0.22), transparent 60%),
-    #171619;
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 0 6px rgba(229,180,79,0.07), 0 20px 80px black;
-}
-
-.arena-modal-close {
-  position: absolute;
-  top: 8px;
-  right: 15px;
-  color: #ddd;
-  font-family: Arial, sans-serif;
-  font-size: 30px;
-}
-
-.arena-modal-close:hover {
-  color: var(--red);
-}
-
-.arena-rules-card h2 {
-  margin: 8px 0 17px;
-  font-family: Anton, Impact, sans-serif;
-  font-size: 37px;
-}
-
-.arena-rules-card h2 span {
-  color: var(--red);
-}
-
-.arena-rule-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  min-height: 67px;
-  padding: 6px 10px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-}
-
-.arena-rule-row img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-}
-
-.arena-rule-row div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.arena-rule-row strong {
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.arena-rule-row span {
-  color: #aaa19a;
-  font-size: 12px;
-}
-
-.arena-draw,
-.arena-first-to {
-  margin-top: 10px;
-  padding: 12px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1.4px;
-  background: rgba(255,255,255,0.04);
-  border-left: 3px solid var(--gold);
-}
-
-.arena-first-to {
-  border-left-color: var(--red);
-}
-
-.arena-rules-card .return-button {
-  width: 100%;
-  margin-top: 17px;
-}
-
-/* RESPONSIVE ARENA */
-
-@media (max-width: 720px) {
-  .game-page {
-    grid-template-rows: 48px minmax(0, 1fr) 19px;
-  }
-
-  .game-header {
-    padding: 0 9px;
-  }
-
-  .game-brand {
-    gap: 6px;
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-
-  .brand-mark {
-    width: 29px;
-    height: 29px;
-    font-size: 16px;
-  }
-
-  .arena-live {
-    font-size: 8px;
-    letter-spacing: 0.7px;
-  }
-
-  .rules-link {
-    padding: 6px 8px;
-    font-size: 8px;
-    letter-spacing: 0.5px;
-  }
-
-  .arena-layout {
-    gap: 6px;
-    padding: 6px;
-  }
-
-  .arena-heading {
-    min-height: 55px;
-    gap: 7px;
-  }
-
-  .arena-title .section-kicker {
-    font-size: 7px;
-    letter-spacing: 1px;
-  }
-
-  .arena-title h1 {
-    font-size: clamp(19px, 5vw, 28px);
-  }
-
-  .arena-title p {
-    font-size: 7px;
-    letter-spacing: 0.6px;
-  }
-
-  .scoreboard {
-    min-width: 47%;
-    gap: 4px;
-    padding: 6px;
-  }
-
-  .score-side {
-    min-width: 0;
-    gap: 4px;
+    display: flex;
     flex-direction: column;
-  }
+    align-items: center;
+    justify-content: flex-end;
 
-  .score-side span {
-    font-size: 7px;
-    letter-spacing: 0.5px;
-  }
+    width: 41%;
+    min-width: 0;
+    min-height: 360px;
 
-  .score-side strong {
-    font-size: 22px;
-  }
-
-  .score-vs {
-    font-size: 15px;
-  }
-
-  .battle-stage {
-    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
-    gap: 2px;
-  }
-
-  .fighter-side-label {
-    top: 7px;
-    padding: 4px;
-    font-size: 6px;
-    letter-spacing: 0.4px;
-  }
-
-  .fighter-art {
-    padding: 25px 1px 0;
-  }
-
-  .fighter-caption {
-    padding: 8px 2px 10px;
-  }
-
-  .fighter-caption > span {
-    font-size: 6px;
-    letter-spacing: 0.7px;
-  }
-
-  .fighter-caption h2 {
-    font-size: clamp(13px, 3.6vw, 22px);
-  }
-
-  .fighter-caption b {
-    margin-top: 4px;
-    font-size: 6px;
-    letter-spacing: 0.5px;
-  }
-
-  .stage-versus {
-    width: 32px;
-    border-width: 1px;
-    box-shadow: 0 0 0 3px rgba(229,180,79,0.08), 0 0 12px rgba(217,36,43,0.45);
-  }
-
-  .stage-versus span {
-    font-size: 14px;
-  }
-
-  .stage-versus small {
-    font-size: 5px;
-  }
-
-  .stage-versus strong {
-    font-size: 8px;
-  }
-
-  .computer-display {
-    padding: 35px 2px 15px;
-  }
-
-  .opponent-heading h2 {
-    font-size: clamp(16px, 4vw, 23px);
-  }
-
-  .opponent-heading p {
-    margin-top: 5px;
-    font-size: 7px;
-    letter-spacing: 0.7px;
-  }
-
-  .opponent-roster {
-    gap: 3px;
-    margin-top: 12px;
-  }
-
-  .opponent-option {
-    padding: 4px 1px;
-    gap: 3px;
-  }
-
-  .opponent-option img {
-    height: clamp(40px, 9vh, 65px);
-  }
-
-  .opponent-option span {
-    font-size: 6px;
-    letter-spacing: 0;
-  }
-
-  .computer-tag {
-    margin-top: 7px;
-    padding: 4px;
-    font-size: 6px;
-    letter-spacing: 0.5px;
-  }
-
-  .unknown-fighter {
-    width: 65px;
-  }
-
-  .unknown-fighter span {
-    font-size: 40px;
-  }
-
-  .player-default h2 {
-    font-size: 13px;
-  }
-
-  .player-default p {
-    font-size: 8px;
-  }
-
-  .player-default a {
-    font-size: 8px;
-  }
-
-  .arena-bottom {
-    min-height: 43px;
-    gap: 5px;
-    padding: 4px;
-  }
-
-  .message-icon {
-    width: 22px;
-    height: 22px;
-    flex-basis: 22px;
-    font-size: 14px;
-  }
-
-  .battle-message {
-    gap: 5px;
-  }
-
-  .battle-message strong {
-    font-size: 8px;
-    letter-spacing: 0.3px;
-  }
-
-  .battle-message span:last-child {
-    font-size: 7px;
-  }
-
-  .arena-rule-summary {
-    gap: 6px;
-  }
-
-  .arena-rule-summary div {
-    gap: 2px;
-  }
-
-  .arena-rule-summary strong {
-    font-size: 17px;
-  }
-
-  .arena-rule-summary span {
-    max-width: 32px;
-    font-size: 6px;
-    letter-spacing: 0;
-  }
-
-  .return-button {
-    min-height: 29px;
-    padding: 0 6px;
-    font-size: 7px;
-    letter-spacing: 0.3px;
-  }
-
-  .game-footer {
-    padding: 0 7px;
-    font-size: 6px;
-    letter-spacing: 0.5px;
-  }
-
-  .arena-rules-card {
-    padding: 23px 16px;
-  }
+    padding: 12px 4px;
 }
 
-@media (max-height: 620px) and (min-width: 721px) {
-  .game-page {
-    grid-template-rows: 45px minmax(0, 1fr) 18px;
-  }
-
-  .arena-layout {
-    gap: 5px;
-    padding: 5px 15px;
-  }
-
-  .arena-heading {
-    min-height: 48px;
-  }
-
-  .scoreboard {
+.fighter-name {
     padding: 5px 12px;
-  }
+    margin-bottom: 8px;
 
-  .score-side strong {
-    font-size: 23px;
-  }
+    background: #fff0a6;
+    color: #111;
 
-  .fighter-caption {
-    padding: 6px;
-  }
+    border: 3px solid #111;
+    box-shadow: 3px 3px #111;
 
-  .fighter-caption h2 {
-    font-size: 23px;
-  }
+    font-family: Bangers;
+    font-size: 20px;
 
-  .opponent-roster {
-    margin-top: 9px;
-  }
-
-  .opponent-option img {
-    height: 65px;
-  }
-
-  .arena-bottom {
-    min-height: 45px;
-  }
+    transform: rotate(-2deg);
 }
+
+.computer-side .fighter-name {
+    background: #173b69;
+    color: white;
+
+    transform: rotate(2deg);
+}
+
+.fighter-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 290px;
+}
+
+.fighter-frame img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(4px 5px 0 #111);
+}
+
+/* VS */
+
+.arena-vs {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 70px;
+    height: 70px;
+
+    background: #ffe36b;
+    color: #c9232c;
+
+    border: 4px solid #111;
+    border-radius: 50%;
+
+    box-shadow: 4px 4px #111;
+
+    transform: rotate(-10deg);
+}
+
+.arena-vs span {
+    font-family: Bangers;
+    font-size: 29px;
+}
+
+/* =========================================
+   11. COMIC ACTION WORDS
+========================================= */
+
+.action-burst {
+    position: absolute;
+    z-index: 6;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    background: #ffe36b;
+    color: #c9232c;
+
+    clip-path: polygon(
+        50% 0%, 61% 25%, 90% 10%,
+        78% 38%, 100% 50%, 75% 63%,
+        90% 90%, 60% 77%, 50% 100%,
+        38% 75%, 10% 90%, 25% 62%,
+        0% 50%, 25% 37%, 10% 10%,
+        40% 24%
+    );
+
+    font-family: Bangers;
+    font-size: 19px;
+
+    text-shadow: 1px 1px white;
+    pointer-events: none;
+}
+
+.burst-left {
+    top: 10%;
+    left: 3%;
+    transform: rotate(-12deg);
+}
+
+.burst-right {
+    right: 3%;
+    bottom: 15%;
+    transform: rotate(12deg);
+}
+
+/* Floor */
+
+.arena-floor {
+    position: absolute;
+    z-index: 2;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 11%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #173b69 0 50px,
+        #254f7c 50px 100px
+    );
+
+    border-top: 4px solid #111;
+    pointer-events: none;
+}
+
+/* =========================================
+   12. ANIMATION ELEMENTS
+========================================= */
+
+.blast-effect,
+.dust-effect,
+.shield-effect,
+.doom-energy {
+    position: absolute;
+    z-index: 8;
+
+    pointer-events: none;
+}
+
+/* Iron Man blast */
+
+.blast-effect {
+    top: 43%;
+    left: 25%;
+
+    width: 155px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        white 0%,
+        #ffe36b 28%,
+        #ef7a28 60%,
+        transparent 75%
+    );
+
+    filter: drop-shadow(0 0 10px #ef7a28);
+    opacity: 0;
+}
+
+/* Thanos dust */
+
+.dust-effect {
+    top: 30%;
+    right: 12%;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle, #fff3d4 2px, transparent 4px),
+        radial-gradient(circle, #e9bd4d 3px, transparent 5px),
+        radial-gradient(circle, #bd3035 2px, transparent 4px);
+
+    background-size: 17px 19px, 25px 27px, 31px 23px;
+
+    filter: drop-shadow(0 0 8px #e9bd4d);
+    opacity: 0;
+}
+
+/* Captain America shield */
+
+.shield-effect {
+    top: 42%;
+    left: 25%;
+
+    width: 80px;
+    height: 80px;
+
+    border: 6px solid #111;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        white 0 14%,
+        #bd3035 15% 34%,
+        white 35% 50%,
+        #2461a3 51%
+    );
+
+    color: #e9bd4d;
+
+    font-size: 30px;
+    line-height: 66px;
+    text-align: center;
+
+    box-shadow: 4px 4px #111;
+    opacity: 0;
+}
+
+/* =========================================
+   13. IRON MAN VS THANOS
+========================================= */
+
+#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="Thanos"])
+.computer-side #computerImg,
+
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron Man"])
+.player-side #playerImg {
+    animation: thanos-dust-out 2.6s ease-in forwards;
+}
+
+#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="Thanos"])
+.dust-effect {
+    animation: dust-right 2.6s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron Man"])
+.dust-effect {
+    left: 12%;
+    right: auto;
+    animation: dust-left 2.6s ease-out forwards;
+}
+
+@keyframes thanos-dust-out {
+    0%, 25% {
+        opacity: 1;
+        transform: scale(1);
+        filter: none;
+    }
+
+    55% {
+        opacity: 0.7;
+        filter: grayscale(1) brightness(2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.2);
+        filter: blur(12px);
+    }
+}
+
+@keyframes dust-right {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(180px, -80px) scale(1.6);
+    }
+}
+
+@keyframes dust-left {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-180px, -80px) scale(1.6);
+    }
+}
+
+/* =========================================
+   14. IRON MAN VS CAPTAIN AMERICA
+========================================= */
+
+#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
+.blast-effect {
+    animation: blast-right 1s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
+.computer-side #computerImg {
+    animation: ca-block 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
+.player-side #playerImg {
+    animation: iron-knockback 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
+.shield-effect {
+    left: 65%;
+    animation: shield-to-left 1.3s 1s ease-in-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
+.blast-effect {
+    left: auto;
+    right: 25%;
+    animation: blast-left 1s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
+.player-side #playerImg {
+    animation: ca-block 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
+.computer-side #computerImg {
+    animation: iron-knockback 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
+.shield-effect {
+    left: 25%;
+    animation: shield-to-right 1.3s 1s ease-in-out forwards;
+}
+
+@keyframes blast-right {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px) scaleX(0.3);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(330px) scaleX(1.5);
+    }
+}
+
+@keyframes blast-left {
+    0% {
+        opacity: 0;
+        transform: translateX(30px) scaleX(0.3);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-330px) scaleX(1.5);
+    }
+}
+
+@keyframes ca-block {
+    0%, 20% {
+        transform: translateX(0);
+    }
+
+    35%, 55% {
+        transform: translateX(-8px) scale(1.05);
+        filter: drop-shadow(0 0 12px #e9bd4d);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes iron-knockback {
+    0%, 55% {
+        transform: translateX(0);
+    }
+
+    75% {
+        transform: translateX(25px) rotate(8deg);
+    }
+
+    100% {
+        transform: translateX(55px) rotate(12deg);
+        filter: brightness(0.5);
+    }
+}
+
+@keyframes shield-to-left {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-390px) rotate(-1000deg);
+    }
+}
+
+@keyframes shield-to-right {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(390px) rotate(1000deg);
+    }
+}
+
+/* =========================================
+   15. CAPTAIN AMERICA VS THANOS
+========================================= */
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"])
+.shield-effect {
+    left: 25%;
+    animation: shield-return-right 2.5s ease-in-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"])
+.player-side #playerImg {
+    animation: ca-defeated 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"])
+.computer-side #computerImg {
+    animation: thanos-victory 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"])
+.shield-effect {
+    left: auto;
+    right: 25%;
+    animation: shield-return-left 2.5s ease-in-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"])
+.computer-side #computerImg {
+    animation: ca-defeated 2.5s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"])
+.player-side #playerImg {
+    animation: thanos-victory 2.5s ease-out forwards;
+}
+
+@keyframes shield-return-right {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    35%, 48% {
+        opacity: 1;
+        transform: translateX(340px) rotate(720deg);
+    }
+
+    85% {
+        opacity: 1;
+        transform: translateX(0) rotate(1440deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-100px) rotate(1800deg);
+    }
+}
+
+@keyframes shield-return-left {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    35%, 48% {
+        opacity: 1;
+        transform: translateX(-340px) rotate(-720deg);
+    }
+
+    85% {
+        opacity: 1;
+        transform: translateX(0) rotate(-1440deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(100px) rotate(-1800deg);
+    }
+}
+
+@keyframes ca-defeated {
+    0%, 65% {
+        transform: translateX(0);
+    }
+
+    80% {
+        transform: translateX(-20px) rotate(-8deg);
+    }
+
+    100% {
+        transform: translateX(-55px) rotate(-15deg);
+        filter: brightness(0.55);
+    }
+}
+
+@keyframes thanos-victory {
+    0%, 60% {
+        transform: scale(1);
+    }
+
+    80% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: drop-shadow(4px 5px 0 #111);
+    }
+}
+
+/* =========================================
+   16. DOCTOR DOOM SPECIAL MODE
+========================================= */
+
+.doom-energy {
+    inset: 0;
+    z-index: 9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 50%,
+            #5f9d4270,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 75% 50%,
+            #376b3670,
+            transparent 45%
+        );
+
+    opacity: 0;
+}
+
+#battleArena:has(#playerImg[src*="Doctor"])
+.player-side #playerImg {
+    animation: doom-entrance 1.5s ease-out forwards;
+
+    filter:
+        drop-shadow(4px 5px 0 #111)
+        drop-shadow(0 0 15px #73b84d);
+}
+
+#battleArena:has(#playerImg[src*="Doctor"])
+.computer-side #computerImg {
+    animation: doom-defeat 2.8s 0.5s ease-in forwards;
+}
+
+#battleArena:has(#playerImg[src*="Doctor"])
+.doom-energy {
+    animation: doom-energy-appear 3.2s ease-in-out forwards;
+}
+
+.doom-energy::before {
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    border: 12px double #8fc85c;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 12px #315b35aa,
+        0 0 35px #79b84d,
+        inset 0 0 25px #79b84d;
+
+    animation: doom-ring 3s linear infinite;
+}
+
+.doom-energy::after {
+    content: "";
+
+    position: absolute;
+    inset: -30%;
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 12deg,
+        #8fc85c35 12deg 16deg,
+        transparent 16deg 30deg
+    );
+
+    animation: doom-rays 12s linear infinite;
+}
+
+.doom-burst-word {
+    position: relative;
+    z-index: 2;
+
+    padding: 7px 20px;
+
+    background: #315b35;
+    color: #e8f2c9;
+
+    border: 4px solid #111;
+    box-shadow: 5px 5px #111;
+
+    font-family: Bangers;
+    font-size: 35px;
+    letter-spacing: 3px;
+
+    transform: rotate(-7deg) scale(0.5);
+    opacity: 0;
+
+    animation: doom-word 2.5s 0.4s ease-out forwards;
+}
+
+@keyframes doom-energy-appear {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    15%, 75% {
+        opacity: 1;
+    }
+}
+
+@keyframes doom-ring {
+    from {
+        transform: rotate(0deg) scale(0.6);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.1);
+        opacity: 1;
+    }
+
+    to {
+        transform: rotate(360deg) scale(0.6);
+        opacity: 0.3;
+    }
+}
+
+@keyframes doom-rays {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes doom-word {
+    0% {
+        opacity: 0;
+        transform: rotate(-7deg) scale(0.4);
+    }
+
+    30% {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1.2);
+    }
+
+    50%, 80% {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(-7deg) scale(0.8);
+    }
+}
+
+@keyframes doom-entrance {
+    0% {
+        opacity: 0;
+        transform: translateY(80px) scale(0.65);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes doom-defeat {
+    0%, 20% {
+        opacity: 1;
+        filter: none;
+        transform: scale(1);
+    }
+
+    55% {
+        opacity: 0.65;
+        filter: grayscale(1) brightness(1.5);
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(-45px) scale(0.2);
+    }
+}
+
+/* =========================================
+   17. RESULT PANEL
+========================================= */
+
+.result-panel {
+    margin-top: 18px;
+
+    background: #fff5df;
+
+    border: 4px solid #111;
+    box-shadow: 4px 4px #111;
+}
+
+.result-panel h2 {
+    min-height: 55px;
+
+    margin: 0;
+    padding: 16px 8px;
+
+    color: #c9232c;
+
+    text-align: center;
+
+    font-family: Bangers;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   18. WINNER BANNER
+========================================= */
+
+.win-banner {
+    display: none;
+
+    margin-top: 22px;
+    padding-bottom: 20px;
+
+    background: #fff5df;
+
+    border: 4px solid #111;
+
+    text-align: center;
+
+    box-shadow: 5px 5px #c9232c;
+}
+
+.win-banner h2 {
+    margin: 20px 10px;
+
+    color: #c9232c;
+
+    font-family: Bangers;
+    font-size: 38px;
+}
+
+#resetBtn {
+    padding: 10px 25px;
+
+    background: #173b69;
+    color: white;
+
+    border: 3px solid #111;
+    box-shadow: 3px 3px #111;
+
+    font-family: Bangers;
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+#resetBtn:hover {
+    background: #c9232c;
+}
+
+/* =========================================
+   19. INFINITY GAUNTLET
+========================================= */
+
+.gauntlet-panel {
+    margin: 35px 0;
+
+    background: #fff5df;
+
+    border: 5px solid #111;
+    box-shadow: 6px 6px #c9232c;
+}
+
+.gauntlet-content {
+    padding: 20px;
+
+    text-align: center;
+}
+
+.gauntlet-content h2 {
+    color: #173b69;
+
+    font-family: Bangers;
+    font-size: 29px;
+}
+
+.gauntlet-content p {
+    color: #333;
+    font-weight: 700;
+}
+
+.gauntlet-stack {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.stones {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px;
+
+    background: #f0e5cf;
+
+    border: 2px solid #111;
+
+    font-family: Bangers;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.stones input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: #c9232c;
+}
+
+.stone {
+    display: inline-block;
+
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid #111;
+    border-radius: 50%;
+}
+
+.power-stone {
+    background: #a52c34;
+}
+
+.space-stone {
+    background: #2878bd;
+}
+
+.reality-stone {
+    background: #e76a37;
+}
+
+.soul-stone {
+    background: #e4a13d;
+}
+
+.time-stone {
+    background: #55a85b;
+}
+
+/* =========================================
+   20. FOOTER
+========================================= */
+
+.footer {
+    margin-top: 30px;
+    padding: 22px 10px;
+
+    background: #c9232c;
+    color: white;
+
+    border-top: 5px solid #111;
+
+    text-align: center;
+}
+
+.footer h2 {
+    margin: 0;
+
+    color: #ffe36b;
+
+    font-family: Bangers;
+    font-size: 33px;
+
+    text-shadow: 2px 2px #111;
+}
+
+.footer p {
+    margin: 5px 0;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.footer-issue {
+    margin-top: 10px;
+    padding-top: 8px;
+
+    border-top: 2px solid #111;
+
+    font-family: Bangers;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   21. TABLET
+========================================= */
+
+@media (max-width: 800px) {
+    .battle-panel .arena-background {
+        min-height: 350px;
+    }
+
+    .battle-panel .fighter-side {
+        min-height: 300px;
+    }
+
+    .battle-panel .fighter-frame {
+        height: 240px;
+    }
+}
+
+/* =========================================
+   22. MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px 5px;
+    }
+
+    .comic-page {
+        border-width: 4px;
+        box-shadow: 5px 5px #000;
+    }
+
+    .site-nav {
+        padding: 8px 10px;
+    }
+
+    .navbar-brand {
+        font-size: 26px;
+    }
+
+    .nav-tag {
+        font-size: 16px;
+    }
+
+    .comic-title h1 {
+        font-size: 38px;
+    }
+
+    .title-caption {
+        font-size: 14px;
+    }
+
+    .header-bottom {
+        font-size: 12px;
+    }
+
+    .fighters {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .fighter-button {
+        display: grid;
+
+        grid-template-columns: 100px minmax(0, 1fr);
+        grid-template-rows: 1fr 1fr 1fr;
+
+        min-height: 120px;
+
+        text-align: left;
+    }
+
+    .fighter-image-frame {
+        grid-column: 1;
+        grid-row: 1 / 4;
+
+        height: 100px;
+        margin: 0;
+    }
+
+    .card-number {
+        grid-column: 2;
+        grid-row: 1;
+
+        align-self: start;
+
+        font-size: 11px;
+        padding: 3px;
+    }
+
+    .fighter-button span {
+        grid-column: 2;
+        grid-row: 2;
+
+        font-size: 18px;
+    }
+
+    .fighter-button small {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .select-label {
+        display: none;
+    }
+
+    .battle-panel {
+        padding: 0 7px 10px;
+    }
+
+    .battle-panel .arena-background {
+        min-height: 285px;
+    }
+
+    .battle-panel .fighter-side {
+        width: 40%;
+        min-height: 250px;
+    }
+
+    .battle-panel .fighter-frame {
+        height: 185px;
+    }
+
+    .fighter-name {
+        padding: 4px 6px;
+        font-size: 14px;
+    }
+
+    .arena-vs {
+        width: 45px;
+        height: 45px;
+    }
+
+    .arena-vs span {
+        font-size: 20px;
+    }
+
+    .arena-top,
+    .arena-bottom {
+        font-size: 11px;
+    }
+
+    .scoreboard {
+        gap: 12px;
+        padding: 10px 5px;
+    }
+
+    .score-card h3 {
+        font-size: 16px;
+    }
+
+    .score-card span {
+        font-size: 38px;
+    }
+
+    .score-versus {
+        font-size: 22px;
+    }
+
+    .panel-heading {
+        font-size: 16px;
+    }
+
+    .gauntlet-stack {
+        gap: 7px;
+    }
+
+    .stones {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .doom-burst-word {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   23. ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =================================
+   COMIC BOOK VICTORY ANIMATION
+================================= */
+
+.win-banner {
+    position: relative;
+    overflow: hidden;
+    display: none;
+
+    margin-top: 25px;
+    padding-bottom: 25px;
+
+    background: #fff5df;
+    border: 5px solid #111;
+
+    box-shadow: 7px 7px #c9232c;
+
+    text-align: center;
+}
+
+/* Player wins */
+
+.win-banner.player-victory {
+    animation: victory-entrance 0.8s cubic-bezier(.2, 1.5, .5, 1) both;
+}
+
+.win-banner.player-victory h2 {
+    color: #c9232c;
+    animation: victory-title 1s ease-out both;
+}
+
+/* Computer wins */
+
+.win-banner.computer-victory {
+    animation: victory-entrance 0.8s ease-out both;
+}
+
+.win-banner.computer-victory h2 {
+    color: #173b69;
+    animation: victory-title 1s ease-out both;
+}
+
+/* Big comic-book entrance */
+
+@keyframes victory-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-5deg);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.08) rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Victory title */
+
+@keyframes victory-title {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Play again button */
+
+#resetBtn {
+    padding: 12px 30px;
+
+    background: #e8b92f;
+    color: #111;
+
+    border: 4px solid #111;
+    box-shadow: 4px 4px #111;
+
+    font-family: Bangers;
+    font-size: 24px;
+
+    animation: button-entrance 0.7s 0.5s both;
+}
+
+#resetBtn:hover {
+    background: #c9232c;
+    color: white;
+
+    transform: translateY(-3px);
+    box-shadow: 5px 5px #111;
+}
+
+@keyframes button-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FULL-SCREEN VICTORY POPUP */
+
+.win-banner {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 20px;
+
+    background: rgba(10, 10, 10, 0.94);
+
+    align-items: center;
+    justify-content: center;
+}
+
+/* Existing JavaScript sets display to block.
+   This changes the visible popup into a flex layout. */
+
+.win-banner[style*="block"] {
+    display: flex !important;
+}
+
+/* Popup comic panel */
+
+.victory-popup {
+    position: relative;
+
+    width: 100%;
+    max-width: 700px;
+
+    overflow: hidden;
+
+    background: #f5e8ce;
+
+    border: 7px solid #111;
+
+    box-shadow:
+        10px 10px #c9232c,
+        16px 16px #111;
+
+    text-align: center;
+
+    animation: victory-pop 0.7s cubic-bezier(.2, 1.5, .5, 1);
+}
+
+/* Top strip */
+
+.victory-top {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 16px;
+
+    background: #c9232c;
+    color: white;
+
+    border-bottom: 5px solid #111;
+
+    font-family: Bangers;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* Main content */
+
+.victory-content {
+    position: relative;
+
+    padding: 35px 15px;
+
+    background:
+        radial-gradient(#222 1px, transparent 1.5px),
+        #f2dcae;
+
+    background-size: 9px 9px;
+}
+
+.victory-content h2 {
+    position: relative;
+    z-index: 2;
+
+    margin: 10px 0;
+
+    color: #c9232c;
+
+    font-family: Bangers;
+    font-size: clamp(38px, 8vw, 75px);
+
+    -webkit-text-stroke: 1px #111;
+
+    text-shadow:
+        4px 4px #111,
+        7px 7px #e8b92f;
+
+    animation: victory-title 0.9s 0.2s both;
+}
+
+.victory-content p {
+    position: relative;
+    z-index: 2;
+
+    color: #173b69;
+
+    font-family: Bangers;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.victory-star {
+    color: #e8b92f;
+
+    font-size: 65px;
+
+    -webkit-text-stroke: 2px #111;
+
+    animation: star-spin 4s linear infinite;
+}
+
+/* Comic explosion */
+
+.victory-explosion {
+    display: inline-block;
+
+    margin: 15px 0;
+    padding: 12px 25px;
+
+    background: #e8b92f;
+    color: #c9232c;
+
+    border: 4px solid #111;
+
+    font-family: Bangers;
+    font-size: 35px;
+
+    clip-path: polygon(
+        50% 0%, 62% 25%, 95% 5%,
+        80% 40%, 100% 50%, 75% 65%,
+        95% 95%, 60% 80%, 50% 100%,
+        35% 78%, 5% 95%, 23% 60%,
+        0% 50%, 25% 35%, 5% 5%,
+        40% 22%
+    );
+
+    animation: explosion-pop 0.8s 0.3s both;
+}
+
+/* Play again */
+
+#resetBtn {
+    position: relative;
+    z-index: 3;
+
+    display: block;
+
+    margin: 15px auto 0;
+    padding: 13px 35px;
+
+    background: #173b69;
+    color: white;
+
+    border: 4px solid #111;
+
+    box-shadow: 5px 5px #111;
+
+    font-family: Bangers;
+    font-size: 27px;
+
+    cursor: pointer;
+
+    animation: button-pop 0.7s 0.6s both;
+}
+
+#resetBtn:hover {
+    background: #c9232c;
+    transform: translateY(-4px);
+}
+
+/* Bottom strip */
+
+.victory-bottom {
+    padding: 10px;
+
+    background: #111;
+    color: #ffe36b;
+
+    font-family: Bangers;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+/* Animations */
+
+@keyframes victory-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.3) rotate(-6deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes victory-title {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes explosion-pop {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes button-pop {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes star-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Mobile popup */
+
+@media (max-width: 550px) {
+
+    .win-banner {
+        padding: 12px;
+    }
+
+    .victory-popup {
+        border-width: 5px;
+    }
+
+    .victory-content {
+        padding: 25px 10px;
+    }
+
+    .victory-top {
+        font-size: 13px;
+    }
+
+    .victory-content p {
+        font-size: 14px;
+    }
+
+    .victory-explosion {
+        font-size: 27px;
+    }
+
+    #resetBtn {
+        font-size: 23px;
+    }
 }
