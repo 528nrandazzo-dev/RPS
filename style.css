@@ -630,3 +630,271 @@ button {
         transition: none !important;
     }
 }
+
+/* ===== SCREEN-FIT LAYOUT FIX ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+.comic-page {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.site-nav {
+    flex: 0 0 42px !important;
+    min-height: 42px !important;
+    padding: 3px 12px !important;
+}
+
+main.container {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: calc(100dvh - 42px) !important;
+    min-height: 0 !important;
+    padding: 5px 10px !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+}
+
+.comic-header {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 2px !important;
+}
+
+.comic-header h1 {
+    margin: 0 !important;
+    font-size: clamp(18px, 3vh, 30px) !important;
+}
+
+.selection-panel,
+.battle-panel {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+.selection-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.selection-content {
+    min-height: 0 !important;
+    padding: 6px !important;
+}
+
+.fighters {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+}
+
+.fighter-button {
+    min-height: 0 !important;
+    padding: 5px !important;
+}
+
+.fighter-image-frame {
+    height: clamp(55px, 12vh, 105px) !important;
+}
+
+.fighter-image-frame img {
+    max-height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* BATTLE CONTENT */
+
+.battle-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px !important;
+}
+
+.infinity-scoreboard {
+    flex: 0 0 auto !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 3px !important;
+}
+
+.gauntlet-side {
+    transform: scale(.78);
+    transform-origin: top center;
+    margin-bottom: -22px;
+}
+
+.gauntlet-vs {
+    font-size: 18px !important;
+}
+
+.battle-panel > .panel-heading {
+    flex: 0 0 auto;
+    padding: 4px 8px !important;
+}
+
+#battleArena {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+}
+
+#battleArena .arena-top {
+    flex: 0 0 auto !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 4px !important;
+}
+
+#battleArena .arena-top > span {
+    font-size: clamp(9px, 1.5vh, 13px) !important;
+}
+
+#battleArena .score-display {
+    width: 100% !important;
+    gap: 8px !important;
+    margin: 0 !important;
+}
+
+#battleArena .score-box {
+    min-width: 75px !important;
+    padding: 3px 7px !important;
+}
+
+#battleArena .score-box span {
+    font-size: 11px !important;
+}
+
+#battleArena .score-box strong {
+    font-size: clamp(18px, 3vh, 26px) !important;
+}
+
+#battleArena .arena-background {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+}
+
+#battleArena .fighter-side {
+    min-height: 0 !important;
+    height: 100% !important;
+}
+
+#battleArena .fighter-frame {
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+#battleArena .fighter-frame img {
+    max-width: 95% !important;
+    max-height: 95% !important;
+    object-fit: contain !important;
+}
+
+#battleArena .arena-bottom {
+    flex: 0 0 auto !important;
+    min-height: 22px !important;
+    padding: 3px !important;
+}
+
+.battle-controls,
+.result-panel {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 3px !important;
+}
+
+.result-panel h2 {
+    margin: 3px !important;
+    font-size: clamp(13px, 2vh, 19px) !important;
+}
+
+/* HIDE SNAP UNTIL JAVASCRIPT ACTIVATES IT */
+
+.snap-overlay {
+    display: none !important;
+}
+
+.snap-overlay.active {
+    display: flex !important;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 600px) {
+    main.container {
+        padding: 3px 5px !important;
+    }
+
+    .fighters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .fighter-image-frame {
+        height: clamp(45px, 10vh, 75px) !important;
+    }
+
+    .gauntlet-side {
+        transform: scale(.62);
+        margin-bottom: -35px;
+    }
+
+    #battleArena .fighter-name {
+        font-size: 11px !important;
+    }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 600px) {
+    .gauntlet-side {
+        transform: scale(.5);
+        margin-bottom: -48px;
+    }
+
+    #battleArena .score-box {
+        padding: 2px 5px !important;
+    }
+
+    .result-panel h2 {
+        font-size: 12px !important;
+    }
+}
+
+/* SNAP: HIDDEN DURING NORMAL ROUNDS */
+
+#snapOverlay {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* SHOW SNAP ONLY AFTER PLAYER WINS THE CHAMPIONSHIP */
+
+body:has(#winBanner.player-victory) #snapOverlay {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
