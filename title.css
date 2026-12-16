@@ -6,237 +6,537 @@
 }
 
 body {
-    background: #100b19;
-    font-family: 'Bangers', cursive;
-    min-height: 100vh;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: #100a16;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px;
-    color: white;
+    font-family: 'Bangers', cursive;
+    padding: 12px;
 }
 
-.comic-page {
-    width: 100%;
-    max-width: 950px;
-    background: #17101f;
-    border: 7px solid #050505;
-    box-shadow: 0 0 0 4px #d6b45c,
-                0 0 35px #8e1741;
-    padding: 12px;
+/* COMIC COVER */
+
+.comic-cover {
+    width: min(100%, 950px);
+    height: min(96vh, 850px);
+    min-height: 0;
     position: relative;
     overflow: hidden;
+    border: 7px solid #080609;
+    outline: 3px solid #c49a43;
+
+    background:
+        radial-gradient(circle, #ffffff20 1px, transparent 2px),
+        linear-gradient(145deg, #76152c, #310e25 48%, #100c24);
+
+    background-size: 7px 7px, cover;
+
+    box-shadow:
+        0 0 0 5px #1b111e,
+        0 0 35px #a51d40;
 }
 
-.top-label {
-    background: #a61936;
+/* TOP BAR */
+
+.top-bar {
+    height: 42px;
+    background: #0b090c;
+    border-bottom: 4px solid #c49a43;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
     color: white;
-    border: 3px solid black;
-    text-align: center;
-    padding: 7px;
-    font-size: 20px;
-    letter-spacing: 5px;
-}
-
-.issue {
-    text-align: right;
-    color: #e6c66c;
-    padding: 8px;
-    font-size: 16px;
+    font-size: clamp(12px, 2vw, 19px);
     letter-spacing: 2px;
 }
 
-.cover {
-    background:
-        radial-gradient(circle, #ffffff20 1px, transparent 2px),
-        linear-gradient(145deg, #a61936, #4b102d 55%, #140e29);
-    background-size: 8px 8px, cover;
-    border: 5px solid black;
-    min-height: 680px;
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: 35px 20px;
+.top-bar span:first-child {
+    background: #b51f36;
+    padding: 3px 9px;
+    font-family: 'Black Ops One', cursive;
 }
 
-.small-title {
-    font-family: 'Black Ops One', cursive;
-    font-size: clamp(20px, 4vw, 32px);
-    color: #e6c66c;
-    letter-spacing: 8px;
-    text-shadow: 3px 3px black;
+/* MAIN COVER */
+
+.cover-content {
+    height: calc(100% - 76px);
     position: relative;
-    z-index: 2;
+    text-align: center;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
+
+.universe {
+    margin-top: 13px;
+    color: #e8c36c;
+    font-size: clamp(15px, 2.4vw, 23px);
+    letter-spacing: 5px;
+    text-shadow: 2px 2px black;
+}
+
+/* TITLE */
 
 h1 {
-    font-size: clamp(65px, 12vw, 125px);
-    line-height: .85;
-    color: #fff;
-    -webkit-text-stroke: 3px black;
-    text-shadow: 7px 7px 0 #a61936,
-                 12px 12px 0 black;
-    transform: rotate(-3deg);
     position: relative;
-    z-index: 2;
-    margin: 25px 0;
+    z-index: 3;
+    margin-top: 5px;
+    font-size: clamp(60px, 10vw, 105px);
+    line-height: .77;
+    color: white;
+    transform: rotate(-3deg);
+    -webkit-text-stroke: 3px black;
+    text-shadow:
+        5px 5px 0 #a51d36,
+        9px 9px 0 black;
 }
 
 h1 span {
     display: block;
-    color: #e6c66c;
+    color: #e8c36c;
+    margin-top: 12px;
 }
 
-.subtitle {
-    display: inline-block;
-    background: #111;
-    color: #fff;
-    border: 4px solid #e6c66c;
-    padding: 8px 35px;
-    font-size: clamp(25px, 5vw, 42px);
-    letter-spacing: 8px;
-    transform: skew(-8deg);
+.secret-wars {
     position: relative;
-    z-index: 2;
-}
-
-.comic-art {
-    height: 190px;
-    position: relative;
-    margin: 20px auto;
-    overflow: hidden;
-}
-
-.planet {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    background: radial-gradient(circle at 35% 30%,
-        #e6c66c, #a61936 45%, #28102e 75%);
-    border: 5px solid black;
-    border-radius: 50%;
-    left: 50%;
-    top: 10px;
-    transform: translateX(-50%);
-    box-shadow: 0 0 35px #e6c66c;
-}
-
-.hero-text {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    padding-top: 28px;
-    font-size: 34px;
-    line-height: 1;
+    z-index: 4;
+    background: #b51f36;
+    border: 4px solid #080609;
+    outline: 2px solid #e8c36c;
     color: white;
-    text-shadow: 3px 3px black;
-    transform: rotate(-5deg);
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(18px, 3vw, 30px);
+    letter-spacing: 6px;
+    padding: 5px 35px;
+    margin-top: 13px;
+    transform: skew(-8deg);
 }
 
-.lightning {
-    position: absolute;
-    width: 15px;
-    height: 160px;
-    background: #e6c66c;
-    transform: rotate(35deg);
-    box-shadow: 0 0 15px #e6c66c;
-}
+/* CHARACTER ART */
 
-.lightning-one {
-    left: 20%;
-    top: 0;
-}
-
-.lightning-two {
-    right: 20%;
-    top: 10px;
-    transform: rotate(-35deg);
-}
-
-.bottom-section {
+.character-art {
     position: relative;
-    z-index: 3;
+    width: 90%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: -5px;
 }
 
-.caption {
-    font-size: clamp(20px, 4vw, 30px);
-    letter-spacing: 3px;
+.character-art img {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    width: 34%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(5px 5px 5px #000);
+    transition: transform .3s;
+}
+
+.ironman {
+    left: 2%;
+    z-index: 1;
+}
+
+.captain {
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.thanos {
+    right: 2%;
+    z-index: 1;
+}
+
+/* COMIC TEXT */
+
+.battle-text {
+    position: relative;
+    z-index: 5;
+    color: white;
+    font-size: clamp(19px, 3.5vw, 31px);
+    letter-spacing: 4px;
     text-shadow: 3px 3px black;
-    margin: 20px 0;
+    margin-bottom: 8px;
+}
+
+.battle-text span {
+    color: #e8c36c;
+}
+
+/* PLAY BUTTON */
+
+.play-area {
+    position: relative;
+    z-index: 6;
+    margin-bottom: 12px;
 }
 
 .play-button {
     display: inline-block;
-    background: #e6c66c;
-    color: #130c19;
-    border: 5px solid black;
-    outline: 3px solid white;
-    padding: 16px 55px;
-    font-size: clamp(28px, 5vw, 43px);
     text-decoration: none;
+    color: #130b12;
+    background: #e8c36c;
+    border: 5px solid black;
+    outline: 2px solid white;
+    padding: 9px 40px;
+    font-size: clamp(24px, 4vw, 38px);
+    letter-spacing: 3px;
     transform: skew(-5deg);
-    box-shadow: 8px 8px 0 black;
+    box-shadow: 6px 6px 0 black;
     transition: .2s;
 }
 
 .play-button:hover {
-    background: #fff;
-    color: #a61936;
+    background: white;
+    color: #a51d36;
     transform: scale(1.08) skew(-5deg);
-    box-shadow: 0 0 25px #e6c66c;
+    box-shadow: 0 0 25px #e8c36c;
 }
 
-.footer {
-    margin-top: 30px;
-    font-size: 17px;
+/* BOTTOM BAR */
+
+.bottom-bar {
+    height: 34px;
+    background: #09070c;
+    border-top: 3px solid #c49a43;
+    color: #e8c36c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(11px, 2vw, 17px);
     letter-spacing: 3px;
-    color: #e6c66c;
 }
 
-.bottom-label {
-    text-align: center;
-    color: #e6c66c;
-    padding: 12px;
-    letter-spacing: 5px;
-    font-size: 18px;
-}
+/* ISSUE NUMBER */
 
-.burst {
+.issue-circle {
     position: absolute;
-    width: 400px;
-    height: 400px;
-    background: #e6c66c;
-    opacity: .12;
-    clip-path: polygon(
-        50% 0%, 60% 35%, 100% 20%,
-        70% 50%, 100% 80%, 60% 65%,
-        50% 100%, 40% 65%, 0% 80%,
-        30% 50%, 0% 20%, 40% 35%
-    );
+    top: 55px;
+    right: 12px;
+    z-index: 7;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e8c36c;
+    color: black;
+    border: 3px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    transform: rotate(10deg);
 }
 
-.burst-one {
-    top: 10%;
-    left: -150px;
-}
-
-.burst-two {
-    bottom: 0;
-    right: -150px;
-}
+/* SMALL SCREENS */
 
 @media (max-width: 600px) {
-    .cover {
-        min-height: 620px;
-        padding: 25px 10px;
+
+    .comic-cover {
+        height: 96vh;
+        border-width: 4px;
+    }
+
+    .top-bar {
+        padding: 0 5px;
+        letter-spacing: 0;
+    }
+
+    .universe {
+        letter-spacing: 2px;
+    }
+
+    .secret-wars {
+        letter-spacing: 3px;
+        padding: 5px 15px;
+    }
+
+    .character-art {
+        width: 100%;
+    }
+
+    .character-art img {
+        width: 37%;
+    }
+
+    .battle-text {
+        letter-spacing: 2px;
     }
 
     .play-button {
-        padding: 13px 30px;
+        padding: 8px 25px;
     }
 
-    .footer {
-        font-size: 13px;
+    .bottom-bar {
+        letter-spacing: 1px;
     }
+}
+
+/* CHARACTER HOVER EFFECTS */
+
+.comic-cover {
+    transition: background .4s, box-shadow .4s;
+}
+
+/* IRON MAN */
+
+.comic-cover:has(.ironman-card:hover) {
+    background:
+        radial-gradient(circle at 20% 55%, #ff9d24, transparent 40%),
+        linear-gradient(135deg, #a81720, #390b12 75%);
+    box-shadow: 0 0 35px #ff4b19;
+}
+
+.ironman-card:hover img {
+    filter:
+        drop-shadow(0 0 15px #ff8c24)
+        drop-shadow(0 0 30px #ff3010);
+    transform: scale(1.12);
+}
+
+/* CAPTAIN AMERICA */
+
+.comic-cover:has(.captain-card:hover) {
+    background:
+        radial-gradient(circle at 50% 55%, #3479dc, transparent 45%),
+        linear-gradient(135deg, #102e70, #101426 75%);
+    box-shadow: 0 0 35px #287bff;
+}
+
+.captain-card:hover img {
+    filter:
+        drop-shadow(0 0 15px #4ca4ff)
+        drop-shadow(0 0 30px white);
+    transform: translateX(-50%) scale(1.12);
+}
+
+/* THANOS */
+
+.comic-cover:has(.thanos-card:hover) {
+    background:
+        radial-gradient(circle at 80% 55%, #7135c9, transparent 45%),
+        linear-gradient(135deg, #25104d, #080719 75%);
+    box-shadow: 0 0 35px #873bff;
+}
+
+.thanos-card:hover img {
+    filter:
+        drop-shadow(0 0 15px #a34bff)
+        drop-shadow(0 0 30px #e4b84d);
+    transform: scale(1.12);
+}
+
+/* CHARACTER CARDS */
+
+.character {
+    height: 100%;
+    width: 34%;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.ironman-card {
+    left: 2%;
+}
+
+.captain-card {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.thanos-card {
+    right: 2%;
+}
+
+.character img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    transition: .3s;
+}
+
+.captain-card:hover img {
+    transform: scale(1.12);
+}
+
+/* SMOOTH COVER TRANSITION */
+
+.comic-cover {
+    transition: background .5s ease, box-shadow .5s ease;
+}
+
+/* HIDE CHECKBOX */
+
+#rules-toggle {
+    display: none;
+}
+
+/* HOW TO PLAY BUTTON */
+
+.how-button {
+    background: #a51d36;
+    color: white;
+    border: 4px solid black;
+    outline: 2px solid #e8c36c;
+    padding: 10px 25px;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 5px 5px black;
+    transition: .2s;
+}
+
+.how-button:hover {
+    background: #e8c36c;
+    color: black;
+    transform: scale(1.08);
+}
+
+/* POPUP */
+
+.rules-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000000dc;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+#rules-toggle:checked ~ .rules-overlay {
+    display: flex;
+}
+
+/* POPUP BOX */
+
+.rules-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle, #ffffff15 1px, transparent 2px),
+        linear-gradient(145deg, #76152c, #160d27);
+    background-size: 7px 7px, cover;
+    border: 6px solid black;
+    outline: 3px solid #e8c36c;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 0 35px #a51d36;
+}
+
+.rules-box h2 {
+    font-size: clamp(35px, 7vw, 55px);
+    color: #e8c36c;
+    text-shadow: 3px 3px black;
+}
+
+.rules-intro {
+    color: white;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin: 10px 0 20px;
+}
+
+/* MATCHUPS */
+
+.matchup {
+    background: #100b17e8;
+    border: 3px solid #e8c36c;
+    margin: 12px 0;
+    padding: 13px;
+    box-shadow: 4px 4px black;
+}
+
+.matchup h3 {
+    color: white;
+    font-size: clamp(20px, 4vw, 27px);
+}
+
+.matchup h3 span {
+    color: #e8c36c;
+}
+
+.matchup p {
+    color: #eee;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.matchup small {
+    color: #e8c36c;
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+
+.rules-footer {
+    color: #e8c36c;
+    font-size: 23px;
+    margin-top: 18px;
+}
+
+/* CLOSE BUTTON */
+
+.close-button {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: #a51d36;
+    color: white;
+    border: 3px solid black;
+    width: 35px;
+    height: 35px;
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-button:hover {
+    background: #e8c36c;
+    color: black;
+}
+/* BLACK OUTLINE AROUND GOLD TEXT */
+
+/* EXTRA VISIBLE GOLD TEXT */
+
+.universe,
+h1 span,
+.secret-wars,
+.bottom-bar,
+.battle-text span,
+.rules-box h2,
+.rules-footer,
+.matchup small {
+    color: #ffd75e;
+    -webkit-text-stroke: 2px #000;
+    paint-order: stroke fill;
+    text-shadow:
+        3px 3px 0 #000,
+        5px 5px 0 #000,
+        0 0 8px #ffcf45;
 }
