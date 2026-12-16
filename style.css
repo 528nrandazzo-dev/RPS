@@ -1,10 +1,15 @@
 
-/* =================================
-   AVENGERS BATTLE - CLEAN CSS
-================================= */
+/* =========================================
+   AVENGERS BATTLE - COMPLETE MARVEL CSS
+========================================= */
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -19,9 +24,14 @@ body {
     overflow-x: hidden;
 }
 
+button {
+    font-family: inherit;
+}
+
 .comic-page {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1250px;
+    min-height: 100vh;
     margin: auto;
     background: #f2e5c9;
     border: 5px solid #080808;
@@ -30,7 +40,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1150px;
     margin: auto;
 }
 
@@ -40,7 +50,7 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 12px;
+    padding: 12px 20px;
     background: #c9232c;
     border-bottom: 4px solid #111;
 }
@@ -50,13 +60,15 @@ body {
     background: #f5e8ce;
     border: 3px solid #111;
     padding: 4px 12px;
+    font-family: Bangers, sans-serif;
     font-size: 28px;
     text-decoration: none;
 }
 
 .nav-tag {
     color: #ffe36b;
-    font-size: 18px;
+    font-family: Bangers, sans-serif;
+    font-size: 20px;
 }
 
 .comic-header {
@@ -67,59 +79,166 @@ body {
     text-align: center;
 }
 
+.comic-header h1 {
+    margin: 0;
+    color: white;
+    font-family: Bangers, sans-serif;
+    font-size: clamp(25px, 4vw, 42px);
+    text-shadow: 3px 3px #111;
+}
+
 .panel-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 10px;
     border-bottom: 4px solid #111;
-    font-size: 20px;
+    font-family: Bangers, sans-serif;
+    font-size: 22px;
 }
 
-.red-heading { background: #c9232c; color: white; }
-.blue-heading { background: #173b69; color: white; }
-.yellow-heading { background: #e8b92f; color: #111; }
+.red-heading {
+    background: #c9232c;
+    color: white;
+}
 
-/* CHARACTER SELECTION */
+.blue-heading {
+    background: #173b69;
+    color: white;
+}
 
-.selection-panel,
+.yellow-heading {
+    background: #e8b92f;
+    color: #111;
+}
+
+/* =========================================
+   CHARACTER SELECTION POPUP
+========================================= */
+
+/* Hide the battle until a character is chosen */
+
 .battle-panel {
-    margin: 15px auto;
-    background: #e8d8b7;
-    border: 4px solid #111;
-    box-shadow: 5px 5px #c9232c;
+    display: none;
 }
+
+/* Opening character selection screen */
+
+body:not(.battle-started) .selection-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+
+    margin: 0;
+    padding: 22px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle, #ffffff30 1px, transparent 2px),
+        linear-gradient(140deg, #a51c30, #101b3c);
+
+    border: none;
+    box-shadow: none;
+}
+
+body:not(.battle-started) .site-nav,
+body:not(.battle-started) .comic-header,
+body:not(.battle-started) .battle-panel {
+    display: none !important;
+}
+
+body:not(.battle-started) .comic-page {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+body:not(.battle-started) main.container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Selection popup heading */
+
+.selection-panel > .panel-heading {
+    width: 100%;
+    max-width: 1150px;
+    justify-content: center;
+    padding: 15px;
+    margin-bottom: 15px;
+
+    border: 4px solid #111;
+    box-shadow: 5px 5px #111;
+
+    font-size: clamp(25px, 4vw, 38px);
+    text-align: center;
+}
+
+/* Character card area */
 
 .selection-content {
-    padding: 14px;
+    width: 100%;
+    max-width: 1150px;
+    padding: 10px;
+    background: #e8d8b7;
+    border: 4px solid #111;
+    box-shadow: 6px 6px #111;
 }
 
 .fighters {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    align-items: stretch;
 }
+
+/* Individual character cards */
 
 .fighter-button {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+
+    width: 100%;
     min-width: 0;
-    min-height: 230px;
-    padding: 8px;
+    min-height: 390px;
+    padding: 10px;
+
     background: #fff5df;
     color: #111;
-    border: 3px solid #111;
-    box-shadow: 4px 4px #c9232c;
+
+    border: 4px solid #111;
+    box-shadow: 5px 5px #c9232c;
+
     text-align: center;
     cursor: pointer;
-    transition: .2s;
+
+    transition: transform .2s, background .2s;
 }
 
 .fighter-button:hover {
     background: #ffe9a8;
-    transform: translateY(-3px);
+    transform: translateY(-5px);
 }
 
 .fighter-button:disabled {
@@ -128,43 +247,58 @@ body {
 }
 
 .card-number {
-    padding: 5px;
+    padding: 7px;
     background: #173b69;
     color: white;
     border: 2px solid #111;
+    font-family: Bangers, sans-serif;
+    font-size: 19px;
 }
+
+/* Large character images */
 
 .fighter-image-frame {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 145px;
-    margin: 8px 0;
+
+    width: 100%;
+    height: 260px;
+    margin: 10px 0;
+
     overflow: hidden;
+
     background: #e8d8b7;
     border: 3px solid #111;
 }
 
 .fighter-image-frame img {
+    display: block;
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
 }
 
 .fighter-button span {
-    font-size: 21px;
+    font-family: Bangers, sans-serif;
+    font-size: clamp(19px, 2vw, 26px);
 }
 
 .fighter-button small {
-    margin-top: 4px;
+    margin-top: 5px;
     color: #555;
+    font-size: 13px;
 }
 
 .select-label {
     margin-top: auto;
-    padding: 6px;
+    padding: 9px;
     background: #e8b92f;
     border: 2px solid #111;
+    font-family: Bangers, sans-serif;
+    font-size: 19px;
 }
 
 .doom-button {
@@ -183,20 +317,133 @@ body {
 }
 
 .selection-caption {
+    width: 100%;
     margin-top: 15px;
-    padding: 9px;
+    padding: 12px;
     background: #173b69;
     color: #ffe36b;
     border: 3px solid #111;
     text-align: center;
+    font-family: Bangers, sans-serif;
+    font-size: 22px;
 }
 
-/* BATTLE AREA */
+/* =========================================
+   BATTLE PANEL
+========================================= */
 
-.battle-panel {
+body.battle-started .selection-panel {
+    display: none !important;
+}
+
+body.battle-started .battle-panel {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+
     width: 100%;
+    margin: 15px auto;
+    padding: 12px;
+
+    background: #e8d8b7;
+    border: 4px solid #111;
+    box-shadow: 5px 5px #c9232c;
+}
+
+body.battle-started .comic-page {
+    min-height: 100vh;
+}
+
+body.battle-started main.container {
+    width: 100%;
+    max-width: 1150px;
     padding: 10px;
 }
+
+/* =========================================
+   MARVEL NUMERIC SCOREBOARD
+========================================= */
+
+.marvel-scoreboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    width: 100%;
+    padding: 15px;
+    margin: 0 auto;
+
+    background: #15182a;
+    border: 4px solid #111;
+    box-shadow: 4px 4px #111;
+}
+
+.marvel-score-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 230px;
+    min-height: 125px;
+    padding: 12px;
+
+    border: 4px solid #111;
+    box-shadow: 4px 4px #000;
+
+    font-family: Bangers, sans-serif;
+    text-align: center;
+}
+
+.player-score-card {
+    background: #c9232c;
+    color: white;
+}
+
+.rival-score-card {
+    background: #173b69;
+    color: white;
+}
+
+.score-label {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.marvel-score-card strong {
+    display: block;
+    margin: 3px 0;
+    color: #ffe36b;
+    font-size: 58px;
+    line-height: 1.1;
+    text-shadow: 3px 3px #111;
+}
+
+.score-caption {
+    font-family: "Comic Neue", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.marvel-score-vs {
+    color: #ffe36b;
+    font-family: Bangers, sans-serif;
+    font-size: 38px;
+    text-shadow: 3px 3px #111;
+}
+
+/* Keep old game-state checkboxes available to script,
+   but do not show the old gauntlets */
+
+.legacy-game-state {
+    display: none !important;
+}
+
+/* =========================================
+   BATTLE ARENA
+========================================= */
 
 .battle-arena {
     position: relative;
@@ -213,10 +460,12 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 8px;
+    padding: 10px;
     background: #c9232c;
     color: white;
     border-bottom: 3px solid #111;
+    font-family: Bangers, sans-serif;
+    font-size: 18px;
 }
 
 .arena-bottom {
@@ -227,35 +476,75 @@ body {
     border-bottom: 0;
 }
 
+/* Score IDs are retained for your existing script */
+
+.score-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 5px auto;
+}
+
+.score-box {
+    min-width: 110px;
+    padding: 7px 12px;
+    background: #fff5df;
+    color: #111;
+    border: 3px solid #111;
+    text-align: center;
+}
+
+.score-box span {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.score-box strong {
+    display: block;
+    font-family: Bangers, sans-serif;
+    font-size: 27px;
+}
+
+/* Battle background */
+
 .arena-background {
     position: relative;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    min-height: 300px;
-    height: 42vh;
-    max-height: 440px;
+
+    width: 100%;
+    min-height: 400px;
+    height: 48vh;
+    max-height: 600px;
+
     overflow: hidden;
     background: linear-gradient(#a9d9ef, #f5e8ce);
 }
 
 .fighter-side {
+    position: relative;
+    z-index: 3;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 40%;
+
+    width: 42%;
     min-width: 0;
     height: 100%;
-    z-index: 3;
 }
 
 .fighter-name {
-    margin-bottom: 8px;
-    padding: 5px 10px;
+    margin-bottom: 10px;
+    padding: 7px 14px;
     background: #fff0a6;
     border: 2px solid #111;
-    font-size: 18px;
+    font-family: Bangers, sans-serif;
+    font-size: 22px;
 }
 
 .computer-side .fighter-name {
@@ -268,16 +557,18 @@ body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 80%;
+    height: 85%;
+    min-height: 0;
 }
 
 .fighter-frame img {
+    display: block;
     max-width: 100%;
     max-height: 100%;
     width: auto;
     height: auto;
     object-fit: contain;
-    filter: drop-shadow(3px 4px 0 #111);
+    filter: drop-shadow(4px 5px 0 #111);
 }
 
 .arena-vs {
@@ -285,180 +576,80 @@ body {
     top: 50%;
     left: 50%;
     z-index: 5;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 60px;
-    height: 60px;
+
+    width: 75px;
+    height: 75px;
+
     background: #ffe36b;
     color: #c9232c;
+
     border: 4px solid #111;
     border-radius: 50%;
+
     transform: translate(-50%, -50%);
-    font-size: 25px;
+
+    font-family: Bangers, sans-serif;
+    font-size: 30px;
 }
 
 .arena-floor {
     position: absolute;
     bottom: 0;
     left: 0;
+    z-index: 1;
+
     width: 100%;
     height: 10%;
+
     background: #173b69;
     border-top: 3px solid #111;
 }
 
-/* SCORE */
+/* =========================================
+   COMIC EFFECTS
+========================================= */
 
-.score-display {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 8px auto;
-}
-
-.score-box {
-    min-width: 100px;
-    padding: 6px 12px;
-    background: #fff5df;
-    border: 3px solid #111;
-    text-align: center;
-}
-
-.score-box span {
-    display: block;
-    font-size: 13px;
-}
-
-.score-box strong {
-    display: block;
-    font-size: 25px;
-}
-
-/* INFINITY GAUNTLETS */
-
-.infinity-scoreboard {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    width: 100%;
-    margin: 8px auto;
-    padding: 8px;
-    background: #15182a;
-    border: 3px solid gold;
-    border-radius: 12px;
-}
-
-.gauntlet-side {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-}
-
-.gauntlet-side h3 {
-    margin: 4px;
-    color: white;
-    font-size: 14px;
-}
-
-.gauntlet {
-    position: relative;
-    width: 100px;
-    height: 100px;
-    margin: 20px auto 5px;
-    padding: 10px;
-    background: linear-gradient(145deg, #714329, #24150e);
-    border: 3px solid #d49b43;
-    border-radius: 35%;
-}
-
-.gauntlet-fingers {
+.action-burst {
     position: absolute;
-    top: -22px;
-    left: 12px;
-    display: flex;
-    gap: 3px;
-}
+    z-index: 6;
 
-.finger {
-    width: 13px;
-    background: #714329;
-    border: 2px solid #d49b43;
-    border-radius: 8px;
-}
-
-.finger-one { height: 25px; }
-.finger-two { height: 30px; }
-.finger-three { height: 28px; }
-.finger-four { height: 23px; }
-
-.gauntlet-palm {
-    position: absolute;
-    top: 15px;
-    left: 50%;
-    width: 65px;
-    height: 65px;
-    transform: translateX(-50%);
-    background: #58351f;
-    border: 3px solid #d49b43;
-    border-radius: 50%;
-}
-
-.gauntlet-thumb {
-    position: absolute;
-    top: 40px;
-    left: 5px;
-    width: 22px;
-    height: 25px;
-    background: #714329;
-    border: 2px solid #d49b43;
-    border-radius: 12px;
-}
-
-.gauntlet-stones {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 3px;
-    padding: 8px;
-}
-
-.gauntlet .stone {
     display: grid;
     place-items: center;
-    width: 18px;
-    height: 18px;
-    border: 2px solid #777;
-    border-radius: 50%;
-    background: #111;
-    color: transparent;
-    font-size: 9px;
+
+    width: 75px;
+    height: 75px;
+
+    background: #ffe36b;
+    color: #c9232c;
+
+    clip-path: polygon(
+        50% 0%, 61% 25%, 90% 10%, 78% 38%,
+        100% 50%, 75% 63%, 90% 90%, 60% 77%,
+        50% 100%, 38% 75%, 10% 90%, 25% 62%,
+        0% 50%, 25% 37%, 10% 10%, 40% 24%
+    );
+
+    font-family: Bangers, sans-serif;
+    font-size: 20px;
 }
 
-.stone.purple { --stone-color: #a020f0; }
-.stone.blue { --stone-color: #00cfff; }
-.stone.green { --stone-color: #36ff65; }
-.stone.yellow { --stone-color: #ffe600; }
-.stone.red { --stone-color: #ff3030; }
-
-.gauntlet .stone.filled,
-.gauntlet .stone-toggle:checked + .stone {
-    background: var(--stone-color);
-    color: white;
-    opacity: 1;
-    box-shadow: 0 0 10px var(--stone-color);
+.burst-left {
+    top: 10%;
+    left: 3%;
 }
 
-.gauntlet-vs {
-    color: gold;
-    font-size: 23px;
+.burst-right {
+    right: 3%;
+    bottom: 15%;
 }
 
-/* CONTROLS AND BUTTONS */
+/* =========================================
+   CONTROLS
+========================================= */
 
 .battle-controls {
     display: flex;
@@ -469,19 +660,16 @@ body {
     margin: 10px auto;
 }
 
-button {
-    font-family: inherit;
-}
-
 .battle-controls button,
 #resetBtn {
-    padding: 9px 16px;
+    padding: 11px 20px;
     background: #c9232c;
     color: white;
     border: 3px solid #111;
     box-shadow: 3px 3px #111;
     cursor: pointer;
-    font-weight: bold;
+    font-family: Bangers, sans-serif;
+    font-size: 20px;
 }
 
 .battle-controls button:hover,
@@ -489,53 +677,97 @@ button {
     background: #173b69;
 }
 
-/* COMIC EFFECTS */
+/* =========================================
+   BATTLE REPORT
+========================================= */
 
-.action-burst {
-    position: absolute;
-    z-index: 6;
-    display: grid;
-    place-items: center;
-    width: 65px;
-    height: 65px;
-    background: #ffe36b;
-    color: #c9232c;
-    clip-path: polygon(50% 0%, 61% 25%, 90% 10%, 78% 38%, 100% 50%, 75% 63%, 90% 90%, 60% 77%, 50% 100%, 38% 75%, 10% 90%, 25% 62%, 0% 50%, 25% 37%, 10% 10%, 40% 24%);
-    font-size: 17px;
+.result-panel {
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    background: #f2e5c9;
+    border: 3px solid #111;
+    text-align: center;
 }
 
-.burst-left { top: 10%; left: 3%; }
-.burst-right { right: 3%; bottom: 15%; }
+.result-panel h2 {
+    margin: 8px;
+    font-family: Bangers, sans-serif;
+    font-size: clamp(19px, 3vw, 28px);
+}
 
-/* SNAP AND VICTORY */
+/* =========================================
+   SNAP OVERLAY
+========================================= */
 
 .snap-overlay {
     display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background: rgba(0, 0, 0, .88);
+    color: white;
+    text-align: center;
 }
 
 .snap-overlay.active {
-    display: block;
+    display: flex !important;
 }
+
+.snap-bubble {
+    padding: 20px 35px;
+    background: #ffe36b;
+    color: #c9232c;
+    border: 6px solid #111;
+    font-family: Bangers, sans-serif;
+    font-size: clamp(55px, 12vw, 110px);
+    transform: rotate(-8deg);
+    text-shadow: 3px 3px white;
+}
+
+.snap-caption {
+    margin-top: 25px;
+    font-family: Bangers, sans-serif;
+    font-size: clamp(18px, 4vw, 32px);
+}
+
+.snap-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   WIN / LOSS POPUP
+========================================= */
 
 .win-banner {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 99999;
+
     justify-content: center;
     align-items: center;
+
     padding: 15px;
-    background: rgba(0,0,0,.85);
+    background: rgba(0, 0, 0, .88);
 }
 
 .win-banner[style*="block"],
+.win-banner[style*="flex"],
 .win-banner.active {
     display: flex !important;
 }
 
 .victory-popup {
     width: 100%;
-    max-width: 450px;
+    max-width: 480px;
     padding: 20px;
     background: #f2e5c9;
     border: 5px solid #111;
@@ -544,7 +776,8 @@ button {
 }
 
 .victory-content h2 {
-    font-size: 28px;
+    font-family: Bangers, sans-serif;
+    font-size: 35px;
 }
 
 .victory-content p {
@@ -553,19 +786,65 @@ button {
 
 .victory-explosion,
 .victory-star {
-    font-size: 35px;
+    color: #c9232c;
+    font-family: Bangers, sans-serif;
+    font-size: 40px;
 }
 
 .victory-bottom,
 .victory-top {
     padding: 8px;
+    font-family: Bangers, sans-serif;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
+    .fighters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fighter-button {
+        min-height: 340px;
+    }
+
+    .fighter-image-frame {
+        height: 220px;
+    }
+
+    .arena-background {
+        min-height: 330px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
     body {
-        padding: 5px;
+        padding: 0;
+    }
+
+    .comic-page {
+        border-width: 3px;
+        box-shadow: none;
+    }
+
+    body:not(.battle-started) .selection-panel {
+        padding: 12px 8px;
+    }
+
+    .selection-panel > .panel-heading {
+        margin-bottom: 10px;
+        padding: 10px;
+        font-size: 26px;
+    }
+
+    .selection-content {
+        padding: 7px;
     }
 
     .fighters {
@@ -574,327 +853,134 @@ button {
     }
 
     .fighter-button {
-        min-height: 190px;
+        min-height: 280px;
+        padding: 6px;
     }
 
     .fighter-image-frame {
-        height: 110px;
+        height: 180px;
+        margin: 6px 0;
     }
 
     .fighter-button span {
+        font-size: 18px;
+    }
+
+    .fighter-button small {
+        font-size: 11px;
+    }
+
+    .card-number {
+        font-size: 15px;
+    }
+
+    .select-label {
+        padding: 6px;
+        font-size: 16px;
+    }
+
+    .selection-caption {
+        font-size: 18px;
+    }
+
+    .marvel-scoreboard {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .marvel-score-card {
+        width: 38%;
+        min-height: 105px;
+        padding: 7px;
+    }
+
+    .marvel-score-card strong {
+        font-size: 43px;
+    }
+
+    .score-label {
         font-size: 17px;
     }
 
+    .score-caption {
+        font-size: 10px;
+    }
+
+    .marvel-score-vs {
+        font-size: 25px;
+    }
+
+    .arena-top {
+        justify-content: center;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .score-display {
+        width: 100%;
+    }
+
+    .score-box {
+        min-width: 90px;
+    }
+
     .arena-background {
-        min-height: 250px;
-        height: 35vh;
+        min-height: 280px;
+        height: 40vh;
     }
 
     .fighter-name {
-        font-size: 13px;
+        font-size: 15px;
     }
 
-    .gauntlet {
-        transform: scale(.85);
-        margin: 10px auto;
+    .fighter-frame img {
+        max-width: 100%;
+        max-height: 100%;
     }
 
-    .infinity-scoreboard {
-        gap: 5px;
-        padding: 5px;
+    .arena-vs {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    .action-burst {
+        width: 50px;
+        height: 50px;
+        font-size: 14px;
     }
 }
 
-@media (max-height: 650px) {
-    .arena-background {
-        min-height: 180px;
-        height: 30vh;
+/* Extra small phones */
+
+@media (max-width: 380px) {
+    .fighter-image-frame {
+        height: 145px;
     }
 
-    .gauntlet {
-        transform: scale(.75);
-        margin: 5px auto;
+    .fighter-button {
+        min-height: 245px;
     }
 
-    .infinity-scoreboard {
-        margin: 3px auto;
-        padding: 3px;
+    .fighter-button span {
+        font-size: 15px;
+    }
+
+    .marvel-score-card strong {
+        font-size: 36px;
     }
 }
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        animation: none !important;
         transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
     }
-}
-
-/* ===== SCREEN-FIT LAYOUT FIX ===== */
-
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    overflow: hidden !important;
-}
-
-.comic-page {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    height: 100dvh !important;
-    min-height: 0 !important;
-    overflow: hidden !important;
-}
-
-.site-nav {
-    flex: 0 0 42px !important;
-    min-height: 42px !important;
-    padding: 3px 12px !important;
-}
-
-main.container {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    height: calc(100dvh - 42px) !important;
-    min-height: 0 !important;
-    padding: 5px 10px !important;
-    gap: 5px !important;
-    overflow: hidden !important;
-}
-
-.comic-header {
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-    padding: 2px !important;
-}
-
-.comic-header h1 {
-    margin: 0 !important;
-    font-size: clamp(18px, 3vh, 30px) !important;
-}
-
-.selection-panel,
-.battle-panel {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-}
-
-.selection-panel {
-    display: flex;
-    flex-direction: column;
-}
-
-.selection-content {
-    min-height: 0 !important;
-    padding: 6px !important;
-}
-
-.fighters {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 7px !important;
-}
-
-.fighter-button {
-    min-height: 0 !important;
-    padding: 5px !important;
-}
-
-.fighter-image-frame {
-    height: clamp(55px, 12vh, 105px) !important;
-}
-
-.fighter-image-frame img {
-    max-height: 100% !important;
-    object-fit: contain !important;
-}
-
-/* BATTLE CONTENT */
-
-.battle-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 4px !important;
-}
-
-.infinity-scoreboard {
-    flex: 0 0 auto !important;
-    gap: 12px !important;
-    margin: 0 !important;
-    padding: 3px !important;
-}
-
-.gauntlet-side {
-    transform: scale(.78);
-    transform-origin: top center;
-    margin-bottom: -22px;
-}
-
-.gauntlet-vs {
-    font-size: 18px !important;
-}
-
-.battle-panel > .panel-heading {
-    flex: 0 0 auto;
-    padding: 4px 8px !important;
-}
-
-#battleArena {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    flex-direction: column !important;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: hidden !important;
-}
-
-#battleArena .arena-top {
-    flex: 0 0 auto !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    padding: 4px !important;
-}
-
-#battleArena .arena-top > span {
-    font-size: clamp(9px, 1.5vh, 13px) !important;
-}
-
-#battleArena .score-display {
-    width: 100% !important;
-    gap: 8px !important;
-    margin: 0 !important;
-}
-
-#battleArena .score-box {
-    min-width: 75px !important;
-    padding: 3px 7px !important;
-}
-
-#battleArena .score-box span {
-    font-size: 11px !important;
-}
-
-#battleArena .score-box strong {
-    font-size: clamp(18px, 3vh, 26px) !important;
-}
-
-#battleArena .arena-background {
-    flex: 1 1 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: hidden !important;
-}
-
-#battleArena .fighter-side {
-    min-height: 0 !important;
-    height: 100% !important;
-}
-
-#battleArena .fighter-frame {
-    height: 100% !important;
-    min-height: 0 !important;
-}
-
-#battleArena .fighter-frame img {
-    max-width: 95% !important;
-    max-height: 95% !important;
-    object-fit: contain !important;
-}
-
-#battleArena .arena-bottom {
-    flex: 0 0 auto !important;
-    min-height: 22px !important;
-    padding: 3px !important;
-}
-
-.battle-controls,
-.result-panel {
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-    padding: 3px !important;
-}
-
-.result-panel h2 {
-    margin: 3px !important;
-    font-size: clamp(13px, 2vh, 19px) !important;
-}
-
-/* HIDE SNAP UNTIL JAVASCRIPT ACTIVATES IT */
-
-.snap-overlay {
-    display: none !important;
-}
-
-.snap-overlay.active {
-    display: flex !important;
-}
-
-/* SMALL SCREENS */
-
-@media (max-width: 600px) {
-    main.container {
-        padding: 3px 5px !important;
-    }
-
-    .fighters {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-
-    .fighter-image-frame {
-        height: clamp(45px, 10vh, 75px) !important;
-    }
-
-    .gauntlet-side {
-        transform: scale(.62);
-        margin-bottom: -35px;
-    }
-
-    #battleArena .fighter-name {
-        font-size: 11px !important;
-    }
-}
-
-/* SHORT SCREENS */
-
-@media (max-height: 600px) {
-    .gauntlet-side {
-        transform: scale(.5);
-        margin-bottom: -48px;
-    }
-
-    #battleArena .score-box {
-        padding: 2px 5px !important;
-    }
-
-    .result-panel h2 {
-        font-size: 12px !important;
-    }
-}
-
-/* SNAP: HIDDEN DURING NORMAL ROUNDS */
-
-#snapOverlay {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-}
-
-/* SHOW SNAP ONLY AFTER PLAYER WINS THE CHAMPIONSHIP */
-
-body:has(#winBanner.player-victory) #snapOverlay {
-    display: flex !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
 }
