@@ -5714,3 +5714,640 @@ body:has(#winBanner[style*="display: flex"]) .pick-new-character {
         font-size: 30px;
     }
 }
+
+/* =====================================================
+   MARVEL BATTLE ARENA - CINEMATIC CHARACTER ANIMATIONS
+   CSS ONLY - NO DOCTOR DOOM ANIMATIONS
+===================================================== */
+
+/* COMMON ANIMATION SETTINGS */
+
+.arena-background {
+    isolation: isolate;
+}
+
+.fighter-frame {
+    position: relative;
+    isolation: isolate;
+}
+
+.fighter-frame img {
+    position: relative;
+    z-index: 2;
+    transform-origin: center bottom;
+    will-change: transform, filter;
+}
+
+.fighter-frame::before,
+.fighter-frame::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    inset: 10%;
+    border-radius: 50%;
+}
+
+/* =====================================================
+   IRON MAN VS THANOS
+   IRON MAN WINS
+===================================================== */
+
+/* Iron Man charges forward */
+
+.arena-background:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .player-side .fighter-frame,
+.arena-background:has(#computerImg[src*="Iron"]):has(#playerImg[src*="Thanos"]) .computer-side .fighter-frame {
+    animation: ironManEntrance 2s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes ironManEntrance {
+    0% {
+        transform: translateY(40px) scale(.7);
+        opacity: .3;
+    }
+    35% {
+        transform: translateY(-15px) scale(1.12);
+        opacity: 1;
+    }
+    55% {
+        transform: translateY(0) scale(1);
+    }
+    65% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Arc reactor energy */
+
+.arena-background:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .player-side .fighter-frame::before,
+.arena-background:has(#computerImg[src*="Iron"]):has(#playerImg[src*="Thanos"]) .computer-side .fighter-frame::before {
+    background: radial-gradient(circle, #fff 0%, #38bdf8 15%, #0ea5e9 35%, transparent 70%);
+    animation: arcReactor 2s ease-in-out infinite;
+}
+
+@keyframes arcReactor {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7);
+        filter: blur(15px);
+    }
+    50% {
+        opacity: .9;
+        transform: scale(1.3);
+        filter: blur(25px);
+    }
+}
+
+/* Iron Man red and gold armor glow */
+
+.arena-background:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .player-side img,
+.arena-background:has(#computerImg[src*="Iron"]):has(#playerImg[src*="Thanos"]) .computer-side img {
+    animation: ironArmorGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes ironArmorGlow {
+    from {
+        filter: drop-shadow(0 0 8px #f97316);
+    }
+    to {
+        filter:
+            drop-shadow(0 0 15px #ef4444)
+            drop-shadow(0 0 35px #facc15)
+            brightness(1.2);
+    }
+}
+
+/* Iron Man repulsor blast */
+
+.arena-background:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .blast-effect,
+.arena-background:has(#computerImg[src*="Iron"]):has(#playerImg[src*="Thanos"]) .blast-effect {
+    display: block;
+    width: 220px;
+    height: 220px;
+    top: 35%;
+    left: 50%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        white 0%,
+        #7dd3fc 10%,
+        #0ea5e9 25%,
+        #facc15 40%,
+        transparent 72%
+    );
+    box-shadow: 0 0 60px #38bdf8;
+    animation: repulsorBlast 1.4s ease-out both;
+}
+
+@keyframes repulsorBlast {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.05);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(.8);
+    }
+    65% {
+        opacity: .9;
+        transform: translate(-50%,-50%) scale(2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(3.5);
+    }
+}
+
+/* Thanos loses the battle */
+
+.arena-background:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .computer-side .fighter-frame,
+.arena-background:has(#computerImg[src*="Iron"]):has(#playerImg[src*="Thanos"]) .player-side .fighter-frame {
+    animation: thanosDefeated 2s ease-in both;
+    animation-delay: 1s;
+}
+
+@keyframes thanosDefeated {
+    0%, 20% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    45% {
+        filter: brightness(2);
+        transform: scale(1.1);
+    }
+    70% {
+        filter: brightness(2) saturate(0);
+        transform: scale(.7) rotate(12deg);
+    }
+    100% {
+        opacity: .15;
+        transform: scale(.1) rotate(180deg);
+        filter: brightness(3) saturate(0);
+    }
+}
+
+/* =====================================================
+   THANOS VS CAPTAIN AMERICA
+   THANOS WINS
+===================================================== */
+
+/* Thanos dramatic entrance */
+
+.arena-background:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]) .player-side .fighter-frame,
+.arena-background:has(#computerImg[src*="Thanos"]):has(#playerImg[src*="CA"]) .computer-side .fighter-frame {
+    animation: thanosEntrance 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes thanosEntrance {
+    0% {
+        opacity: .2;
+        transform: translateY(70px) scale(.6);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.18);
+    }
+    75% {
+        transform: translateY(5px) scale(.95);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Purple cosmic aura */
+
+.arena-background:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]) .player-side .fighter-frame::before,
+.arena-background:has(#computerImg[src*="Thanos"]):has(#playerImg[src*="CA"]) .computer-side .fighter-frame::before {
+    background: radial-gradient(circle, #c084fc, #7e22ce 40%, transparent 75%);
+    animation: thanosAura 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes thanosAura {
+    from {
+        opacity: .2;
+        transform: scale(.7);
+        filter: blur(15px);
+    }
+    to {
+        opacity: .85;
+        transform: scale(1.4);
+        filter: blur(30px);
+    }
+}
+
+/* Thanos glowing armor */
+
+.arena-background:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]) .player-side img,
+.arena-background:has(#computerImg[src*="Thanos"]):has(#playerImg[src*="CA"]) .computer-side img {
+    animation: thanosGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes thanosGlow {
+    from {
+        filter: drop-shadow(0 0 8px #9333ea);
+    }
+    to {
+        filter:
+            drop-shadow(0 0 20px #a855f7)
+            drop-shadow(0 0 40px #6b21a8)
+            brightness(1.25);
+    }
+}
+
+/* Cosmic explosion */
+
+.arena-background:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]) .blast-effect,
+.arena-background:has(#computerImg[src*="Thanos"]):has(#playerImg[src*="CA"]) .blast-effect {
+    display: block;
+    width: 230px;
+    height: 230px;
+    top: 35%;
+    left: 50%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        white 0%,
+        #e9d5ff 12%,
+        #a855f7 30%,
+        #581c87 55%,
+        transparent 75%
+    );
+    animation: thanosExplosion 1.5s ease-out both;
+}
+
+@keyframes thanosExplosion {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.1);
+    }
+    45% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1.6);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(3);
+    }
+}
+
+/* Captain America takes the impact */
+
+.arena-background:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]) .computer-side .fighter-frame,
+.arena-background:has(#computerImg[src*="Thanos"]):has(#playerImg[src*="CA"]) .player-side .fighter-frame {
+    animation: captainImpact 1.5s ease-out both;
+    animation-delay: .5s;
+}
+
+@keyframes captainImpact {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(35px) rotate(10deg);
+    }
+    50% {
+        transform: translateX(-25px) rotate(-10deg);
+    }
+    75% {
+        transform: translateX(15px) rotate(5deg);
+    }
+    100% {
+        transform: translateX(0) scale(.85);
+        filter: brightness(.6);
+    }
+}
+
+/* =====================================================
+   CAPTAIN AMERICA VS IRON MAN
+   CAPTAIN AMERICA WINS
+===================================================== */
+
+/* Heroic Captain America entrance */
+
+.arena-background:has(#playerImg[src*="CA"]):has(#computerImg[src*="Iron"]) .player-side .fighter-frame,
+.arena-background:has(#computerImg[src*="CA"]):has(#playerImg[src*="Iron"]) .computer-side .fighter-frame {
+    animation: captainEntrance 1.5s ease-out both;
+}
+
+@keyframes captainEntrance {
+    0% {
+        transform: translateX(-60px) scale(.7);
+        opacity: .3;
+    }
+    50% {
+        transform: translateX(20px) scale(1.15);
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(-5px) scale(1.05);
+    }
+    100% {
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Blue heroic aura */
+
+.arena-background:has(#playerImg[src*="CA"]):has(#computerImg[src*="Iron"]) .player-side .fighter-frame::before,
+.arena-background:has(#computerImg[src*="CA"]):has(#playerImg[src*="Iron"]) .computer-side .fighter-frame::before {
+    background: radial-gradient(circle, #60a5fa, #1d4ed8, transparent 70%);
+    animation: captainAura 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes captainAura {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+        filter: blur(12px);
+    }
+    to {
+        opacity: .85;
+        transform: scale(1.3);
+        filter: blur(25px);
+    }
+}
+
+/* Captain America's shield */
+
+.arena-background:has(#playerImg[src*="CA"]):has(#computerImg[src*="Iron"]) .shield-effect,
+.arena-background:has(#computerImg[src*="CA"]):has(#playerImg[src*="Iron"]) .shield-effect {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    top: 35%;
+    left: 50%;
+    border-radius: 50%;
+    border: 7px solid #dbeafe;
+    background: radial-gradient(
+        circle,
+        white 0%,
+        #dc2626 18%,
+        #fff 30%,
+        #2563eb 45%,
+        #dc2626 65%,
+        #991b1b 100%
+    );
+    color: white;
+    font-size: 30px;
+    text-shadow: 0 0 5px #000;
+    box-shadow: 0 0 20px #60a5fa;
+    animation: shieldThrow 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes shieldThrow {
+    0% {
+        opacity: 0;
+        transform: translate(-250px,0) rotate(-720deg) scale(.2);
+    }
+    45% {
+        opacity: 1;
+        transform: translate(-50%,0) rotate(360deg) scale(1.4);
+    }
+    65% {
+        opacity: 1;
+        transform: translate(-50%,0) rotate(540deg) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(160px,0) rotate(900deg) scale(.5);
+    }
+}
+
+/* Iron Man gets knocked back */
+
+.arena-background:has(#playerImg[src*="CA"]):has(#computerImg[src*="Iron"]) .computer-side .fighter-frame,
+.arena-background:has(#computerImg[src*="CA"]):has(#playerImg[src*="Iron"]) .player-side .fighter-frame {
+    animation: ironKnockback 1.4s ease-out both;
+    animation-delay: .5s;
+}
+
+@keyframes ironKnockback {
+    0% {
+        transform: translateX(0);
+    }
+    30% {
+        transform: translateX(35px) rotate(8deg);
+    }
+    60% {
+        transform: translateX(-25px) rotate(-8deg);
+    }
+    100% {
+        transform: translateX(0) scale(.85);
+        filter: brightness(.55);
+    }
+}
+
+/* =====================================================
+   COMIC BOOK IMPACT EFFECTS
+===================================================== */
+
+.arena-background:has(#playerImg[src*="CA"]):has(#computerImg[src*="Iron"]) .arena-vs,
+.arena-background:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .arena-vs,
+.arena-background:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]) .arena-vs {
+    animation: vsImpact .7s ease-in-out both;
+}
+
+@keyframes vsImpact {
+    0% {
+        transform: scale(.2) rotate(-20deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5) rotate(10deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* POW and BAM */
+
+.action-burst {
+    animation: burstImpact 1s ease-out both;
+}
+
+@keyframes burstImpact {
+    0% {
+        opacity: 0;
+        transform: scale(.1) rotate(-20deg);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.4) rotate(10deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(.8) rotate(0);
+    }
+}
+
+/* Arena shake */
+
+.battle-arena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]),
+.battle-arena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA"]),
+.battle-arena:has(#playerImg[src*="CA"]):has(#computerImg[src*="Iron"]) {
+    animation: arenaImpact .6s ease-in-out both;
+    animation-delay: .7s;
+}
+
+@keyframes arenaImpact {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-7px);
+    }
+    40% {
+        transform: translateX(7px);
+    }
+    60% {
+        transform: translateX(-5px);
+    }
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+/* =====================================================
+   INFINITY SNAP OVERLAY
+===================================================== */
+
+.snap-overlay.active {
+    display: flex;
+    animation: snapAppear .3s ease-out both;
+}
+
+.snap-overlay.active .snap-flash {
+    animation: snapFlash .8s ease-out both;
+}
+
+.snap-overlay.active .snap-bubble {
+    animation: snapText 1s cubic-bezier(.2,1.5,.5,1) both;
+}
+
+.snap-overlay.active .snap-caption {
+    animation: captionAppear 1s ease-out both;
+}
+
+@keyframes snapAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes snapFlash {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes snapText {
+    0% {
+        transform: scale(.1) rotate(-15deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.3) rotate(5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes captionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   VICTORY SCREEN
+===================================================== */
+
+.win-banner.player-victory .victory-popup,
+.win-banner.computer-victory .victory-popup {
+    animation: victoryEntrance .7s cubic-bezier(.2,1.4,.5,1) both;
+}
+
+.win-banner.player-victory .victory-star {
+    animation: starSpin 2s ease-in-out infinite;
+}
+
+.win-banner.player-victory .victory-explosion {
+    animation: victoryGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes victoryEntrance {
+    from {
+        transform: scale(.3) rotate(-8deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes starSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes victoryGlow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 5px gold;
+    }
+    to {
+        transform: scale(1.15);
+        text-shadow: 0 0 30px gold;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE ANIMATIONS
+===================================================== */
+
+@media (max-width: 600px) {
+    .arena-background .blast-effect {
+        width: 110px;
+        height: 110px;
+    }
+
+    .arena-background .shield-effect {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    .fighter-frame::before {
+        inset: 15%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .arena-background *,
+    .battle-arena,
+    .win-banner *,
+    .snap-overlay * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
