@@ -1,0 +1,242 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100b19;
+    font-family: 'Bangers', cursive;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: white;
+}
+
+.comic-page {
+    width: 100%;
+    max-width: 950px;
+    background: #17101f;
+    border: 7px solid #050505;
+    box-shadow: 0 0 0 4px #d6b45c,
+                0 0 35px #8e1741;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.top-label {
+    background: #a61936;
+    color: white;
+    border: 3px solid black;
+    text-align: center;
+    padding: 7px;
+    font-size: 20px;
+    letter-spacing: 5px;
+}
+
+.issue {
+    text-align: right;
+    color: #e6c66c;
+    padding: 8px;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.cover {
+    background:
+        radial-gradient(circle, #ffffff20 1px, transparent 2px),
+        linear-gradient(145deg, #a61936, #4b102d 55%, #140e29);
+    background-size: 8px 8px, cover;
+    border: 5px solid black;
+    min-height: 680px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.small-title {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(20px, 4vw, 32px);
+    color: #e6c66c;
+    letter-spacing: 8px;
+    text-shadow: 3px 3px black;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(65px, 12vw, 125px);
+    line-height: .85;
+    color: #fff;
+    -webkit-text-stroke: 3px black;
+    text-shadow: 7px 7px 0 #a61936,
+                 12px 12px 0 black;
+    transform: rotate(-3deg);
+    position: relative;
+    z-index: 2;
+    margin: 25px 0;
+}
+
+h1 span {
+    display: block;
+    color: #e6c66c;
+}
+
+.subtitle {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    border: 4px solid #e6c66c;
+    padding: 8px 35px;
+    font-size: clamp(25px, 5vw, 42px);
+    letter-spacing: 8px;
+    transform: skew(-8deg);
+    position: relative;
+    z-index: 2;
+}
+
+.comic-art {
+    height: 190px;
+    position: relative;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.planet {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at 35% 30%,
+        #e6c66c, #a61936 45%, #28102e 75%);
+    border: 5px solid black;
+    border-radius: 50%;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 35px #e6c66c;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding-top: 28px;
+    font-size: 34px;
+    line-height: 1;
+    color: white;
+    text-shadow: 3px 3px black;
+    transform: rotate(-5deg);
+}
+
+.lightning {
+    position: absolute;
+    width: 15px;
+    height: 160px;
+    background: #e6c66c;
+    transform: rotate(35deg);
+    box-shadow: 0 0 15px #e6c66c;
+}
+
+.lightning-one {
+    left: 20%;
+    top: 0;
+}
+
+.lightning-two {
+    right: 20%;
+    top: 10px;
+    transform: rotate(-35deg);
+}
+
+.bottom-section {
+    position: relative;
+    z-index: 3;
+}
+
+.caption {
+    font-size: clamp(20px, 4vw, 30px);
+    letter-spacing: 3px;
+    text-shadow: 3px 3px black;
+    margin: 20px 0;
+}
+
+.play-button {
+    display: inline-block;
+    background: #e6c66c;
+    color: #130c19;
+    border: 5px solid black;
+    outline: 3px solid white;
+    padding: 16px 55px;
+    font-size: clamp(28px, 5vw, 43px);
+    text-decoration: none;
+    transform: skew(-5deg);
+    box-shadow: 8px 8px 0 black;
+    transition: .2s;
+}
+
+.play-button:hover {
+    background: #fff;
+    color: #a61936;
+    transform: scale(1.08) skew(-5deg);
+    box-shadow: 0 0 25px #e6c66c;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #e6c66c;
+}
+
+.bottom-label {
+    text-align: center;
+    color: #e6c66c;
+    padding: 12px;
+    letter-spacing: 5px;
+    font-size: 18px;
+}
+
+.burst {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #e6c66c;
+    opacity: .12;
+    clip-path: polygon(
+        50% 0%, 60% 35%, 100% 20%,
+        70% 50%, 100% 80%, 60% 65%,
+        50% 100%, 40% 65%, 0% 80%,
+        30% 50%, 0% 20%, 40% 35%
+    );
+}
+
+.burst-one {
+    top: 10%;
+    left: -150px;
+}
+
+.burst-two {
+    bottom: 0;
+    right: -150px;
+}
+
+@media (max-width: 600px) {
+    .cover {
+        min-height: 620px;
+        padding: 25px 10px;
+    }
+
+    .play-button {
+        padding: 13px 30px;
+    }
+
+    .footer {
+        font-size: 13px;
+    }
+}
