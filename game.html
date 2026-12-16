@@ -158,6 +158,321 @@
         min-width: 80px !important;
     }
 }
+
+/* =========================================
+   ONE-PAGE CENTERED LAYOUT
+========================================= */
+
+/* Prevent page scrolling */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main page */
+.comic-page {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Navigation */
+.site-nav {
+    width: 100%;
+    flex-shrink: 0;
+    padding: 5px 20px !important;
+}
+
+/* Main container */
+main.container {
+    width: 100%;
+    max-width: 1100px !important;
+    height: calc(100dvh - 45px);
+    margin: 0 auto !important;
+    padding: 5px 15px !important;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Welcome heading */
+.comic-header {
+    width: 100%;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.comic-header h1 {
+    margin: 0 !important;
+    font-size: clamp(20px, 3vw, 34px) !important;
+}
+
+/* Character selection */
+.selection-panel {
+    width: 100%;
+    margin: 0 0 8px !important;
+    flex-shrink: 0;
+}
+
+.panel-heading {
+    padding: 5px 12px !important;
+    min-height: 0 !important;
+}
+
+.selection-content {
+    padding: 8px !important;
+}
+
+.fighters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.fighter-button {
+    min-width: 0;
+    padding: 6px !important;
+}
+
+.fighter-image-frame img {
+    max-height: 90px !important;
+    object-fit: contain;
+}
+
+.selection-caption {
+    margin: 4px 0 0 !important;
+}
+
+/* Battle panel */
+.battle-panel {
+    width: 100%;
+    margin: 0 !important;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden !important;
+}
+
+/* Infinity gauntlets */
+.infinity-scoreboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 5px !important;
+    flex-shrink: 0;
+}
+
+.gauntlet-side {
+    transform: scale(0.75);
+    transform-origin: center;
+}
+
+.gauntlet-vs {
+    flex-shrink: 0;
+}
+
+/* Arena heading */
+.blue-heading {
+    flex-shrink: 0;
+    margin: 3px 0 !important;
+}
+
+/* Battle arena */
+#battleArena {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+}
+
+#battleArena .arena-top {
+    padding: 4px 10px !important;
+    flex-shrink: 0;
+}
+
+#battleArena .score-box {
+    padding: 3px 8px !important;
+    min-width: 75px !important;
+}
+
+#battleArena .score-box strong {
+    font-size: 22px !important;
+}
+
+#battleArena .arena-background {
+    flex: 1;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    position: relative;
+}
+
+#battleArena .fighter-frame img {
+    max-height: min(24vh, 200px) !important;
+    width: auto;
+    object-fit: contain;
+}
+
+#battleArena .arena-bottom {
+    min-height: 22px !important;
+    padding: 3px !important;
+    flex-shrink: 0;
+}
+
+/* Controls */
+.battle-controls {
+    padding: 5px !important;
+    margin: 0 !important;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.new-character-btn {
+    padding: 6px 15px !important;
+}
+
+/* Battle report */
+.result-panel {
+    margin: 4px 0 0 !important;
+    padding: 5px !important;
+    flex-shrink: 0;
+}
+
+.result-panel h2 {
+    margin: 4px !important;
+    font-size: clamp(14px, 2vw, 22px) !important;
+}
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .site-nav {
+        padding: 3px 10px !important;
+    }
+
+    main.container {
+        height: calc(100dvh - 35px);
+        padding: 3px 6px !important;
+    }
+
+    .comic-header {
+        margin-bottom: 4px !important;
+    }
+
+    .comic-header h1 {
+        font-size: 21px !important;
+    }
+
+    .fighters {
+        gap: 5px;
+    }
+
+    .fighter-button {
+        padding: 4px !important;
+    }
+
+    .fighter-image-frame img {
+        max-height: 55px !important;
+    }
+
+    .fighter-button span {
+        font-size: 10px !important;
+    }
+
+    .fighter-button small {
+        font-size: 8px !important;
+    }
+
+    .selection-content {
+        padding: 4px !important;
+    }
+
+    .infinity-scoreboard {
+        gap: 0;
+        padding: 0 !important;
+    }
+
+    .gauntlet-side {
+        transform: scale(0.55);
+        margin: -15px -12px;
+    }
+
+    #battleArena .arena-background {
+        min-height: 0 !important;
+    }
+
+    #battleArena .fighter-frame img {
+        max-height: 19vh !important;
+    }
+
+    #battleArena .score-box {
+        min-width: 65px !important;
+    }
+
+    #battleArena .score-box strong {
+        font-size: 18px !important;
+    }
+
+    .result-panel {
+        padding: 3px !important;
+    }
+}
+
+/* Short screens such as laptops */
+@media (max-height: 700px) {
+    .fighter-image-frame img {
+        max-height: 55px !important;
+    }
+
+    .infinity-scoreboard {
+        transform: scale(0.85);
+        margin: -5px 0;
+    }
+
+    .selection-panel {
+        margin-bottom: 3px !important;
+    }
+
+    #battleArena .fighter-frame img {
+        max-height: 18vh !important;
+    }
+}
+
 </style>
 
 <body>
