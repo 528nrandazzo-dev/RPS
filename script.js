@@ -1,201 +1,174 @@
 
-// GET PLAYER NAME
-let playerName = prompt("What Is Your Name?");
+// AVENGERS ROCK PAPER SCISSORS GAME
 
-if (playerName === null || playerName.trim() === "") {
-    playerName = "Spoiled little kid";
-}
+let playerScore = 0;
+let computerScore = 0;
 
-let normalizedName = playerName.trim().toLowerCase();
+// Get HTML elements
+const captainButton = document.getElementById("captain");
+const ironmanButton = document.getElementById("ironman");
+const thanosButton = document.getElementById("thanos");
 
-// UPDATE GREETING
-document.getElementById("greeting").textContent =
-    "WELCOME, " + playerName + "!";
+const resultText = document.getElementById("result");
+const playerChoiceText = document.getElementById("playerChoice");
+const computerChoiceText = document.getElementById("computerChoice");
+const scoreText = document.getElementById("score");
 
-document.getElementById("playerLabel").textContent = playerName;
+// Game rules
+const rules = {
+    captain: "ironman",
+    ironman: "thanos",
+    thanos: "captain"
+};
 
-document.querySelector(".player-side .fighter-name").textContent =
-    playerName;
+// Character names
+const names = {
+    captain: "Captain America",
+    ironman: "Iron Man",
+    thanos: "Thanos"
+};
 
+// Play a round
+function playGame(playerChoice) {
 
-// UNLOCK DOCTOR DOOM
-document.getElementById("doomBtn").hidden =
-    normalizedName !== "doctor doom";
+    const choices = ["captain", "ironman", "thanos"];
 
+    const computerChoice =
+        choices[Math.floor(Math.random() * choices.length)];
 
-// GAME VARIABLES
-let playerWins = 0;
-let computerWins = 0;
-let gameOver = false;
-let animationLocked = false;
-let animationTimer;
+    playerChoiceText.textContent =
+        "You chose: " + names[playerChoice];
 
-const buttons = document.querySelectorAll(
-    "#CAbtn, #IMbtn, #THbtn, #doomBtn"
-);
+    computerChoiceText.textContent =
+        "Computer chose: " + names[computerChoice];
 
-const playerImage = document.getElementById("playerImg");
-const computerImage = document.getElementById("computerImg");
-const arena = document.getElementById("battleArena");
-
-
-// COMPUTER RANDOM CHOICE
-function getComputerChoice() {
-    let choices = ["CA", "Iron Man", "Thanos"];
-
-    return choices[Math.floor(Math.random() * choices.length)];
-}
-
-
-// DETERMINE WINNER
-function determineWinner(playerChoice, computerChoice) {
-
-    if (playerChoice === "Doctor Doom") {
-        return "player";
-    }
-
+    // Check for a draw
     if (playerChoice === computerChoice) {
-        return "tie";
+
+        resultText.textContent = "IT'S A DRAW!";
+
     }
 
-    if (
-        (playerChoice === "CA" && computerChoice === "Iron Man") ||
-        (playerChoice === "Iron Man" && computerChoice === "Thanos") ||
-        (playerChoice === "Thanos" && computerChoice === "CA")
-    ) {
-        return "player";
+    // Check if player wins
+    else if (rules[playerChoice] === computerChoice) {
+
+        playerScore++;
+
+        resultText.textContent =
+            "YOU WIN! " + names[playerChoice] +
+            " defeats " + names[computerChoice] + "!";
+
     }
 
-    return "computer";
+    // Computer wins
+    else {
+
+        computerScore++;
+
+        resultText.textContent =
+            "COMPUTER WINS! " + names[computerChoice] +
+            " defeats " + names[playerChoice] + "!";
+
+    }
+
+    // Update score
+    scoreText.textContent =
+        "You: " + playerScore +
+        " | Computer: " + computerScore;
 }
 
-
-// PLAY ROUND
-function playRound(playerChoice) {
-
-    if (gameOver || animationLocked) return;
-
-    if (
-        playerChoice === "Doctor Doom" &&
-        normalizedName !== "doctor doom"
-    ) return;
-
-    // LOCK BUTTONS DURING ANIMATION
-    animationLocked = true;
-
-    buttons.forEach(button => button.disabled = true);
-
-    clearTimeout(animationTimer);
-
-    // COMPUTER ALWAYS CHOOSES A CHARACTER
-    let computerChoice = getComputerChoice();
-
-    // RESET IMAGES TO RESTART ANIMATIONS
-    playerImage.src = "images/mystery.svg";
-    computerImage.src = "images/mystery.svg";
-
-    void arena.offsetWidth;
-
-    // SET PLAYER IMAGE
-    playerImage.src =
-        playerChoice === "Doctor Doom"
-        ? "images/Doctor Doom.png"
-        : "images/" + playerChoice + ".png";
-
-    // SET COMPUTER IMAGE
-    computerImage.src = "images/" + computerChoice + ".png";
-
-    void arena.offsetWidth;
-
-    console.log("Player picked:", playerChoice);
-    console.log("Computer picked:", computerChoice);
-
-    // DETERMINE WINNER
-    let result = determineWinner(playerChoice, computerChoice);
-
-    // UPDATE SCORE
-    let resultText = document.getElementById("roundResult");
-
-    if (result === "player") {
-        playerWins++;
-        resultText.textContent = playerName + " WINS THE ROUND!";
-    } else if (result === "computer") {
-        computerWins++;
-        resultText.textContent = "COMPUTER WINS THE ROUND!";
-    } else {
-        resultText.textContent = "IT'S A TIE!";
-    }
-
-    document.getElementById("playerScore").textContent = playerWins;
-    document.getElementById("computerScore").textContent = computerWins;
-
-    // FIRST TO THREE WINS
-    if (playerWins >= 3 || computerWins >= 3) {
-        gameOver = true;
-    }
-
-    // UNLOCK OR SHOW FINAL WINNER AFTER ANIMATION
-    animationTimer = setTimeout(function() {
-
-        animationLocked = false;
-
-        if (gameOver) {
-
-            let winBanner = document.getElementById("winBanner");
-            let winMessage = document.getElementById("winMessage");
-
-            winBanner.style.display = "block";
-
-            if (playerWins >= 3) {
-                winMessage.textContent =
-                    playerName + " WINS THE CHAMPIONSHIP!";
-
-                winBanner.classList.add("player-victory");
-            } else {
-                winMessage.textContent =
-                    "COMPUTER WINS THE CHAMPIONSHIP!";
-
-                winBanner.classList.add("computer-victory");
-            }
-
-        }
-
-        buttons.forEach(button => button.disabled = gameOver);
-
-    }, 3400);
-
+// Button events
+if (captainButton) {
+    captainButton.addEventListener("click", function () {
+        playGame("captain");
+    });
 }
 
+if (ironmanButton) {
+    ironmanButton.addEventListener("click", function () {
+        playGame("ironman");
+    });
+}
 
-// RESET GAME
-function resetGame() {
+if (thanosButton) {
+    thanosButton.addEventListener("click", function () {
+        playGame("thanos");
+    });
+}
+// READY TO PLAY BUTTON
+document.getElementById("readyButton")?.addEventListener("click", function () {
+    document.getElementById("nameModal").style.display = "flex";
+});
 
-    clearTimeout(animationTimer);
+// CONTINUE BUTTON
+document.getElementById("nameContinue")?.addEventListener("click", function () {
+    const name = document.getElementById("playerNameInput").value.trim();
 
-    playerWins = 0;
-    computerWins = 0;
-    gameOver = false;
-    animationLocked = false;
+    if (!name) {
+        alert("Enter your name!");
+        return;
+    }
 
-    document.getElementById("playerScore").textContent = "0";
-    document.getElementById("computerScore").textContent = "0";
+    sessionStorage.setItem("playerName", name);
+    document.getElementById("nameModal").style.display = "none";
+    document.getElementById("characterModal").style.display = "flex";
+});
 
-    playerImage.src = "images/mystery.svg";
-    computerImage.src = "images/mystery.svg";
+// CHOOSE FIGHTER
+document.querySelectorAll(".choose-character").forEach(button => {
+    button.addEventListener("click", function () {
+        sessionStorage.setItem("playerCharacter", this.dataset.character);
+        window.location.href = "game.html";
+    });
+});
 
-    void arena.offsetWidth;
+// ======================================
+// SECRET WARS - NEW ARENA CONNECTION
+// Original functions above remain unchanged
+// ======================================
 
-    document.getElementById("roundResult").textContent =
-        "WAITING FOR BATTLE...";
+// Read registration information
+const gameParams = new URLSearchParams(window.location.search);
 
-    let winBanner = document.getElementById("winBanner");
+const registeredName = gameParams.get("playerName");
+const registeredCharacter = gameParams.get("character");
 
-    winBanner.style.display = "none";
+// Character information
+const arenaCharacters = {
+    "CA": {
+        name: "Captain America",
+        image: "images/CA.png"
+    },
+    "Iron Man": {
+        name: "Iron Man",
+        image: "images/Iron Man.png"
+    },
+    "Thanos": {
+        name: "Thanos",
+        image: "images/Thanos.png"
+    }
+};
 
-    winBanner.classList.remove(
-        "player-victory",
-        "computer-victory"
-    );
+// Connect registration to arena
+if (document.getElementById("playerImg")) {
 
-    buttons.forEach(button => button.disabled = false);
+    const chosen = arenaCharacters[registeredCharacter] ||
+                   arenaCharacters["CA"];
+
+    const nameDisplay = document.getElementById("playerName");
+    const imageDisplay = document.getElementById("playerImg");
+    const welcomeDisplay = document.getElementById("welcomePlayer");
+
+    if (nameDisplay) {
+        nameDisplay.textContent = chosen.name;
+    }
+
+    if (imageDisplay) {
+        imageDisplay.src = chosen.image;
+    }
+
+    if (welcomeDisplay) {
+        welcomeDisplay.textContent =
+            "WELCOME, " + (registeredName || "CHAMPION").toUpperCase() + "!";
+    }
 }
