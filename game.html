@@ -11,471 +11,566 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =================================
+           GLOBAL LAYOUT
+        ================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            font-family: 'Comic Neue', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .comic-page {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* =================================
+           NAVIGATION
+        ================================= */
+
+        .site-nav {
+            width: 100%;
+            min-height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 25px;
+        }
+
+        /* =================================
+           MAIN CONTAINER
+        ================================= */
+
+        main.container {
+            width: 100%;
+            max-width: 1150px !important;
+            margin: 0 auto;
+            padding: 8px 15px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        /* =================================
+           HEADER
+        ================================= */
+
+        .comic-header {
+            text-align: center;
+            margin: 0;
+            padding: 2px;
+        }
+
+        .comic-header h1 {
+            font-size: clamp(23px, 3vw, 38px);
+            margin: 0;
+        }
+
+        /* =================================
+           CHARACTER SELECTION
+        ================================= */
+
+        .selection-panel {
+            width: 100%;
+            margin: 0;
+        }
+
+        .panel-heading {
+            padding: 7px 12px;
+        }
+
+        .selection-content {
+            padding: 10px;
+        }
+
+        .fighters {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .fighter-button {
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fighter-image-frame {
+            width: 100%;
+            height: 95px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fighter-image-frame img {
+            max-width: 100%;
+            max-height: 90px;
+            object-fit: contain;
+        }
+
+        .fighter-button span {
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .fighter-button small {
+            text-align: center;
+        }
+
+        .selection-caption {
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        /* =================================
+           BATTLE PANEL
+        ================================= */
+
+        .battle-panel {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        /* =================================
+           INFINITY GAUNTLETS
+        ================================= */
+
+        .infinity-scoreboard {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            padding: 5px;
+            width: 100%;
+        }
+
+        .gauntlet-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .gauntlet-side h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .gauntlet-vs {
+            flex-shrink: 0;
+            font-size: 22px;
+        }
+
+        /* =================================
+           ARENA
+        ================================= */
+
+        #battleArena {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-height: 0;
+            overflow: visible;
+        }
+
+        #battleArena .arena-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            width: 100%;
+            position: relative;
+        }
+
+        #battleArena .score-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+            width: auto;
+        }
+
+        #battleArena .score-box {
+            min-width: 85px;
+            padding: 5px 10px;
+            text-align: center;
+        }
+
+        #battleArena .score-box strong {
+            display: block;
+            font-size: 24px;
+        }
+
+        #battleArena .arena-background {
+            width: 100%;
+            height: clamp(230px, 30vw, 340px);
+            min-height: 230px;
+            max-height: 340px;
+            position: relative;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #battleArena .fighter-side {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        #battleArena .fighter-frame {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        #battleArena .fighter-frame img {
+            max-width: 90%;
+            max-height: 250px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        #battleArena .arena-vs {
+            position: relative;
+            z-index: 4;
+            flex-shrink: 0;
+        }
+
+        #battleArena .arena-rays,
+        #battleArena .arena-stars,
+        #battleArena .arena-halftone {
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #battleArena .arena-bottom {
+            position: relative;
+            width: 100%;
+            min-height: 30px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        /* =================================
+           CONTROLS
+        ================================= */
+
+        .battle-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 5px;
+        }
+
+        .new-character-btn {
+            max-width: 100%;
+        }
+
+        /* =================================
+           BATTLE REPORT
+        ================================= */
+
+        .result-panel {
+            width: 100%;
+            text-align: center;
+            margin: 0;
+        }
+
+        .result-panel h2 {
+            font-size: clamp(16px, 2vw, 23px);
+            margin: 8px;
+        }
+
+        /* =================================
+           LARGE DESKTOP SCREEN
+        ================================= */
+
+        @media (min-width: 1000px) and (min-height: 750px) {
+
+            .comic-page {
+                height: 100dvh;
+                overflow: hidden;
+                justify-content: center;
+            }
+
+            main.container {
+                max-height: calc(100dvh - 45px);
+                justify-content: center;
+                gap: 7px;
+                padding-top: 5px;
+                padding-bottom: 5px;
+            }
+
+            .fighter-image-frame {
+                height: 75px;
+            }
+
+            .fighter-image-frame img {
+                max-height: 72px;
+            }
+
+            #battleArena .arena-background {
+                height: clamp(200px, 26vh, 270px);
+                min-height: 200px;
+            }
+
+            #battleArena .fighter-frame img {
+                max-height: 190px;
+            }
+
+            .infinity-scoreboard {
+                padding: 0;
+                gap: 25px;
+            }
+        }
+
+        /* =================================
+           LAPTOP / SHORT SCREEN
+        ================================= */
+
+        @media (max-height: 750px) and (min-width: 601px) {
+
+            main.container {
+                gap: 5px;
+                padding-top: 3px;
+                padding-bottom: 5px;
+            }
+
+            .comic-header h1 {
+                font-size: 25px;
+            }
+
+            .selection-content {
+                padding: 5px;
+            }
+
+            .fighter-image-frame {
+                height: 55px;
+            }
+
+            .fighter-image-frame img {
+                max-height: 52px;
+            }
+
+            .infinity-scoreboard {
+                gap: 20px;
+                padding: 0;
+            }
+
+            .gauntlet-side h3 {
+                font-size: 12px;
+            }
+
+            #battleArena .arena-background {
+                height: 190px;
+                min-height: 190px;
+            }
+
+            #battleArena .fighter-frame img {
+                max-height: 155px;
+            }
+
+            #battleArena .arena-top {
+                padding: 4px 10px;
+            }
+
+            .result-panel h2 {
+                margin: 3px;
+            }
+        }
+
+        /* =================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            main.container {
+                padding: 5px 8px 12px;
+                gap: 7px;
+            }
+
+            .comic-header h1 {
+                font-size: 23px;
+            }
+
+            .fighters {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px;
+            }
+
+            .fighter-button {
+                padding: 5px;
+            }
+
+            .fighter-image-frame {
+                height: 65px;
+            }
+
+            .fighter-image-frame img {
+                max-height: 60px;
+            }
+
+            .fighter-button span {
+                font-size: 12px;
+            }
+
+            .fighter-button small {
+                font-size: 9px;
+            }
+
+            .infinity-scoreboard {
+                gap: 5px;
+                justify-content: space-around;
+            }
+
+            .gauntlet-side {
+                transform: scale(0.72);
+                transform-origin: top center;
+                margin-bottom: -35px;
+            }
+
+            .gauntlet-side h3 {
+                font-size: 11px;
+            }
+
+            .gauntlet-vs {
+                font-size: 17px;
+            }
+
+            #battleArena .arena-top {
+                justify-content: center;
+                text-align: center;
+                gap: 5px;
+            }
+
+            #battleArena .arena-top > span {
+                font-size: 10px;
+            }
+
+            #battleArena .score-display {
+                width: 100%;
+            }
+
+            #battleArena .score-box {
+                min-width: 70px;
+                padding: 4px;
+            }
+
+            #battleArena .score-box strong {
+                font-size: 19px;
+            }
+
+            #battleArena .arena-background {
+                height: 220px;
+                min-height: 220px;
+            }
+
+            #battleArena .fighter-frame img {
+                max-height: 165px;
+            }
+
+            #battleArena .fighter-name {
+                font-size: 12px;
+            }
+        }
+
+        /* =================================
+           ACCESSIBILITY / SMALL HEIGHT
+        ================================= */
+
+        @media (max-height: 550px) and (min-width: 601px) {
+
+            .comic-page {
+                justify-content: flex-start;
+            }
+
+            main.container {
+                gap: 3px;
+                padding: 2px 10px;
+            }
+
+            .comic-header h1 {
+                font-size: 20px;
+            }
+
+            .fighter-image-frame {
+                height: 40px;
+            }
+
+            .fighter-image-frame img {
+                max-height: 38px;
+            }
+
+            .infinity-scoreboard {
+                display: none;
+            }
+
+            #battleArena .arena-background {
+                height: 145px;
+                min-height: 145px;
+            }
+
+            #battleArena .fighter-frame img {
+                max-height: 120px;
+            }
+        }
+
+    </style>
 </head>
 
-<style>
-/* =====================================
-   PRIORITY BATTLE ARENA LAYOUT FIX
-===================================== */
-
-.battle-panel {
-    width: 100% !important;
-    overflow: visible !important;
-}
-
-#battleArena {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-}
-
-/* Keep scoreboard compact */
-#battleArena .arena-top {
-    position: relative !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    width: 100% !important;
-    padding: 10px 15px !important;
-    min-height: 0 !important;
-    height: auto !important;
-    box-sizing: border-box !important;
-}
-
-/* Make scores smaller and organized */
-#battleArena .score-display {
-    position: relative !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: auto !important;
-    margin: 0 auto !important;
-    padding: 5px !important;
-    height: auto !important;
-    box-sizing: border-box !important;
-}
-
-#battleArena .score-box {
-    position: relative !important;
-    min-width: 95px !important;
-    padding: 6px 12px !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-}
-
-#battleArena .score-box strong {
-    display: block !important;
-    font-size: 28px !important;
-    line-height: 1.1 !important;
-}
-
-/* Make sure battlefield is visible */
-#battleArena .arena-background {
-    position: relative !important;
-    display: flex !important;
-    width: 100% !important;
-    min-height: 380px !important;
-    height: 380px !important;
-    max-height: none !important;
-    overflow: hidden !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    box-sizing: border-box !important;
-}
-
-/* Keep both fighters visible */
-#battleArena .fighter-side {
-    position: relative !important;
-    z-index: 3 !important;
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-#battleArena .fighter-frame {
-    position: relative !important;
-    z-index: 3 !important;
-}
-
-#battleArena .fighter-frame img {
-    max-width: 100% !important;
-    max-height: 280px !important;
-    object-fit: contain !important;
-}
-
-/* Keep arena decorations behind fighters */
-#battleArena .arena-rays,
-#battleArena .arena-stars,
-#battleArena .arena-halftone {
-    z-index: 0 !important;
-    pointer-events: none !important;
-}
-
-#battleArena .arena-vs {
-    z-index: 4 !important;
-}
-
-/* Keep arena footer visible */
-#battleArena .arena-bottom {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-    min-height: 35px !important;
-    height: auto !important;
-    text-align: center !important;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-    #battleArena .arena-top {
-        justify-content: center !important;
-        text-align: center !important;
-    }
-
-    #battleArena .score-display {
-        width: 100% !important;
-    }
-
-    #battleArena .arena-background {
-        min-height: 290px !important;
-        height: 290px !important;
-    }
-
-    #battleArena .fighter-frame img {
-        max-height: 210px !important;
-    }
-
-    #battleArena .score-box {
-        min-width: 80px !important;
-    }
-}
-
-/* =========================================
-   ONE-PAGE CENTERED LAYOUT
-========================================= */
-
-/* Prevent page scrolling */
-html,
-body {
-    width: 100%;
-    height: 100%;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-}
-
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Main page */
-.comic-page {
-    width: 100%;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-/* Navigation */
-.site-nav {
-    width: 100%;
-    flex-shrink: 0;
-    padding: 5px 20px !important;
-}
-
-/* Main container */
-main.container {
-    width: 100%;
-    max-width: 1100px !important;
-    height: calc(100dvh - 45px);
-    margin: 0 auto !important;
-    padding: 5px 15px !important;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-/* Welcome heading */
-.comic-header {
-    width: 100%;
-    margin: 0 0 8px !important;
-    padding: 0 !important;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.comic-header h1 {
-    margin: 0 !important;
-    font-size: clamp(20px, 3vw, 34px) !important;
-}
-
-/* Character selection */
-.selection-panel {
-    width: 100%;
-    margin: 0 0 8px !important;
-    flex-shrink: 0;
-}
-
-.panel-heading {
-    padding: 5px 12px !important;
-    min-height: 0 !important;
-}
-
-.selection-content {
-    padding: 8px !important;
-}
-
-.fighters {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: nowrap;
-}
-
-.fighter-button {
-    min-width: 0;
-    padding: 6px !important;
-}
-
-.fighter-image-frame img {
-    max-height: 90px !important;
-    object-fit: contain;
-}
-
-.selection-caption {
-    margin: 4px 0 0 !important;
-}
-
-/* Battle panel */
-.battle-panel {
-    width: 100%;
-    margin: 0 !important;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden !important;
-}
-
-/* Infinity gauntlets */
-.infinity-scoreboard {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    padding: 5px !important;
-    flex-shrink: 0;
-}
-
-.gauntlet-side {
-    transform: scale(0.75);
-    transform-origin: center;
-}
-
-.gauntlet-vs {
-    flex-shrink: 0;
-}
-
-/* Arena heading */
-.blue-heading {
-    flex-shrink: 0;
-    margin: 3px 0 !important;
-}
-
-/* Battle arena */
-#battleArena {
-    width: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 1;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: hidden !important;
-}
-
-#battleArena .arena-top {
-    padding: 4px 10px !important;
-    flex-shrink: 0;
-}
-
-#battleArena .score-box {
-    padding: 3px 8px !important;
-    min-width: 75px !important;
-}
-
-#battleArena .score-box strong {
-    font-size: 22px !important;
-}
-
-#battleArena .arena-background {
-    flex: 1;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: hidden !important;
-    position: relative;
-}
-
-#battleArena .fighter-frame img {
-    max-height: min(24vh, 200px) !important;
-    width: auto;
-    object-fit: contain;
-}
-
-#battleArena .arena-bottom {
-    min-height: 22px !important;
-    padding: 3px !important;
-    flex-shrink: 0;
-}
-
-/* Controls */
-.battle-controls {
-    padding: 5px !important;
-    margin: 0 !important;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.new-character-btn {
-    padding: 6px 15px !important;
-}
-
-/* Battle report */
-.result-panel {
-    margin: 4px 0 0 !important;
-    padding: 5px !important;
-    flex-shrink: 0;
-}
-
-.result-panel h2 {
-    margin: 4px !important;
-    font-size: clamp(14px, 2vw, 22px) !important;
-}
-
-/* =========================================
-   SMALL SCREENS
-========================================= */
-
-@media (max-width: 600px) {
-
-    .site-nav {
-        padding: 3px 10px !important;
-    }
-
-    main.container {
-        height: calc(100dvh - 35px);
-        padding: 3px 6px !important;
-    }
-
-    .comic-header {
-        margin-bottom: 4px !important;
-    }
-
-    .comic-header h1 {
-        font-size: 21px !important;
-    }
-
-    .fighters {
-        gap: 5px;
-    }
-
-    .fighter-button {
-        padding: 4px !important;
-    }
-
-    .fighter-image-frame img {
-        max-height: 55px !important;
-    }
-
-    .fighter-button span {
-        font-size: 10px !important;
-    }
-
-    .fighter-button small {
-        font-size: 8px !important;
-    }
-
-    .selection-content {
-        padding: 4px !important;
-    }
-
-    .infinity-scoreboard {
-        gap: 0;
-        padding: 0 !important;
-    }
-
-    .gauntlet-side {
-        transform: scale(0.55);
-        margin: -15px -12px;
-    }
-
-    #battleArena .arena-background {
-        min-height: 0 !important;
-    }
-
-    #battleArena .fighter-frame img {
-        max-height: 19vh !important;
-    }
-
-    #battleArena .score-box {
-        min-width: 65px !important;
-    }
-
-    #battleArena .score-box strong {
-        font-size: 18px !important;
-    }
-
-    .result-panel {
-        padding: 3px !important;
-    }
-}
-
-/* Short screens such as laptops */
-@media (max-height: 700px) {
-    .fighter-image-frame img {
-        max-height: 55px !important;
-    }
-
-    .infinity-scoreboard {
-        transform: scale(0.85);
-        margin: -5px 0;
-    }
-
-    .selection-panel {
-        margin-bottom: 3px !important;
-    }
-
-    #battleArena .fighter-frame img {
-        max-height: 18vh !important;
-    }
-}
-
-</style>
-
 <body>
+
 <div class="comic-page">
 
     <nav class="site-nav">
@@ -490,6 +585,7 @@ main.container {
         </header>
 
         <!-- CHARACTER SELECTION -->
+
         <section class="selection-panel">
 
             <div class="panel-heading red-heading">
@@ -500,62 +596,90 @@ main.container {
 
                 <div class="fighters" id="choiceButtons">
 
-                    <button id="CAbtn" class="fighter-button" onclick="startBattle('CA')">
+                    <button id="CAbtn" class="fighter-button"
+                        onclick="startBattle('CA')">
+
                         <div class="card-number">HERO #01</div>
+
                         <div class="fighter-image-frame">
                             <img src="images/CA.png" alt="Captain America">
                         </div>
+
                         <span>CAPTAIN AMERICA</span>
                         <small>THE FIRST AVENGER</small>
+
                         <div class="select-label">SELECT</div>
+
                     </button>
 
-                    <button id="IMbtn" class="fighter-button" onclick="startBattle('Iron Man')">
+                    <button id="IMbtn" class="fighter-button"
+                        onclick="startBattle('Iron Man')">
+
                         <div class="card-number">HERO #02</div>
+
                         <div class="fighter-image-frame">
                             <img src="images/Iron man(2).png" alt="Iron Man">
                         </div>
+
                         <span>IRON MAN</span>
                         <small>GENIUS. BILLIONAIRE.</small>
+
                         <div class="select-label">SELECT</div>
+
                     </button>
 
-                    <button id="THbtn" class="fighter-button" onclick="startBattle('Thanos')">
+                    <button id="THbtn" class="fighter-button"
+                        onclick="startBattle('Thanos')">
+
                         <div class="card-number">VILLAIN #03</div>
+
                         <div class="fighter-image-frame">
                             <img src="images/Thanos.png" alt="Thanos">
                         </div>
+
                         <span>THANOS</span>
                         <small>THE MAD TITAN</small>
+
                         <div class="select-label">SELECT</div>
+
                     </button>
 
-                    <button id="doomBtn" class="fighter-button doom-button" onclick="startBattle('Doctor Doom')" hidden>
+                    <button id="doomBtn" class="fighter-button doom-button"
+                        onclick="startBattle('Doctor Doom')" hidden>
+
                         <div class="card-number doom-card-number">SECRET #04</div>
+
                         <div class="fighter-image-frame">
                             <img src="images/Doctor Doom.png" alt="Doctor Doom">
                         </div>
+
                         <span>DOCTOR DOOM</span>
                         <small>RULER OF LATVERIA</small>
+
                         <div class="select-label doom-select">SECRET CHARACTER</div>
+
                     </button>
 
                 </div>
 
-                <div class="selection-caption">★ PICK YOUR CHAMPION! ★</div>
+                <div class="selection-caption">
+                    ★ PICK YOUR CHAMPION! ★
+                </div>
 
             </div>
+
         </section>
 
-
         <!-- BATTLE PANEL -->
+
         <section class="battle-panel">
 
-
             <!-- INFINITY GAUNTLETS -->
+
             <div class="infinity-scoreboard">
 
-                <!-- PLAYER GAUNTLET -->
+                <!-- PLAYER -->
+
                 <div class="gauntlet-side">
 
                     <h3>YOUR GAUNTLET</h3>
@@ -588,6 +712,7 @@ main.container {
                                 <label for="playerRed" class="stone red">R</label>
 
                             </div>
+
                         </div>
 
                         <div class="gauntlet-wrist">
@@ -595,13 +720,13 @@ main.container {
                         </div>
 
                     </div>
-                </div>
 
+                </div>
 
                 <div class="gauntlet-vs">VS</div>
 
+                <!-- ENEMY -->
 
-                <!-- ENEMY GAUNTLET -->
                 <div class="gauntlet-side">
 
                     <h3>ENEMY GAUNTLET</h3>
@@ -634,6 +759,7 @@ main.container {
                                 <label for="computerRed" class="stone red">R</label>
 
                             </div>
+
                         </div>
 
                         <div class="gauntlet-wrist">
@@ -641,19 +767,20 @@ main.container {
                         </div>
 
                     </div>
+
                 </div>
 
             </div>
 
-
             <!-- ARENA HEADING -->
+
             <div class="panel-heading blue-heading">
                 <span>THE BATTLE ARENA</span>
                 <span>LIVE COMBAT</span>
             </div>
 
-
             <!-- BATTLE ARENA -->
+
             <div id="battleArena" class="battle-arena">
 
                 <div class="arena-top">
@@ -661,7 +788,6 @@ main.container {
                     <span>MARVEL CHAMPIONSHIP</span>
                     <span>THE UNIVERSE IS WATCHING!</span>
 
-                    <!-- SEPARATED SCOREBOARD -->
                     <div class="score-display">
 
                         <div class="score-box player-score-box">
@@ -678,44 +804,46 @@ main.container {
 
                 </div>
 
-
                 <div class="arena-background">
 
                     <div class="arena-rays"></div>
                     <div class="arena-stars"></div>
                     <div class="arena-halftone"></div>
 
-
                     <!-- PLAYER -->
+
                     <div class="fighter-side player-side">
 
                         <div class="fighter-name">PLAYER</div>
 
                         <div class="fighter-frame">
-                            <img id="playerImg" src="images/mystery.svg" alt="Player fighter">
+                            <img id="playerImg"
+                                src="images/mystery.svg"
+                                alt="Player fighter">
                         </div>
 
                     </div>
-
 
                     <div class="arena-vs">
                         <span>VS</span>
                     </div>
 
-
                     <!-- COMPUTER -->
+
                     <div class="fighter-side computer-side">
 
                         <div class="fighter-name">COMPUTER</div>
 
                         <div class="fighter-frame">
-                            <img id="computerImg" src="images/mystery.svg" alt="Computer fighter">
+                            <img id="computerImg"
+                                src="images/mystery.svg"
+                                alt="Computer fighter">
                         </div>
 
                     </div>
 
-
                     <!-- EFFECTS -->
+
                     <div class="blast-effect"></div>
                     <div class="dust-effect"></div>
                     <div class="shield-effect">★</div>
@@ -731,50 +859,57 @@ main.container {
 
                 </div>
 
-
-                <div class="arena-bottom">WHO WILL PREVAIL?</div>
+                <div class="arena-bottom">
+                    WHO WILL PREVAIL?
+                </div>
 
             </div>
 
-
             <!-- CONTROLS -->
+
             <div class="battle-controls">
 
-                <button class="new-character-btn" onclick="pickNewCharacter()">
+                <button class="new-character-btn"
+                    onclick="pickNewCharacter()">
                     ↩ PICK NEW CHARACTER
                 </button>
 
             </div>
 
-
             <!-- BATTLE REPORT -->
+
             <div class="result-panel">
 
                 <div class="panel-heading yellow-heading">
                     BATTLE REPORT
                 </div>
 
-                <h2 id="roundResult">WAITING FOR BATTLE...</h2>
+                <h2 id="roundResult">
+                    WAITING FOR BATTLE...
+                </h2>
 
             </div>
 
         </section>
 
     </main>
+
 </div>
 
-
 <!-- SNAP OVERLAY -->
+
 <div id="snapOverlay" class="snap-overlay">
 
     <div class="snap-flash"></div>
     <div class="snap-bubble">SNAP!</div>
-    <div class="snap-caption">THE POWER OF THE INFINITY STONES!</div>
+    <div class="snap-caption">
+        THE POWER OF THE INFINITY STONES!
+    </div>
 
 </div>
 
-
 <!-- WIN / LOSS POPUP -->
+
 <div id="winBanner" class="win-banner">
 
     <div class="victory-popup">
@@ -794,16 +929,19 @@ main.container {
 
             <div class="victory-explosion">VICTORY!</div>
 
-            <button id="resetBtn" onclick="resetGame()">PLAY AGAIN</button>
+            <button id="resetBtn" onclick="resetGame()">
+                PLAY AGAIN
+            </button>
 
         </div>
 
-        <div class="victory-bottom">TO BE CONTINUED...</div>
+        <div class="victory-bottom">
+            TO BE CONTINUED...
+        </div>
 
     </div>
 
 </div>
-
 
 <script src="script.js"></script>
 
