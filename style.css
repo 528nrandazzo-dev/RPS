@@ -1,72 +1,28 @@
+/* =========================================
+   1. PAGE & RESET
+========================================= */
 
-/* =========================================================
-   AVENGERS: BATTLEWORLD
-   COMPLETE CONSOLIDATED COMIC-BOOK STYLESHEET
-   Replace the old CSS with this entire file.
-========================================================= */
-
-/* 1. FONTS AND THEME
-========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
-
-:root {
-    --ink: #101014;
-    --paper: #f3e6c8;
-    --paper-light: #fff5df;
-    --red: #c9232c;
-    --red-dark: #811923;
-    --blue: #173b69;
-    --blue-light: #3276ad;
-    --gold: #f5c542;
-    --gold-light: #ffe994;
-    --green: #315b35;
-    --shadow: 5px 5px 0 var(--ink);
-    --comic-font: 'Bangers', Impact, sans-serif;
-    --body-font: 'Comic Neue', 'Trebuchet MS', sans-serif;
-}
-
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
 }
 
-html {
-    min-height: 100%;
-    scroll-behavior: smooth;
-}
-
 body {
-    min-height: 100vh;
     margin: 0;
     padding: 20px 12px;
-
+    background-color: #171717;
+    background-image: radial-gradient(#ffffff 1px, transparent 1.5px);
+    background-size: 12px 12px;
+    color: #171717;
+    font-family: "Comic Neue", sans-serif;
     overflow-x: hidden;
-
-    color: var(--ink);
-    font-family: var(--body-font);
-
-    background-color: #171723;
-    background-image:
-        radial-gradient(#ffffff 1px, transparent 1.5px),
-        radial-gradient(#55556a 1px, transparent 1.5px);
-    background-size: 13px 13px, 39px 39px;
 }
-
-/* 2. MAIN COMIC PAGE
-========================================================= */
 
 .comic-page {
     width: 100%;
     max-width: 1200px;
-    min-height: 100vh;
-    margin: 0 auto;
-
-    overflow: hidden;
-
-    background: var(--paper);
-    border: 7px solid var(--ink);
+    margin: auto;
+    background: #f2e5c9;
+    border: 7px solid #080808;
     box-shadow: 10px 10px 0 #000;
 }
 
@@ -74,69 +30,72 @@ body {
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
+    padding: 0 12px;
 }
 
-/* 3. NAVIGATION
-========================================================= */
+/* =========================================
+   2. NAVBAR
+========================================= */
 
 .site-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-
+    gap: 12px;
     padding: 12px 20px;
-
-    background: var(--red);
-    border-bottom: 5px solid var(--ink);
+    background: #c9232c;
+    border-bottom: 5px solid #111;
 }
 
 .navbar-brand {
-    display: inline-block;
     padding: 3px 12px;
-
-    background: var(--paper-light);
-    color: var(--ink);
-
-    border: 3px solid var(--ink);
-
-    font-family: var(--comic-font);
+    background: #f5e8ce;
+    color: #111;
+    border: 3px solid #111;
+    font-family: "Bangers", cursive;
     font-size: 33px;
     letter-spacing: 2px;
     text-decoration: none;
-
-    transition: transform 0.2s, color 0.2s;
+    transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .navbar-brand:hover {
-    color: var(--red);
-    transform: rotate(-2deg);
+    color: #c9232c;
+    transform: rotate(-1deg) scale(1.03);
 }
 
 .nav-tag {
-    color: var(--gold-light);
-    font-family: var(--comic-font);
+    color: #ffe36b;
+    font-family: "Bangers", cursive;
     font-size: 22px;
     letter-spacing: 2px;
-    text-shadow: 2px 2px var(--ink);
+    text-shadow: 2px 2px #111;
+    text-align: right;
 }
 
-/* 4. COMIC HEADER
-========================================================= */
+/* =========================================
+   3. COMIC HEADER (2015 SECRET WARS STYLE)
+========================================= */
 
 .comic-header {
     margin: 22px 0 30px;
-    padding: 12px;
-
-    background:
-        radial-gradient(#ffffff26 1px, transparent 1.5px),
-        var(--red);
-    background-size: 8px 8px;
-
-    border: 4px solid var(--ink);
-    box-shadow: 6px 6px var(--ink);
+    padding: 16px 12px;
+    background: #e3242b;
+    border: 4px solid #111;
+    box-shadow: 6px 6px #111;
     text-align: center;
+    overflow: hidden;
+}
+
+.comic-header h1 {
+    margin: 0;
+    color: #fff;
+    font-family: "Bangers", cursive;
+    font-size: clamp(36px, 6.5vw, 68px);
+    letter-spacing: 2px;
+    -webkit-text-stroke: 1.5px #111;
+    text-shadow: 4px 4px #111, 7px 7px #111;
+    animation: title-pop 0.6s cubic-bezier(0.2, 1.5, 0.5, 1) both;
 }
 
 .issue-strip {
@@ -144,859 +103,492 @@ body {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
-
-    padding: 5px 8px;
-
-    color: var(--gold-light);
-    border-bottom: 3px solid var(--ink);
-
-    font-family: var(--comic-font);
+    padding: 6px 12px;
+    background: #111;
+    color: #ffe36b;
+    font-family: "Bangers", cursive;
     font-size: 16px;
     letter-spacing: 2px;
 }
 
-.comic-title {
-    padding: 20px 5px;
+@keyframes title-pop {
+    from { opacity: 0; transform: scale(0.92) translateY(-10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.comic-title h1 {
-    margin: 0;
-
-    color: white;
-    font-family: var(--comic-font);
-    font-size: clamp(38px, 7vw, 76px);
-    letter-spacing: 2px;
-
-    -webkit-text-stroke: 1px var(--ink);
-
-    text-shadow:
-        4px 4px var(--ink),
-        7px 7px var(--ink);
-}
-
-.title-caption {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 6px 15px;
-
-    background: var(--ink);
-    color: var(--gold-light);
-
-    font-family: var(--comic-font);
-    font-size: 20px;
-    letter-spacing: 2px;
-
-    transform: rotate(-1deg);
-}
-
-.header-bottom {
-    padding: 9px 5px;
-
-    background: var(--ink);
-    color: var(--gold-light);
-
-    font-family: var(--comic-font);
-    font-size: 16px;
-    letter-spacing: 1.5px;
-}
-
-/* 5. PANEL HEADINGS
-========================================================= */
+/* =========================================
+   4. PANEL HEADINGS
+========================================= */
 
 .panel-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
-
     padding: 9px 13px;
-
-    border-bottom: 4px solid var(--ink);
-
-    font-family: var(--comic-font);
+    border-bottom: 4px solid #111;
+    font-family: "Bangers", cursive;
     font-size: 20px;
     letter-spacing: 1.5px;
 }
 
-.red-heading {
-    background: var(--red);
-    color: white;
+.red-heading { background: #c9232c; color: #fff; }
+.blue-heading { background: #173b69; color: #fff; }
+.yellow-heading { background: #e8b92f; color: #111; }
+
+/* =========================================
+   5. CHARACTER SELECTION POPUP
+========================================= */
+
+.character-selection {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(3px);
+    overflow-y: auto;
 }
 
-.blue-heading {
-    background: var(--blue);
-    color: white;
+.character-selection.hidden {
+    display: none;
 }
 
-.yellow-heading {
-    background: var(--gold);
-    color: var(--ink);
+.character-popup {
+    width: min(1050px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    background: #f2e5c9;
+    border: 6px solid #111;
+    box-shadow: 10px 10px 0 #c9232c;
+    text-align: center;
+    animation: popup-slam 0.4s cubic-bezier(0.2, 1.4, 0.5, 1) both;
 }
 
-/* 6. CHARACTER SELECTION
-========================================================= */
-
-.selection-panel {
-    margin: 30px 0;
-    padding: 0;
-
-    background: #e8d8b7;
-
-    border: 5px solid var(--ink);
-    box-shadow: 6px 6px var(--red);
+.character-popup .issue-strip {
+    margin-bottom: 14px;
 }
 
-.selection-content {
-    padding: 16px;
+.character-popup h2 {
+    margin: 0 0 6px;
+    font-family: "Bangers", cursive;
+    font-size: clamp(34px, 5vw, 58px);
+    color: #c9232c;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px #111;
 }
 
-.fighters {
+.character-popup > p {
+    margin: 0 0 18px;
+    font-family: "Comic Neue", sans-serif;
+    font-weight: 700;
+}
+
+/* Auto-fit handles both 3 cards and 4 cards (when Doom unlocks) cleanly */
+.character-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 18px;
 }
 
-/* Character cards */
-
-.fighter-button {
+.character-card {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-
     width: 100%;
-    min-width: 0;
-    min-height: 260px;
-    padding: 9px;
-
-    overflow: hidden;
-
-    background: var(--paper-light);
-    color: var(--ink);
-
-    border: 4px solid var(--ink);
-    box-shadow: 5px 5px var(--red);
-
+    padding: 12px;
+    background: #fff5df;
+    color: #111;
+    border: 4px solid #111;
+    box-shadow: 5px 5px 0 #111;
     cursor: pointer;
+    font-family: "Bangers", cursive;
     text-align: center;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
+    transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.5, 1),
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
 }
 
-.fighter-button:hover:not(:disabled) {
+.character-card:hover:not(:disabled) {
+    transform: translateY(-7px) rotate(-1.5deg);
     background: #ffe9a8;
-    transform: translateY(-5px);
-    box-shadow: 7px 7px var(--ink);
+    box-shadow: 8px 10px 0 #111;
 }
 
-.fighter-button:active:not(:disabled) {
+.character-card:active:not(:disabled) {
     transform: translate(2px, 2px);
-    box-shadow: 2px 2px var(--ink);
+    box-shadow: 2px 2px 0 #111;
 }
 
-.fighter-button:focus-visible,
-.new-character-btn:focus-visible,
-#resetBtn:focus-visible {
-    outline: 4px dashed var(--blue);
-    outline-offset: 4px;
-}
-
-.fighter-button:disabled {
-    opacity: 0.5;
-    filter: grayscale(0.65);
+.character-card:disabled {
+    opacity: 0.55;
+    filter: grayscale(0.5);
     cursor: not-allowed;
     transform: none;
-    box-shadow: 3px 3px var(--ink);
+    box-shadow: 3px 3px #111;
 }
 
-.card-number {
-    display: block;
-    padding: 5px;
-
-    background: var(--blue);
-    color: white;
-
-    border: 2px solid var(--ink);
-
-    font-family: var(--comic-font);
-    font-size: 14px;
-    letter-spacing: 2px;
-}
-
-.fighter-image-frame {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    height: 155px;
-    margin: 8px 0;
-
-    overflow: hidden;
-
-    background-color: #e8d8b7;
-    background-image:
-        radial-gradient(#777 1px, transparent 1.5px);
-    background-size: 7px 7px;
-
-    border: 3px solid var(--ink);
-}
-
-.fighter-image-frame img {
+.character-card img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: 180px;
     object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.25));
+    transition: transform 0.25s ease;
 }
 
-.fighter-button span {
+.character-card:hover img {
+    transform: scale(1.07);
+}
+
+.character-card strong {
     display: block;
-    font-family: var(--comic-font);
-    font-size: 23px;
+    font-size: 25px;
+    letter-spacing: 1px;
     line-height: 1.1;
 }
 
-.fighter-button small {
+.character-card small {
     display: block;
     margin-top: 4px;
-
-    color: #555;
-
-    font-family: var(--body-font);
-    font-size: 11px;
+    color: #444;
+    font-family: "Comic Neue", sans-serif;
+    font-size: 12px;
     font-weight: 700;
 }
 
-.select-label {
+.character-card .select-text {
     display: block;
     margin-top: auto;
-    padding: 6px;
-
-    background: var(--gold);
-    color: var(--ink);
-
-    border: 2px solid var(--ink);
-
-    font-family: var(--comic-font);
-    font-size: 15px;
+    padding: 8px;
+    color: #fff;
+    background: #c9232c;
+    border: 3px solid #111;
+    font-size: 18px;
     letter-spacing: 1px;
 }
 
-/* Doctor Doom card */
-
-.doom-button {
+.character-card.doom-card {
     background: #d9e1c9;
     border-color: #172b1b;
-    box-shadow: 5px 5px var(--green);
+    box-shadow: 5px 5px 0 #315b35;
 }
 
-.doom-button:hover:not(:disabled) {
+.character-card.doom-card:hover:not(:disabled) {
     background: #c8d9ac;
-    box-shadow: 7px 7px #172b1b;
+    box-shadow: 8px 10px 0 #172b1b;
 }
 
-.doom-card-number {
-    background: var(--green);
+.character-card.doom-card .select-text {
+    background: #315b35;
 }
 
-.doom-image-frame {
-    background-color: #c8d3b9;
-}
-
-.doom-select {
-    background: var(--green);
-    color: white;
-}
-
-.doom-button[hidden] {
+#doomBtn[hidden] {
     display: none !important;
 }
 
 .selection-caption {
-    margin-top: 17px;
+    margin-top: 18px;
     padding: 9px;
-
-    background: var(--blue);
-    color: var(--gold-light);
-
-    border: 3px solid var(--ink);
-
+    background: #173b69;
+    color: #ffe36b;
+    border: 3px solid #111;
     text-align: center;
-
-    font-family: var(--comic-font);
+    font-family: "Bangers", cursive;
     font-size: 17px;
     letter-spacing: 1.5px;
 }
 
-/* 7. NORMAL BATTLE PANEL
-========================================================= */
+/* =========================================
+   6. BATTLE PANEL & SCOREBOARD
+========================================= */
 
 .battle-panel {
-    display: block;
-
     margin: 35px 0;
-    padding: 0 14px 14px;
-
+    padding: 0 14px 18px;
     background: #e8d8b7;
-
-    border: 5px solid var(--ink);
-    box-shadow: 6px 6px var(--red);
+    border: 5px solid #111;
+    box-shadow: 6px 6px #c9232c;
 }
-
-/* 8. SCOREBOARD
-   Supports both score-card and score-box HTML.
-========================================================= */
 
 .scoreboard {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px;
-
-    width: fit-content;
-    max-width: 95%;
-
+    gap: clamp(16px, 5vw, 45px);
+    max-width: 550px;
     margin: 18px auto;
-    padding: 15px 25px;
-
-    background: linear-gradient(145deg, #151515, #292929);
-    color: white;
-
-    border: 4px solid var(--gold);
-    border-radius: 12px;
-
-    box-shadow:
-        0 0 0 4px var(--ink),
-        0 0 20px #f5c54280,
-        inset 0 0 15px #ffffff14;
-
+    padding: 12px;
+    background: #fff5df;
+    border: 4px solid #111;
+    box-shadow: 4px 4px #111;
     text-align: center;
-    font-family: var(--comic-font);
 }
 
-.score-card,
-.score-box {
+.score-card {
     flex: 1;
     min-width: 0;
-    text-align: center;
 }
 
-.score-box {
-    min-width: 100px;
-    padding: 10px 15px;
-
-    background: #111;
-    border: 3px solid var(--gold);
-    border-radius: 9px;
-
-    box-shadow: inset 0 0 12px #f5c54233;
-}
-
-.score-card h3,
-.score-box h3 {
-    margin: 0 0 5px;
-    color: white;
-    font-family: var(--comic-font);
+.score-card h3 {
+    margin: 0;
+    color: #173b69;
+    font-family: "Bangers", cursive;
     font-size: 22px;
-    text-shadow: 2px 2px #000;
 }
 
-.score-card span,
-.score-box span {
+.score-card span {
     display: block;
-
-    color: #ffe16b;
-    font-family: var(--comic-font);
-    font-size: 49px;
+    color: #c9232c;
+    font-family: "Bangers", cursive;
+    font-size: 48px;
     line-height: 1;
-
-    text-shadow:
-        0 0 8px var(--gold),
-        3px 3px #000;
+    text-shadow: 2px 2px #e8b92f;
 }
 
-.score-versus,
-.score-vs {
-    flex-shrink: 0;
-
-    color: #ff4141;
-    font-family: var(--comic-font);
-    font-size: 32px;
-
-    text-shadow: 2px 2px #000;
+.score-versus {
+    color: #111;
+    font-family: "Bangers", cursive;
+    font-size: 31px;
     transform: rotate(-8deg);
 }
 
-/* 9. BATTLE ARENA FRAME
-========================================================= */
+/* =========================================
+   7. ARENA FRAME & BACKGROUND
+========================================= */
 
 .battle-arena {
     position: relative;
-    isolation: isolate;
-
-    display: flex;
-    flex-direction: column;
-
     width: 100%;
-    min-height: 0;
-
     overflow: hidden;
-
-    background: #111624;
-    border: 5px solid var(--ink);
-
-    box-shadow:
-        5px 5px var(--ink),
-        inset 0 0 0 3px var(--gold);
-
-    transform: translateZ(0);
+    background: #f5e8ce;
+    border: 5px solid #111;
+    box-shadow: 5px 5px #111;
 }
-
-/* Outer energy glow */
-
-.battle-arena::before {
-    content: "";
-
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-
-    pointer-events: none;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 100%,
-            #00bfff33,
-            transparent 65%
-        ),
-        linear-gradient(
-            115deg,
-            transparent 0 35%,
-            #f5c5420b 35% 36%,
-            transparent 36% 65%,
-            #e52b2b12 65% 66%,
-            transparent 66%
-        );
-}
-
-/* Arena labels */
 
 .arena-top,
 .arena-bottom {
-    position: relative;
-    z-index: 5;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-
     padding: 9px 13px;
-
-    background: var(--red);
-    color: white;
-
-    border-bottom: 4px solid var(--ink);
-
-    font-family: var(--comic-font);
+    background: #c9232c;
+    color: #fff;
+    border-bottom: 4px solid #111;
+    font-family: "Bangers", cursive;
     font-size: 16px;
     letter-spacing: 1px;
 }
 
 .arena-bottom {
     justify-content: center;
-
-    background: var(--gold);
-    color: var(--ink);
-
-    border-top: 4px solid var(--ink);
+    background: #e8b92f;
+    color: #111;
+    border-top: 4px solid #111;
     border-bottom: 0;
 }
-
-/* 10. BATTLEWORLD BACKGROUND
-   Fractured cosmic landscape, comic halftones and energy rays.
-========================================================= */
 
 .arena-background {
     position: relative;
     isolation: isolate;
-
     display: flex;
-    justify-content: space-around;
-    align-items: center;
-
-    flex: 1;
-    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
     min-height: 440px;
-
+    padding: 20px clamp(8px, 3vw, 28px) 12%;
     overflow: hidden;
-
-    background-color: #171d36;
-
+    background-color: #e52b2b;
     background-image:
-        radial-gradient(
-            ellipse at 50% 75%,
-            #d4433c88 0,
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at 15% 35%,
-            #174c9caa 0,
-            transparent 48%
-        ),
-        radial-gradient(
-            ellipse at 85% 25%,
-            #8e283e99 0,
-            transparent 48%
-        ),
-        linear-gradient(
-            180deg,
-            #101a36 0%,
-            #242d4c 47%,
-            #76313a 72%,
-            #171725 100%
-        );
+        radial-gradient(#111 1px, transparent 1.5px),
+        linear-gradient(180deg, #e52b2b 0%, #e52b2b 45%, #f4ca45 45%, #f4ca45 100%);
+    background-size: 8px 8px, auto;
 }
-
-/* Fractured world terrain overlay */
-
-.arena-background::before {
-    content: "";
-
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-
-    pointer-events: none;
-
-    background:
-        linear-gradient(
-            128deg,
-            transparent 0 15%,
-            #0b142c66 15.3% 16%,
-            transparent 16.3% 44%,
-            #f5c54220 44.3% 45%,
-            transparent 45.3% 70%,
-            #bd303533 70.3% 71%,
-            transparent 71.3%
-        ),
-        repeating-linear-gradient(
-            155deg,
-            transparent 0 75px,
-            #080d1c35 76px 79px,
-            transparent 80px 135px
-        ),
-        radial-gradient(
-            circle,
-            #ffffff14 1px,
-            transparent 1.8px
-        );
-
-    background-size: auto, auto, 9px 9px;
-}
-
-/* Cosmic rays */
 
 .arena-rays {
     position: absolute;
     z-index: 0;
     inset: -70%;
-
-    pointer-events: none;
-
     background: repeating-conic-gradient(
         from 0deg,
-        #ffdc5222 0deg 9deg,
-        #e52b2b20 9deg 17deg,
-        #fff1c81a 17deg 22deg
+        #ffdc52 0deg 9deg,
+        #e52b2b 9deg 17deg,
+        #fff1c8 17deg 22deg
     );
-
-    opacity: 0.7;
-
-    animation: comic-rays 55s linear infinite;
+    opacity: 0.38;
+    animation: comic-rays 45s linear infinite;
+    pointer-events: none;
 }
 
 @keyframes comic-rays {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
-
-/* Stars */
 
 .arena-stars {
     position: absolute;
-    z-index: 2;
+    z-index: 1;
     inset: 0;
-
-    pointer-events: none;
-
     background-image:
-        radial-gradient(circle, white 1px, transparent 2px),
-        radial-gradient(circle, var(--gold-light) 2px, transparent 3px),
-        radial-gradient(circle, #72c9ff 1px, transparent 2px);
-
-    background-size:
-        65px 65px,
-        113px 113px,
-        87px 87px;
-
-    background-position:
-        0 0,
-        25px 30px,
-        45px 12px;
-
-    opacity: 0.65;
+        radial-gradient(circle, #fff 1px, transparent 2px),
+        radial-gradient(circle, #ffe36b 2px, transparent 3px);
+    background-size: 65px 65px, 113px 113px;
+    opacity: 0.55;
+    pointer-events: none;
 }
-
-/* Halftone comic dots */
 
 .arena-halftone {
     position: absolute;
-    z-index: 2;
-
+    z-index: 1;
     left: 0;
     right: 0;
     bottom: 0;
-
-    height: 45%;
-
-    pointer-events: none;
-
-    background-image:
-        radial-gradient(#05070d 1.2px, transparent 1.7px);
-
+    height: 42%;
+    background-image: radial-gradient(#111 1.2px, transparent 1.5px);
     background-size: 7px 7px;
-    opacity: 0.32;
+    opacity: 0.28;
+    pointer-events: none;
 }
 
-/* 11. FIGHTER SIDES
-========================================================= */
+.arena-floor {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 11%;
+    background: repeating-linear-gradient(90deg, #173b69 0 50px, #254f7c 50px 100px);
+    border-top: 4px solid #111;
+    pointer-events: none;
+}
+
+/* =========================================
+   8. FIGHTERS, VS BADGE & ACTION BURSTS
+========================================= */
 
 .fighter-side {
     position: relative;
-    z-index: 4;
-    isolation: isolate;
-
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-
-    width: 41%;
+    flex: 1 1 0;
     min-width: 0;
-    min-height: 360px;
-
-    padding: 12px 4px;
-}
-
-/* Comic character backdrop panels */
-
-.fighter-side::before {
-    content: "";
-
-    position: absolute;
-    z-index: -1;
-
-    inset: 12% 5% 7%;
-
-    background:
-        linear-gradient(
-            145deg,
-            #ffffff20,
-            #ffffff04 48%,
-            #080d1c70
-        );
-
-    border: 2px solid #ffffff2b;
-    clip-path: polygon(10% 0, 100% 8%, 90% 100%, 0 88%);
-}
-
-.player-side::before {
-    border-bottom: 5px solid #39c5ed;
-    box-shadow: inset 0 -18px 35px #168bc733;
-}
-
-.computer-side::before {
-    border-bottom: 5px solid #df4a4a;
-    box-shadow: inset 0 -18px 35px #d3223333;
+    max-width: 42%;
 }
 
 .fighter-name {
     position: relative;
-    z-index: 2;
-
-    max-width: 100%;
+    z-index: 4;
     padding: 5px 12px;
-    margin-bottom: 8px;
-
-    overflow-wrap: anywhere;
-
-    background: var(--gold-light);
-    color: var(--ink);
-
-    border: 3px solid var(--ink);
-    box-shadow: 3px 3px var(--ink);
-
-    font-family: var(--comic-font);
-    font-size: 20px;
-    text-align: center;
-
+    margin-bottom: 10px;
+    background: #fff0a6;
+    color: #111;
+    border: 3px solid #111;
+    box-shadow: 3px 3px #111;
+    font-family: "Bangers", cursive;
+    font-size: clamp(14px, 2.2vw, 20px);
+    white-space: nowrap;
     transform: rotate(-2deg);
 }
 
 .computer-side .fighter-name {
-    background: var(--blue);
-    color: white;
+    background: #173b69;
+    color: #fff;
     transform: rotate(2deg);
 }
 
 .fighter-frame {
-    position: relative;
-    z-index: 2;
-
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-
     width: 100%;
-    height: 290px;
+    height: clamp(175px, 32vw, 290px);
 }
 
 .fighter-frame img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: contain;
-    object-position: center bottom;
-
-    filter: drop-shadow(4px 5px 0 var(--ink));
+    filter: drop-shadow(4px 5px 0 #111);
+    animation: fighter-idle 3s ease-in-out infinite;
 }
 
-/* 12. VS BADGE
-========================================================= */
+@keyframes fighter-idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
 
 .arena-vs {
     position: relative;
-    z-index: 6;
-
+    z-index: 5;
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
-
-    width: 70px;
-    height: 70px;
-
-    background: var(--gold);
-    color: var(--red);
-
-    border: 4px solid var(--ink);
+    align-self: center;
+    width: clamp(46px, 8vw, 72px);
+    height: clamp(46px, 8vw, 72px);
+    background: #ffe36b;
+    color: #c9232c;
+    border: 4px solid #111;
     border-radius: 50%;
-
-    box-shadow:
-        4px 4px var(--ink),
-        0 0 18px #f5c54288;
-
-    transform: rotate(-10deg);
+    box-shadow: 4px 4px #111;
+    animation: vs-pulse 2.2s ease-in-out infinite;
 }
 
 .arena-vs span {
-    font-family: var(--comic-font);
-    font-size: 29px;
+    font-family: "Bangers", cursive;
+    font-size: clamp(18px, 3.2vw, 29px);
 }
 
-/* 13. COMIC ACTION BURSTS
-========================================================= */
+@keyframes vs-pulse {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(-6deg) scale(1.08); }
+}
 
 .action-burst {
     position: absolute;
-    z-index: 7;
-
+    z-index: 6;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    width: 76px;
-    height: 76px;
-
-    background: var(--gold);
-    color: var(--red);
-
+    width: clamp(50px, 7vw, 72px);
+    height: clamp(50px, 7vw, 72px);
+    background: #ffe36b;
+    color: #c9232c;
     clip-path: polygon(
-        50% 0%, 61% 25%, 90% 10%,
-        78% 38%, 100% 50%, 75% 63%,
-        90% 90%, 60% 77%, 50% 100%,
-        38% 75%, 10% 90%, 25% 62%,
-        0% 50%, 25% 37%, 10% 10%,
-        40% 24%
+        50% 0%, 61% 25%, 90% 10%, 78% 38%, 100% 50%, 75% 63%,
+        90% 90%, 60% 77%, 50% 100%, 38% 75%, 10% 90%, 25% 62%,
+        0% 50%, 25% 37%, 10% 10%, 40% 24%
     );
-
-    font-family: var(--comic-font);
-    font-size: 19px;
-    text-shadow: 1px 1px white;
-
+    font-family: "Bangers", cursive;
+    font-size: clamp(13px, 1.8vw, 19px);
+    text-shadow: 1px 1px #fff;
     pointer-events: none;
+    animation: burst-float 2.6s ease-in-out infinite;
 }
 
-.burst-left {
-    top: 10%;
-    left: 3%;
-    transform: rotate(-12deg);
+.burst-left { top: 6%; left: 2%; }
+.burst-right { right: 2%; top: 8%; animation-delay: -1.3s; }
+
+@keyframes burst-float {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(-4deg) scale(1.1); }
 }
 
-.burst-right {
-    right: 3%;
-    bottom: 15%;
-    transform: rotate(12deg);
-}
-
-/* 14. ARENA FLOOR
-========================================================= */
-
-.arena-floor {
-    position: absolute;
-    z-index: 3;
-
-    left: 0;
-    right: 0;
-    bottom: 0;
-
-    height: 12%;
-
-    background:
-        linear-gradient(
-            175deg,
-            transparent 0 12%,
-            #f5c54255 13% 15%,
-            transparent 16%
-        ),
-        repeating-linear-gradient(
-            90deg,
-            #172e55 0 50px,
-            #254f7c 50px 100px
-        );
-
-    border-top: 4px solid var(--ink);
-
-    box-shadow: 0 -7px 18px #00000055;
-
-    pointer-events: none;
-}
-
-/* 15. BATTLE EFFECT ELEMENTS
-========================================================= */
+/* =========================================
+   9. COMBAT VFX (RESPONSIVE)
+========================================= */
 
 .blast-effect,
 .dust-effect,
@@ -1007,1219 +599,349 @@ body {
     pointer-events: none;
 }
 
-/* Iron Man energy blast */
-
 .blast-effect {
-    top: 43%;
-    left: 25%;
-
-    width: 155px;
-    height: 65px;
-
+    top: 46%;
+    left: 22%;
+    width: clamp(90px, 18vw, 165px);
+    height: clamp(36px, 6vw, 62px);
     border-radius: 50%;
-
-    background: radial-gradient(
-        ellipse,
-        white 0%,
-        #ffe36b 28%,
-        #ef7a28 60%,
-        transparent 75%
-    );
-
-    filter: drop-shadow(0 0 10px #ef7a28);
+    background: radial-gradient(ellipse, #fff 0%, #ffe36b 28%, #ef7a28 60%, transparent 75%);
+    filter: drop-shadow(0 0 12px #ef7a28);
     opacity: 0;
 }
 
-/* Thanos dust effect */
-
 .dust-effect {
-    top: 30%;
-    right: 12%;
-
-    width: 180px;
-    height: 180px;
-
+    top: 28%;
+    right: 10%;
+    width: clamp(110px, 20vw, 190px);
+    height: clamp(110px, 20vw, 190px);
     border-radius: 50%;
-
     background:
         radial-gradient(circle, #fff3d4 2px, transparent 4px),
         radial-gradient(circle, #e9bd4d 3px, transparent 5px),
         radial-gradient(circle, #bd3035 2px, transparent 4px);
-
     background-size: 17px 19px, 25px 27px, 31px 23px;
-
     filter: drop-shadow(0 0 8px #e9bd4d);
     opacity: 0;
 }
 
-/* Captain America shield */
-
 .shield-effect {
     top: 42%;
-    left: 25%;
-
-    width: 80px;
-    height: 80px;
-
-    border: 6px solid var(--ink);
+    left: 22%;
+    width: clamp(50px, 8vw, 80px);
+    height: clamp(50px, 8vw, 80px);
+    border: 5px solid #111;
     border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        white 0 14%,
-        #bd3035 15% 34%,
-        white 35% 50%,
-        #2461a3 51%
-    );
-
-    color: var(--gold);
-    font-size: 30px;
-    line-height: 66px;
-    text-align: center;
-
-    box-shadow: 4px 4px var(--ink);
+    background: radial-gradient(circle, #fff 0 14%, #bd3035 15% 34%, #fff 35% 50%, #2461a3 51%);
+    color: #e9bd4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 3vw, 30px);
+    box-shadow: 4px 4px #111;
     opacity: 0;
 }
 
-/* 16. CHARACTER ENTRANCE AND IDLE ANIMATIONS
-========================================================= */
-
-#playerImg {
-    transform-origin: center bottom;
-
-    animation:
-        fighter-entrance 0.85s ease-out both,
-        player-aura 3s 0.85s ease-in-out infinite;
-}
-
-#computerImg {
-    transform-origin: center bottom;
-
-    animation:
-        fighter-entrance 0.85s ease-out both,
-        computer-aura 3s 0.85s ease-in-out infinite;
-}
-
-@keyframes fighter-entrance {
-    0% {
-        opacity: 0;
-        transform: translateY(70px) scale(0.65);
-        filter: brightness(2);
-    }
-
-    70% {
-        opacity: 1;
-        transform: translateY(-10px) scale(1.06);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: brightness(1);
-    }
-}
-
-@keyframes player-aura {
-    0%, 100% {
-        filter: drop-shadow(0 0 8px #00d9ff);
-        transform: translateY(0);
-    }
-
-    50% {
-        filter: drop-shadow(0 0 22px #00eaff);
-        transform: translateY(-6px);
-    }
-}
-
-@keyframes computer-aura {
-    0%, 100% {
-        filter: drop-shadow(0 0 8px #e52b2b);
-        transform: translateY(0);
-    }
-
-    50% {
-        filter: drop-shadow(0 0 22px #ff3030);
-        transform: translateY(-6px);
-    }
-}
-
-/* 17. IRON MAN VS THANOS
-========================================================= */
-
-#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="Thanos"])
-.computer-side #computerImg,
-
-#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron Man"])
-.player-side #playerImg {
+/* Iron Man vs Thanos */
+#battleArena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .computer-side #computerImg,
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron"]) .player-side #playerImg {
     animation: thanos-dust-out 2.6s ease-in forwards;
 }
-
-#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="Thanos"])
-.dust-effect {
+#battleArena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="Thanos"]) .dust-effect {
     animation: dust-right 2.6s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron Man"])
-.dust-effect {
-    left: 12%;
-    right: auto;
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron"]) .dust-effect {
+    left: 10%; right: auto;
     animation: dust-left 2.6s ease-out forwards;
 }
 
 @keyframes thanos-dust-out {
-    0%, 25% {
-        opacity: 1;
-        transform: scale(1);
-        filter: none;
-    }
-
-    55% {
-        opacity: 0.7;
-        filter: grayscale(1) brightness(2);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(-50px) scale(0.2);
-        filter: blur(12px);
-    }
+    0%, 25% { opacity: 1; transform: scale(1); filter: none; }
+    55% { opacity: 0.7; filter: grayscale(1) brightness(1.9); }
+    100% { opacity: 0; transform: translateY(-40px) scale(0.2); filter: blur(12px); }
 }
-
 @keyframes dust-right {
-    0% {
-        opacity: 0;
-        transform: scale(0.3);
-    }
-
-    35% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(180px, -80px) scale(1.6);
-    }
+    0% { opacity: 0; transform: scale(0.3); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translate(35%, -35%) scale(1.6); }
 }
-
 @keyframes dust-left {
-    0% {
-        opacity: 0;
-        transform: scale(0.3);
-    }
-
-    35% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(-180px, -80px) scale(1.6);
-    }
+    0% { opacity: 0; transform: scale(0.3); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-35%, -35%) scale(1.6); }
 }
 
-/* 18. IRON MAN VS CAPTAIN AMERICA
-========================================================= */
-
-#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
-.blast-effect {
+/* Iron Man vs Captain America */
+#battleArena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="CA.png"]) .blast-effect {
     animation: blast-right 1s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
-.computer-side #computerImg {
+#battleArena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="CA.png"]) .computer-side #computerImg {
     animation: ca-block 2.5s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
-.player-side #playerImg {
+#battleArena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="CA.png"]) .player-side #playerImg {
     animation: iron-knockback 2.5s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="Iron Man"]):has(#computerImg[src*="CA.png"])
-.shield-effect {
-    left: 65%;
-    animation: shield-to-left 1.3s 1s ease-in-out forwards;
+#battleArena:has(#playerImg[src*="Iron"]):has(#computerImg[src*="CA.png"]) .shield-effect {
+    left: auto; right: 22%;
+    animation: shield-to-left 1.3s 0.9s ease-in-out forwards;
 }
 
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
-.blast-effect {
-    left: auto;
-    right: 25%;
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron"]) .blast-effect {
+    left: auto; right: 22%;
     animation: blast-left 1s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
-.player-side #playerImg {
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron"]) .player-side #playerImg {
     animation: ca-block 2.5s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
-.computer-side #computerImg {
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron"]) .computer-side #computerImg {
     animation: iron-knockback 2.5s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron Man"])
-.shield-effect {
-    left: 25%;
-    animation: shield-to-right 1.3s 1s ease-in-out forwards;
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Iron"]) .shield-effect {
+    left: 22%;
+    animation: shield-to-right 1.3s 0.9s ease-in-out forwards;
 }
 
 @keyframes blast-right {
-    0% {
-        opacity: 0;
-        transform: translateX(-30px) scaleX(0.3);
-    }
-
-    25% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(330px) scaleX(1.5);
-    }
+    0% { opacity: 0; left: 22%; transform: scaleX(0.3); }
+    25% { opacity: 1; }
+    100% { opacity: 0; left: 68%; transform: scaleX(1.4); }
 }
-
 @keyframes blast-left {
-    0% {
-        opacity: 0;
-        transform: translateX(30px) scaleX(0.3);
-    }
-
-    25% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(-330px) scaleX(1.5);
-    }
+    0% { opacity: 0; right: 22%; transform: scaleX(0.3); }
+    25% { opacity: 1; }
+    100% { opacity: 0; right: 68%; transform: scaleX(1.4); }
 }
-
 @keyframes ca-block {
-    0%, 20% {
-        transform: translateX(0);
-    }
-
-    35%, 55% {
-        transform: translateX(-8px) scale(1.05);
-        filter: drop-shadow(0 0 12px var(--gold));
-    }
-
-    100% {
-        transform: translateX(0);
-    }
+    0%, 20% { transform: translateX(0); }
+    35%, 55% { transform: translateX(-6px) scale(1.05); filter: drop-shadow(0 0 12px #e9bd4d); }
+    100% { transform: translateX(0); }
 }
-
 @keyframes iron-knockback {
-    0%, 55% {
-        transform: translateX(0);
-    }
-
-    75% {
-        transform: translateX(25px) rotate(8deg);
-    }
-
-    100% {
-        transform: translateX(55px) rotate(12deg);
-        filter: brightness(0.5);
-    }
+    0%, 55% { transform: translateX(0); }
+    75% { transform: translateX(18px) rotate(6deg); }
+    100% { transform: translateX(35px) rotate(10deg); filter: brightness(0.55); }
 }
-
 @keyframes shield-to-left {
-    0% {
-        opacity: 0;
-        transform: translateX(0) rotate(0);
-    }
-
-    20% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(-390px) rotate(-1000deg);
-    }
+    0% { opacity: 0; right: 22%; transform: rotate(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; right: 75%; transform: rotate(-1080deg); }
 }
-
 @keyframes shield-to-right {
-    0% {
-        opacity: 0;
-        transform: translateX(0) rotate(0);
-    }
-
-    20% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(390px) rotate(1000deg);
-    }
+    0% { opacity: 0; left: 22%; transform: rotate(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; left: 75%; transform: rotate(1080deg); }
 }
 
-/* 19. CAPTAIN AMERICA VS THANOS
-========================================================= */
-
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"])
-.shield-effect {
-    left: 25%;
+/* Captain America vs Thanos */
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"]) .shield-effect {
+    left: 22%;
     animation: shield-return-right 2.5s ease-in-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"])
-.player-side #playerImg {
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"]) .player-side #playerImg {
     animation: ca-defeated 2.5s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"])
-.computer-side #computerImg {
+#battleArena:has(#playerImg[src*="CA.png"]):has(#computerImg[src*="Thanos"]) .computer-side #computerImg {
     animation: thanos-victory 2.5s ease-out forwards;
 }
 
-#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"])
-.shield-effect {
-    left: auto;
-    right: 25%;
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"]) .shield-effect {
+    left: auto; right: 22%;
     animation: shield-return-left 2.5s ease-in-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"])
-.computer-side #computerImg {
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"]) .computer-side #computerImg {
     animation: ca-defeated 2.5s ease-out forwards;
 }
-
-#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"])
-.player-side #playerImg {
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="CA.png"]) .player-side #playerImg {
     animation: thanos-victory 2.5s ease-out forwards;
 }
 
 @keyframes shield-return-right {
-    0% {
-        opacity: 0;
-        transform: translateX(0) rotate(0);
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    35%, 48% {
-        opacity: 1;
-        transform: translateX(340px) rotate(720deg);
-    }
-
-    85% {
-        opacity: 1;
-        transform: translateX(0) rotate(1440deg);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(-100px) rotate(1800deg);
-    }
+    0% { opacity: 0; left: 22%; transform: rotate(0); }
+    15% { opacity: 1; }
+    40%, 50% { opacity: 1; left: 68%; transform: rotate(720deg); }
+    85% { opacity: 1; left: 22%; transform: rotate(1440deg); }
+    100% { opacity: 0; left: 10%; transform: rotate(1800deg); }
 }
-
 @keyframes shield-return-left {
-    0% {
-        opacity: 0;
-        transform: translateX(0) rotate(0);
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    35%, 48% {
-        opacity: 1;
-        transform: translateX(-340px) rotate(-720deg);
-    }
-
-    85% {
-        opacity: 1;
-        transform: translateX(0) rotate(-1440deg);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateX(100px) rotate(-1800deg);
-    }
+    0% { opacity: 0; right: 22%; transform: rotate(0); }
+    15% { opacity: 1; }
+    40%, 50% { opacity: 1; right: 68%; transform: rotate(-720deg); }
+    85% { opacity: 1; right: 22%; transform: rotate(-1440deg); }
+    100% { opacity: 0; right: 10%; transform: rotate(-1800deg); }
 }
-
 @keyframes ca-defeated {
-    0%, 65% {
-        transform: translateX(0);
-    }
-
-    80% {
-        transform: translateX(-20px) rotate(-8deg);
-    }
-
-    100% {
-        transform: translateX(-55px) rotate(-15deg);
-        filter: brightness(0.55);
-    }
+    0%, 65% { transform: translateX(0); }
+    80% { transform: translateX(-16px) rotate(-6deg); }
+    100% { transform: translateX(-34px) rotate(-12deg); filter: brightness(0.55); }
 }
-
 @keyframes thanos-victory {
-    0%, 60% {
-        transform: scale(1);
-    }
-
-    80% {
-        transform: scale(1.1);
-    }
-
-    100% {
-        transform: scale(1.05);
-        filter: drop-shadow(4px 5px 0 var(--ink));
-    }
+    0%, 60% { transform: scale(1); }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1.05); filter: drop-shadow(4px 5px 0 #111); }
 }
 
-/* 20. DOCTOR DOOM SPECIAL MODE
-========================================================= */
+/* =========================================
+   10. DOCTOR DOOM SPECIAL MODE
+========================================= */
 
 .doom-energy {
-    position: absolute;
-    z-index: 9;
     inset: 0;
-
+    z-index: 9;
     display: flex;
     align-items: center;
     justify-content: center;
-
     overflow: hidden;
-
     background:
-        radial-gradient(
-            ellipse at 25% 50%,
-            #5f9d4270,
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 75% 50%,
-            #376b3670,
-            transparent 45%
-        );
-
+        radial-gradient(ellipse at 25% 50%, #5f9d4270, transparent 45%),
+        radial-gradient(ellipse at 75% 50%, #376b3670, transparent 45%);
     opacity: 0;
 }
 
-#battleArena:has(#playerImg[src*="Doctor"])
-.player-side #playerImg {
+#battleArena:has(#playerImg[src*="Doctor"]) .player-side #playerImg {
     animation: doom-entrance 1.5s ease-out forwards;
-
-    filter:
-        drop-shadow(4px 5px 0 var(--ink))
-        drop-shadow(0 0 15px #73b84d);
+    filter: drop-shadow(4px 5px 0 #111) drop-shadow(0 0 15px #73b84d);
 }
-
-#battleArena:has(#playerImg[src*="Doctor"])
-.computer-side #computerImg {
+#battleArena:has(#playerImg[src*="Doctor"]) .computer-side #computerImg {
     animation: doom-defeat 2.8s 0.5s ease-in forwards;
 }
-
-#battleArena:has(#playerImg[src*="Doctor"])
-.doom-energy {
-    animation: doom-energy-appear 3.2s ease-in-out forwards;
-}
-
-#battleArena:has(#computerImg[src*="Doctor"])
-.computer-side #computerImg {
-    animation: doom-entrance 1.5s ease-out forwards;
-    filter: drop-shadow(0 0 15px #73b84d);
-}
-
-#battleArena:has(#computerImg[src*="Doctor"])
-.player-side #playerImg {
-    animation: doom-defeat 2.8s 0.5s ease-in forwards;
-}
-
-#battleArena:has(#computerImg[src*="Doctor"])
-.doom-energy {
+#battleArena:has(#playerImg[src*="Doctor"]) .doom-energy {
     animation: doom-energy-appear 3.2s ease-in-out forwards;
 }
 
 .doom-energy::before {
     content: "";
-
     position: absolute;
-
-    width: 240px;
-    height: 240px;
-
+    width: clamp(160px, 32vw, 240px);
+    height: clamp(160px, 32vw, 240px);
     border: 12px double #8fc85c;
     border-radius: 50%;
-
-    box-shadow:
-        0 0 0 12px #315b35aa,
-        0 0 35px #79b84d,
-        inset 0 0 25px #79b84d;
-
+    box-shadow: 0 0 0 12px #315b35aa, 0 0 35px #79b84d, inset 0 0 25px #79b84d;
     animation: doom-ring 3s linear infinite;
 }
 
 .doom-energy::after {
     content: "";
-
     position: absolute;
     inset: -30%;
-
     background: repeating-conic-gradient(
         from 0deg,
         transparent 0deg 12deg,
         #8fc85c35 12deg 16deg,
         transparent 16deg 30deg
     );
-
     animation: doom-rays 12s linear infinite;
 }
 
 .doom-burst-word {
     position: relative;
     z-index: 2;
-
     padding: 7px 20px;
-
-    background: var(--green);
+    background: #315b35;
     color: #e8f2c9;
-
-    border: 4px solid var(--ink);
-    box-shadow: 5px 5px var(--ink);
-
-    font-family: var(--comic-font);
-    font-size: 35px;
+    border: 4px solid #111;
+    box-shadow: 5px 5px #111;
+    font-family: "Bangers", cursive;
+    font-size: clamp(22px, 4.5vw, 35px);
     letter-spacing: 3px;
-
-    transform: rotate(-7deg) scale(0.5);
     opacity: 0;
-
     animation: doom-word 2.5s 0.4s ease-out forwards;
 }
 
 @keyframes doom-energy-appear {
-    0%, 100% {
-        opacity: 0;
-    }
-
-    15%, 75% {
-        opacity: 1;
-    }
+    0%, 100% { opacity: 0; }
+    15%, 75% { opacity: 1; }
 }
-
 @keyframes doom-ring {
-    from {
-        transform: rotate(0deg) scale(0.6);
-        opacity: 0.3;
-    }
-
-    50% {
-        transform: rotate(180deg) scale(1.1);
-        opacity: 1;
-    }
-
-    to {
-        transform: rotate(360deg) scale(0.6);
-        opacity: 0.3;
-    }
+    from { transform: rotate(0deg) scale(0.6); opacity: 0.3; }
+    50% { transform: rotate(180deg) scale(1.1); opacity: 1; }
+    to { transform: rotate(360deg) scale(0.6); opacity: 0.3; }
 }
-
 @keyframes doom-rays {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
-
 @keyframes doom-word {
-    0% {
-        opacity: 0;
-        transform: rotate(-7deg) scale(0.4);
-    }
-
-    30% {
-        opacity: 1;
-        transform: rotate(-7deg) scale(1.2);
-    }
-
-    50%, 80% {
-        opacity: 1;
-        transform: rotate(-7deg) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-        transform: rotate(-7deg) scale(0.8);
-    }
+    0% { opacity: 0; transform: rotate(-7deg) scale(0.4); }
+    30% { opacity: 1; transform: rotate(-7deg) scale(1.2); }
+    50%, 80% { opacity: 1; transform: rotate(-7deg) scale(1); }
+    100% { opacity: 0; transform: rotate(-7deg) scale(0.8); }
 }
-
 @keyframes doom-entrance {
-    0% {
-        opacity: 0;
-        transform: translateY(80px) scale(0.65);
-    }
-
-    65% {
-        opacity: 1;
-        transform: translateY(-12px) scale(1.08);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    0% { opacity: 0; transform: translateY(60px) scale(0.65); }
+    65% { opacity: 1; transform: translateY(-10px) scale(1.08); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 @keyframes doom-defeat {
-    0%, 20% {
-        opacity: 1;
-        filter: none;
-        transform: scale(1);
-    }
-
-    55% {
-        opacity: 0.65;
-        filter: grayscale(1) brightness(1.5);
-        transform: scale(0.9);
-    }
-
-    100% {
-        opacity: 0;
-        filter: blur(12px);
-        transform: translateY(-45px) scale(0.2);
-    }
+    0%, 20% { opacity: 1; filter: none; transform: scale(1); }
+    55% { opacity: 0.65; filter: grayscale(1) brightness(1.5); transform: scale(0.9); }
+    100% { opacity: 0; filter: blur(12px); transform: translateY(-40px) scale(0.2); }
 }
 
-/* 21. RESULT PANEL
-========================================================= */
+/* =========================================
+   11. RESULT PANEL & BATTLE CONTROLS
+========================================= */
 
 .result-panel {
     margin-top: 18px;
-
-    background: var(--paper-light);
-
-    border: 4px solid var(--ink);
-    box-shadow: 4px 4px var(--ink);
+    background: #fff5df;
+    border: 4px solid #111;
+    box-shadow: 4px 4px #111;
 }
 
 .result-panel h2 {
     min-height: 55px;
-
     margin: 0;
     padding: 16px 8px;
-
-    color: var(--red);
-
+    color: #c9232c;
     text-align: center;
-
-    font-family: var(--comic-font);
-    font-size: 28px;
+    font-family: "Bangers", cursive;
+    font-size: clamp(22px, 3.5vw, 28px);
     letter-spacing: 1px;
 }
 
-#roundResult {
-    animation: result-reveal 0.6s ease-out;
-}
-
-@keyframes result-reveal {
-    0% {
-        opacity: 0;
-        transform: scale(0.3) rotate(-10deg);
-    }
-
-    70% {
-        opacity: 1;
-        transform: scale(1.12) rotate(3deg);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(0);
-    }
-}
-
-/* 22. VICTORY POPUP
-   Works with JavaScript setting display to block or flex,
-   or adding the .show class.
-========================================================= */
-
-.win-banner {
-    display: none;
-
-    position: fixed;
-    inset: 0;
-
-    z-index: 999999;
-
-    width: 100%;
-    height: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-
-    padding: 20px;
-
-    align-items: center;
-    justify-content: center;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    background:
-        radial-gradient(
-            circle at center,
-            #f5c54232,
-            transparent 52%
-        ),
-        rgba(5, 6, 15, 0.96);
-
-    backdrop-filter: blur(8px);
-}
-
-/* Detect common ways JavaScript shows the popup */
-
-#winBanner.show,
-.win-banner.show,
-#winBanner[style*="display: block"],
-#winBanner[style*="display:block"],
-#winBanner[style*="display: flex"],
-#winBanner[style*="display:flex"] {
-    display: flex !important;
-}
-
-/* Keep a hidden popup hidden */
-
-#winBanner[hidden],
-.win-banner[hidden] {
-    display: none !important;
-}
-
-/* Popup frame */
-
-.victory-popup {
-    position: relative;
-
-    width: min(850px, 100%);
-    max-width: 850px;
-    max-height: calc(100dvh - 40px);
-
-    margin: auto;
-    padding: 12px;
-
-    overflow-y: auto;
-
-    background: linear-gradient(
-        135deg,
-        #fff1a8,
-        #b47a16,
-        #ffe16b
-    );
-
-    border: 5px solid white;
-    border-radius: 12px;
-
-    box-shadow:
-        0 0 0 6px var(--ink),
-        0 0 35px #f5c542bb;
-
-    animation: victory-entrance 0.75s cubic-bezier(.17, .67, .35, 1.3);
-}
-
-/* Inner victory panel */
-
-.victory-content {
-    position: relative;
-    isolation: isolate;
-
-    padding: 45px 20px;
-
-    overflow: hidden;
-
-    background:
-        radial-gradient(
-            circle at center,
-            #34394b,
-            #090b13 78%
-        );
-
-    border: 4px solid var(--gold);
-    border-radius: 7px;
-
-    text-align: center;
-}
-
-/* Comic dots over the victory panel */
-
-.victory-content::before {
-    content: "";
-
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-
-    pointer-events: none;
-
-    background-image:
-        radial-gradient(#ffffff 1px, transparent 1.8px);
-
-    background-size: 9px 9px;
-    opacity: 0.12;
-}
-
-/* Popup top and bottom strips */
-
-.victory-top,
-.victory-bottom {
+.battle-controls {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-
-    padding: 12px 18px;
-
-    background: var(--ink);
-    color: var(--gold-light);
-
-    font-family: var(--comic-font);
-    font-size: 20px;
-    letter-spacing: 2px;
-    text-shadow: 2px 2px #000;
-}
-
-.victory-bottom {
     justify-content: center;
-    margin-top: 10px;
+    margin-top: 18px;
 }
 
-/* Victory star */
-
-.victory-star {
-    display: block;
-
-    color: var(--gold-light);
-    font-size: 75px;
-
-    -webkit-text-stroke: 2px var(--ink);
-
-    text-shadow:
-        0 0 15px gold,
-        0 0 30px orange;
-
-    animation: victory-star 3s ease-in-out infinite;
-}
-
-/* Winner's message */
-
-#winMessage,
-.victory-content h2 {
-    position: relative;
-    z-index: 2;
-
-    margin: 10px 0 20px;
-
-    color: var(--gold-light);
-
-    font-family: var(--comic-font);
-    font-size: clamp(35px, 7vw, 75px);
-    letter-spacing: 3px;
-    line-height: 1.05;
-    text-transform: uppercase;
-
-    -webkit-text-stroke: 1px var(--ink);
-
-    text-shadow:
-        4px 4px #8a3b00,
-        7px 7px #000,
-        0 0 20px gold;
-
-    overflow-wrap: anywhere;
-
-    animation: victory-text 0.9s ease-out;
-}
-
-.victory-content p {
-    position: relative;
-    z-index: 2;
-
-    color: white;
-
-    font-family: var(--comic-font);
-    font-size: clamp(17px, 3vw, 25px);
-    letter-spacing: 2px;
-}
-
-/* Comic explosion word */
-
-.victory-explosion {
-    position: relative;
-    z-index: 2;
-
-    display: inline-block;
-
-    margin: 20px auto;
-    padding: 12px 35px;
-
-    color: var(--ink);
-    background: var(--gold-light);
-
-    border: 4px solid white;
-    outline: 4px solid var(--ink);
-
-    font-family: var(--comic-font);
-    font-size: clamp(35px, 6vw, 60px);
-    line-height: 1.1;
-
-    transform: rotate(-4deg);
-
-    text-shadow: 2px 2px white;
-    box-shadow: 0 0 20px gold;
-
-    animation: victory-explosion 0.8s ease-out;
-}
-
-/* Play again button */
-
-#resetBtn {
-    position: relative;
-    z-index: 3;
-
-    display: block;
-
-    margin: 25px auto 10px;
-    padding: 14px 35px;
-
-    background: linear-gradient(#ffe16b, #e6a900);
-    color: var(--ink);
-
-    border: 4px solid white;
-    border-radius: 7px;
-
-    box-shadow:
-        0 5px 0 #805000,
-        0 0 15px #f5c54255;
-
-    font-family: var(--comic-font);
-    font-size: 26px;
-    letter-spacing: 2px;
-
+.new-character-btn {
+    padding: 10px 26px;
+    background: #173b69;
+    color: #ffe36b;
+    border: 4px solid #111;
+    box-shadow: 4px 4px 0 #111;
+    font-family: "Bangers", cursive;
+    font-size: 22px;
+    letter-spacing: 1.5px;
     cursor: pointer;
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s,
-        background 0.2s;
+    transition: transform 0.15s ease,
+                box-shadow 0.15s ease,
+                background-color 0.15s ease,
+                color 0.15s ease;
 }
 
-#resetBtn:hover {
-    background: var(--red);
-    color: white;
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 7px 0 #5d1018,
-        0 0 20px #ff333388;
+.new-character-btn:hover {
+    background: #c9232c;
+    color: #fff;
+    transform: translate(-2px, -3px);
+    box-shadow: 6px 6px 0 #111;
 }
 
-#resetBtn:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #5d1018;
+.new-character-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #111;
 }
 
-/* Different winner treatments */
-
-#winBanner.player-victory .victory-popup,
-.win-banner.player-victory .victory-popup {
-    border-color: var(--gold-light);
-
-    box-shadow:
-        0 0 0 6px var(--ink),
-        0 0 40px gold;
-
-    animation:
-        victory-entrance 0.8s ease-out,
-        gold-frame-energy 1.8s 0.8s ease-in-out infinite;
-}
-
-#winBanner.computer-victory .victory-popup,
-.win-banner.computer-victory .victory-popup {
-    border-color: #ff5555;
-
-    box-shadow:
-        0 0 0 6px var(--ink),
-        0 0 40px red;
-
-    animation:
-        victory-entrance 0.8s ease-out,
-        red-frame-energy 1.8s 0.8s ease-in-out infinite;
-}
-
-/* Popup animations */
-
-@keyframes victory-entrance {
-    0% {
-        opacity: 0;
-        transform: scale(0.35) rotate(-7deg);
-    }
-
-    65% {
-        opacity: 1;
-        transform: scale(1.06) rotate(2deg);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(0);
-    }
-}
-
-@keyframes victory-star {
-    0%, 100% {
-        transform: rotate(0deg) scale(1);
-        filter: drop-shadow(0 0 8px gold);
-    }
-
-    50% {
-        transform: rotate(180deg) scale(1.18);
-        filter: drop-shadow(0 0 25px orange);
-    }
-}
-
-@keyframes victory-text {
-    0% {
-        opacity: 0;
-        transform: scale(0.4) translateY(-30px);
-    }
-
-    70% {
-        opacity: 1;
-        transform: scale(1.08) translateY(5px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-@keyframes victory-explosion {
-    0% {
-        opacity: 0;
-        transform: scale(0) rotate(-20deg);
-    }
-
-    60% {
-        opacity: 1;
-        transform: scale(1.18) rotate(7deg);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(-4deg);
-    }
-}
-
-@keyframes gold-frame-energy {
-    0%, 100% {
-        box-shadow:
-            0 0 0 6px var(--ink),
-            0 0 15px gold;
-    }
-
-    50% {
-        box-shadow:
-            0 0 0 6px var(--ink),
-            0 0 45px gold;
-    }
-}
-
-@keyframes red-frame-energy {
-    0%, 100% {
-        box-shadow:
-            0 0 0 6px var(--ink),
-            0 0 15px red;
-    }
-
-    50% {
-        box-shadow:
-            0 0 0 6px var(--ink),
-            0 0 45px red;
-    }
-}
-
-/* 23. PICK NEW CHARACTER BUTTON
-========================================================= */
-
-.new-character-btn,
-.pick-new-character {
-    display: block;
-
-    width: fit-content;
-    max-width: 100%;
-
-    margin: 12px auto;
-    padding: 10px 22px;
-
-    background: var(--gold);
-    color: var(--ink);
-
-    border: 4px solid var(--ink);
-    box-shadow: 4px 4px var(--red);
-
-    font-family: var(--comic-font);
-    font-size: 21px;
-    letter-spacing: 1px;
-
-    cursor: pointer;
-
-    transition:
-        transform 0.2s,
-        background 0.2s,
-        box-shadow 0.2s;
-}
-
-.new-character-btn:hover:not(:disabled),
-.pick-new-character:hover:not(:disabled) {
-    background: var(--gold-light);
-    transform: scale(1.04);
-    box-shadow: 5px 5px var(--ink);
-}
-
-.new-character-btn:disabled,
-.pick-new-character:disabled,
-#pickNewCharacter:disabled {
-    pointer-events: none;
-    opacity: 0.35;
-    filter: grayscale(1);
-    cursor: not-allowed;
-}
-
-/* Lock the character button while the victory popup is open */
-
-body:has(#winBanner[style*="display: block"]) #pickNewCharacter,
-body:has(#winBanner[style*="display:flex"]) #pickNewCharacter,
-body:has(#winBanner.show) #pickNewCharacter,
-body:has(#winBanner[style*="display: block"]) .pick-new-character,
-body:has(#winBanner.show) .pick-new-character {
-    pointer-events: none;
-    opacity: 0.35;
-    filter: grayscale(1);
-    cursor: not-allowed;
-}
-
-/* 24. INFINITY GAUNTLET
-========================================================= */
+/* =========================================
+   12. INFINITY GAUNTLET
+========================================= */
 
 .gauntlet-panel {
     margin: 35px 0;
-
-    background: var(--paper-light);
-
-    border: 5px solid var(--ink);
-    box-shadow: 6px 6px var(--red);
+    background: #fff5df;
+    border: 5px solid #111;
+    box-shadow: 6px 6px #c9232c;
 }
 
 .gauntlet-content {
@@ -2228,8 +950,8 @@ body:has(#winBanner.show) .pick-new-character {
 }
 
 .gauntlet-content h2 {
-    color: var(--blue);
-    font-family: var(--comic-font);
+    color: #173b69;
+    font-family: "Bangers", cursive;
     font-size: 29px;
 }
 
@@ -2243,7 +965,6 @@ body:has(#winBanner.show) .pick-new-character {
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-
     margin-top: 18px;
 }
 
@@ -2251,85 +972,242 @@ body:has(#winBanner.show) .pick-new-character {
     display: flex;
     align-items: center;
     gap: 7px;
-
-    padding: 9px;
-
+    padding: 9px 12px;
     background: #f0e5cf;
-
-    border: 2px solid var(--ink);
-
-    font-family: var(--comic-font);
+    border: 2px solid #111;
+    font-family: "Bangers", cursive;
     font-size: 15px;
-
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .stones:hover {
-    background: #ffe9a8;
     transform: translateY(-2px);
+    box-shadow: 3px 3px #111;
 }
 
 .stones input {
     width: 16px;
     height: 16px;
-    accent-color: var(--red);
+    accent-color: #c9232c;
 }
 
 .stone {
     display: inline-block;
-
     width: 17px;
     height: 17px;
-
-    border: 2px solid var(--ink);
+    border: 2px solid #111;
     border-radius: 50%;
 }
 
-.power-stone {
-    background: #a52c34;
+.power-stone { background: #a52c34; }
+.space-stone { background: #2878bd; }
+.reality-stone { background: #e76a37; }
+.soul-stone { background: #e4a13d; }
+.time-stone { background: #55a85b; }
+
+/* =========================================
+   13. VICTORY POPUP
+========================================= */
+
+.win-banner {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(4px);
 }
 
-.space-stone {
-    background: #2878bd;
+.win-banner.show,
+.win-banner.player-victory,
+.win-banner.computer-victory {
+    display: flex;
 }
 
-.reality-stone {
-    background: #e76a37;
+.victory-popup {
+    width: min(580px, 100%);
+    background: #f2e5c9;
+    border: 6px solid #111;
+    box-shadow: 12px 12px 0 #c9232c;
+    text-align: center;
+    overflow: hidden;
+    animation: popup-slam 0.5s cubic-bezier(0.2, 1.5, 0.5, 1) both;
 }
 
-.soul-stone {
-    background: #e4a13d;
+.win-banner.computer-victory .victory-popup {
+    box-shadow: 12px 12px 0 #173b69;
 }
 
-.time-stone {
-    background: #55a85b;
+.victory-top,
+.victory-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: #111;
+    color: #ffe36b;
+    font-family: "Bangers", cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
 }
 
-/* 25. FOOTER
-========================================================= */
+.victory-bottom {
+    justify-content: center;
+    background: #173b69;
+    color: #fff;
+    border-top: 4px solid #111;
+}
+
+.victory-content {
+    padding: 24px 20px 28px;
+}
+
+.victory-star {
+    font-size: 46px;
+    color: #e8b92f;
+    text-shadow: 3px 3px #111;
+    line-height: 1;
+    animation: star-spin 3s ease-in-out infinite;
+}
+
+.victory-popup h2 {
+    margin: 8px 0;
+    font-family: "Bangers", cursive;
+    font-size: clamp(38px, 6vw, 64px);
+    color: #c9232c;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px #111;
+}
+
+.win-banner.computer-victory .victory-popup h2 {
+    color: #173b69;
+}
+
+.victory-popup p {
+    margin: 0 0 14px;
+    font-family: "Comic Neue", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+
+.victory-explosion {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 22px;
+    background: #ffe36b;
+    color: #c9232c;
+    border: 4px solid #111;
+    box-shadow: 4px 4px 0 #111;
+    font-family: "Bangers", cursive;
+    font-size: 26px;
+    letter-spacing: 2px;
+    transform: rotate(-3deg);
+}
+
+#resetBtn {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 34px;
+    background: #c9232c;
+    color: #fff;
+    border: 4px solid #111;
+    box-shadow: 5px 5px 0 #111;
+    font-family: "Bangers", cursive;
+    font-size: 26px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: transform 0.15s ease,
+                box-shadow 0.15s ease,
+                background-color 0.15s ease,
+                color 0.15s ease;
+}
+
+#resetBtn:hover {
+    background: #ffe36b;
+    color: #111;
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 0 #111;
+}
+
+/* =========================================
+   14. SNAP OVERLAY
+========================================= */
+
+.snap-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: #080808;
+    color: #fff;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+}
+
+.snap-overlay.show {
+    display: flex;
+}
+
+.snap-flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    animation: snap-flash-anim 0.6s ease-out both;
+}
+
+.snap-bubble {
+    position: relative;
+    z-index: 2;
+    font-family: "Bangers", cursive;
+    font-size: clamp(72px, 15vw, 150px);
+    color: #ffe36b;
+    letter-spacing: 4px;
+    -webkit-text-stroke: 2px #111;
+    text-shadow: 6px 6px #c9232c, 10px 10px #111;
+    animation: snapPop 0.5s cubic-bezier(0.2, 1.5, 0.5, 1) both;
+}
+
+.snap-caption {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+    padding: 8px 18px;
+    background: #c9232c;
+    border: 3px solid #111;
+    font-family: "Bangers", cursive;
+    font-size: clamp(18px, 3vw, 26px);
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   15. FOOTER
+========================================= */
 
 .footer {
     margin-top: 30px;
     padding: 22px 10px;
-
-    background: var(--red);
-    color: white;
-
-    border-top: 5px solid var(--ink);
-
+    background: #c9232c;
+    color: #fff;
+    border-top: 5px solid #111;
     text-align: center;
 }
 
 .footer h2 {
     margin: 0;
-
-    color: var(--gold-light);
-
-    font-family: var(--comic-font);
+    color: #ffe36b;
+    font-family: "Bangers", cursive;
     font-size: 33px;
-
-    text-shadow: 2px 2px var(--ink);
+    text-shadow: 2px 2px #111;
 }
 
 .footer p {
@@ -2341,639 +1219,479 @@ body:has(#winBanner.show) .pick-new-character {
 .footer-issue {
     margin-top: 10px;
     padding-top: 8px;
-
-    border-top: 2px solid var(--ink);
-
-    font-family: var(--comic-font);
+    border-top: 2px solid #111;
+    font-family: "Bangers", cursive;
     font-size: 13px;
     letter-spacing: 2px;
 }
 
-/* 26. CHARACTER SELECTION SCREEN
-   Active until JavaScript adds battle-started to the body.
-========================================================= */
+/* =========================================
+   16. SHARED KEYFRAMES
+========================================= */
 
-body:not(.battle-started) {
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+@keyframes popup-slam {
+    0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-body:not(.battle-started) .site-nav,
-body:not(.battle-started) .comic-header,
-body:not(.battle-started) .battle-panel,
-body:not(.battle-started) .gauntlet-panel,
-body:not(.battle-started) .footer {
-    display: none !important;
+@keyframes star-spin {
+    0%, 100% { transform: scale(1) rotate(-8deg); }
+    50% { transform: scale(1.15) rotate(8deg); }
 }
 
-body:not(.battle-started) .comic-page {
-    width: 100%;
-    max-width: none;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-
-    border: 0;
-    box-shadow: none;
+@keyframes snapPop {
+    0% { opacity: 0; transform: scale(0.2) rotate(-10deg); }
+    70% { opacity: 1; transform: scale(1.12) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
 }
 
-body:not(.battle-started) main.container {
-    width: 100%;
-    max-width: none;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
+@keyframes snap-flash-anim {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
 }
 
-body:not(.battle-started) .selection-panel {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    height: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-
-    margin: 0;
-    padding: clamp(14px, 3vw, 35px);
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    background:
-        radial-gradient(
-            circle,
-            #ffffff20 1px,
-            transparent 2px
-        ),
-        radial-gradient(
-            ellipse at 15% 20%,
-            #b72d4b55,
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 85% 80%,
-            #235b9a55,
-            transparent 45%
-        ),
-        linear-gradient(
-            140deg,
-            #79172f,
-            #160d29 65%,
-            #0b1838
-        );
-
-    background-size:
-        9px 9px,
-        auto,
-        auto,
-        cover;
-
-    border: 0;
-    box-shadow: none;
-}
-
-body:not(.battle-started) .selection-panel > * {
-    width: 100%;
-    max-width: 1100px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-body:not(.battle-started) .selection-panel .fighters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    width: 100%;
-}
-
-body:not(.battle-started) .fighter-button {
-    width: 100%;
-    min-width: 0;
-    min-height: 290px;
-}
-
-body:not(.battle-started) .fighter-image-frame {
-    height: 175px;
-}
-
-body:not(.battle-started) .fighter-button span {
-    font-size: 25px;
-}
-
-/* 27. FULL-SCREEN BATTLE MODE
-   Active after JavaScript adds battle-started to the body.
-========================================================= */
-
-body.battle-started {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
-}
-
-body.battle-started .site-nav,
-body.battle-started .comic-header,
-body.battle-started .selection-panel,
-body.battle-started .gauntlet-panel,
-body.battle-started .footer {
-    display: none !important;
-}
-
-body.battle-started .comic-page {
-    display: block;
-
-    width: 100%;
-    max-width: none;
-    height: 100vh;
-    height: 100dvh;
-
-    margin: 0;
-    padding: 0;
-
-    border: 0;
-    box-shadow: none;
-}
-
-body.battle-started main.container {
-    display: block;
-
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    min-height: 0;
-
-    margin: 0;
-    padding: 0;
-}
-
-body.battle-started .battle-panel {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-
-    display: flex !important;
-    flex-direction: column;
-
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-
-    margin: 0;
-    padding: 10px;
-
-    overflow: hidden;
-
-    border: 0;
-    box-shadow: none;
-
-    animation: arena-entrance 0.7s ease-out both;
-}
-
-body.battle-started .battle-panel > .panel-heading {
-    flex-shrink: 0;
-}
-
-body.battle-started .scoreboard {
-    flex-shrink: 0;
-    margin: 8px auto;
-}
-
-body.battle-started .battle-arena {
-    flex: 1 1 auto;
-
-    width: 100%;
-    min-height: 0;
-    margin: 0;
-}
-
-body.battle-started .arena-background {
-    flex: 1 1 auto;
-    height: 100%;
-    min-height: 0;
-}
-
-body.battle-started .result-panel {
-    flex-shrink: 0;
-    margin-top: 7px;
-}
-
-body.battle-started .result-panel h2 {
-    min-height: 0;
-    padding: 8px;
-}
-
-body.battle-started .new-character-btn,
-body.battle-started .pick-new-character {
-    flex-shrink: 0;
-    margin: 7px auto;
-}
-
-@keyframes arena-entrance {
-    from {
-        opacity: 0;
-        transform: scale(0.97);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* 28. TABLET
-========================================================= */
+/* =========================================
+   17. TABLET & MOBILE
+========================================= */
 
 @media (max-width: 800px) {
-    .battle-panel .arena-background {
-        min-height: 350px;
-    }
-
-    .battle-panel .fighter-side {
-        min-height: 300px;
-    }
-
-    .battle-panel .fighter-frame {
-        height: 240px;
-    }
-
-    body:not(.battle-started) .selection-panel .fighters {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    body:not(.battle-started) .fighter-button {
-        min-height: 250px;
-    }
-
-    body:not(.battle-started) .fighter-image-frame {
-        height: 145px;
+    .arena-background {
+        min-height: 360px;
     }
 }
 
-/* 29. MOBILE
-========================================================= */
+@media (max-width: 650px) {
+    body { padding: 8px 5px; }
+    .comic-page { border-width: 4px; box-shadow: 5px 5px #000; }
+    .site-nav { padding: 8px 10px; }
+    .navbar-brand { font-size: 26px; }
+    .nav-tag { font-size: 16px; }
 
-@media (max-width: 600px) {
-    body {
-        padding: 8px 5px;
-    }
+    .character-popup { padding: 16px 12px; }
+    .character-grid { grid-template-columns: 1fr; gap: 12px; }
+    .character-card img { height: 145px; }
 
-    .comic-page {
-        border-width: 4px;
-        box-shadow: 5px 5px #000;
-    }
-
-    .site-nav {
-        padding: 8px 10px;
-    }
-
-    .navbar-brand {
-        font-size: 26px;
-    }
-
-    .nav-tag {
-        font-size: 16px;
-    }
-
-    .comic-title h1 {
-        font-size: 38px;
-    }
-
-    .title-caption {
-        font-size: 14px;
-    }
-
-    .header-bottom {
-        font-size: 12px;
-    }
-
-    /* Selection cards become compact horizontal cards */
-
-    body:not(.battle-started) .selection-panel {
-        justify-content: flex-start;
-        padding: 12px;
-    }
-
-    body:not(.battle-started) .selection-panel .fighters {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    body:not(.battle-started) .fighter-button {
-        display: grid;
-
-        grid-template-columns: 105px minmax(0, 1fr);
-        grid-template-rows: auto auto auto;
-
-        min-height: 115px;
-        padding: 6px;
-
-        text-align: left;
-    }
-
-    body:not(.battle-started) .fighter-image-frame {
-        grid-column: 1;
-        grid-row: 1 / 4;
-
-        height: 100px;
-        margin: 0;
-    }
-
-    body:not(.battle-started) .card-number {
-        grid-column: 2;
-        grid-row: 1;
-
-        align-self: start;
-
-        padding: 3px;
-        font-size: 11px;
-    }
-
-    body:not(.battle-started) .fighter-button span {
-        grid-column: 2;
-        grid-row: 2;
-
-        align-self: center;
-        font-size: 18px;
-    }
-
-    body:not(.battle-started) .fighter-button small {
-        grid-column: 2;
-        grid-row: 3;
-
-        font-size: 10px;
-    }
-
-    body:not(.battle-started) .select-label {
-        display: none;
-    }
-
-    .battle-panel {
-        padding: 0 7px 10px;
-    }
-
-    .battle-panel .arena-background {
-        min-height: 285px;
-    }
-
-    .battle-panel .fighter-side {
-        width: 40%;
-        min-height: 250px;
-        padding: 8px 2px;
-    }
-
-    .battle-panel .fighter-frame {
-        height: 185px;
-    }
-
-    .fighter-name {
-        padding: 4px 6px;
-        font-size: 14px;
-    }
-
-    .arena-vs {
-        width: 45px;
-        height: 45px;
-    }
-
-    .arena-vs span {
-        font-size: 20px;
-    }
-
-    .arena-top,
-    .arena-bottom {
-        font-size: 11px;
-    }
-
-    .scoreboard {
-        gap: 10px;
-        padding: 10px 7px;
-        max-width: 100%;
-    }
-
-    .score-box {
-        min-width: 70px;
-        padding: 8px 5px;
-    }
-
-    .score-card h3,
-    .score-box h3 {
-        font-size: 15px;
-    }
-
-    .score-card span,
-    .score-box span {
-        font-size: 38px;
-    }
-
-    .score-versus,
-    .score-vs {
-        font-size: 22px;
-    }
-
-    .panel-heading {
-        font-size: 16px;
-    }
-
-    .gauntlet-stack {
-        gap: 7px;
-    }
-
-    .stones {
-        padding: 6px;
-        font-size: 12px;
-    }
-
-    .doom-burst-word {
-        font-size: 25px;
-    }
-
-    /* Victory popup on phones */
-
-    .win-banner {
-        align-items: center;
-        padding: 10px;
-    }
-
-    .victory-popup {
-        width: 100%;
-        max-height: calc(100dvh - 20px);
-        padding: 7px;
-        border-width: 4px;
-    }
-
-    .victory-content {
-        padding: 25px 10px;
-    }
-
-    .victory-top,
-    .victory-bottom {
-        justify-content: center;
-        font-size: 13px;
-        text-align: center;
-    }
-
-    .victory-star {
-        font-size: 52px;
-    }
-
-    .victory-content p {
-        font-size: 15px;
-    }
-
-    .victory-explosion {
-        font-size: 28px;
-        padding: 9px 20px;
-    }
-
-    #winBanner #resetBtn {
-        width: min(100%, 260px);
-        padding: 11px 18px;
-        font-size: 23px;
-    }
-
-    /* Full-screen battle on phones */
-
-    body.battle-started .battle-panel {
-        padding: 5px;
-    }
-
-    body.battle-started .scoreboard {
-        gap: 7px;
-        padding: 7px 5px;
-        margin: 5px auto;
-    }
-
-    body.battle-started .score-box {
-        min-width: 60px;
-        padding: 6px 4px;
-    }
-
-    body.battle-started .score-card h3,
-    body.battle-started .score-box h3 {
-        font-size: 13px;
-    }
-
-    body.battle-started .score-card span,
-    body.battle-started .score-box span {
-        font-size: 32px;
-    }
-
-    body.battle-started .result-panel h2 {
-        font-size: 20px;
-    }
+    .battle-panel { padding: 0 7px 14px; }
+    .arena-background { min-height: 270px; padding-bottom: 14%; }
+    .arena-top, .arena-bottom { font-size: 11px; }
+    .score-card h3 { font-size: 16px; }
+    .score-card span { font-size: 38px; }
+    .score-versus { font-size: 22px; }
+    .panel-heading { font-size: 16px; }
+    .new-character-btn { width: 100%; font-size: 20px; }
+    .gauntlet-stack { gap: 7px; }
+    .stones { padding: 6px 8px; font-size: 12px; }
 }
 
-/* 30. SHORT LANDSCAPE SCREENS
-========================================================= */
-
-@media (max-height: 650px) and (min-width: 601px) {
-    body.battle-started .battle-panel {
-        padding: 5px;
-    }
-
-    body.battle-started .scoreboard {
-        margin: 4px auto;
-        padding: 7px 15px;
-    }
-
-    body.battle-started .score-card span,
-    body.battle-started .score-box span {
-        font-size: 35px;
-    }
-
-    body.battle-started .arena-top,
-    body.battle-started .arena-bottom {
-        padding: 5px 10px;
-    }
-
-    body.battle-started .fighter-side {
-        min-height: 0;
-    }
-
-    body.battle-started .fighter-frame {
-        height: min(34vh, 220px);
-    }
-
-    body.battle-started .result-panel {
-        margin-top: 3px;
-    }
-
-    body.battle-started .result-panel h2 {
-        padding: 4px;
-        font-size: 19px;
-    }
-}
-
-/* 31. VERY SMALL SCREENS
-========================================================= */
-
-@media (max-width: 360px) {
-    .navbar-brand {
-        font-size: 22px;
-    }
-
-    .nav-tag {
-        font-size: 13px;
-    }
-
-    .fighter-name {
-        font-size: 12px;
-    }
-
-    .arena-vs {
-        width: 38px;
-        height: 38px;
-    }
-
-    .arena-vs span {
-        font-size: 17px;
-    }
-
-    .scoreboard {
-        gap: 5px;
-    }
-
-    .score-card h3,
-    .score-box h3 {
-        font-size: 12px;
-    }
-
-    .score-card span,
-    .score-box span {
-        font-size: 30px;
-    }
-
-    .score-versus,
-    .score-vs {
-        font-size: 18px;
-    }
-}
-
-/* 32. REDUCED MOTION ACCESSIBILITY
-========================================================= */
+/* =========================================
+   18. ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+/* =========================================
+   HOOKS FOR YOUR ORIGINAL script.js
+========================================= */
+
+/* 1. Hide character selection popup when JS adds .battle-started to <body> */
+body.battle-started #characterSelection {
+    display: none;
+}
+
+/* 2. Show character selection popup when .battle-started is removed */
+body:not(.battle-started) #characterSelection {
+    display: flex;
+}
+
+/* 3. Show snap overlay when JS adds .active */
+#snapOverlay.active {
+    display: flex;
+}
+
+/* 4. Match image filename "Iron Man.png" from your JS for battle animations */
+#battleArena:has(#playerImg[src*="Iron Man.png"]):has(#computerImg[src*="Thanos"]) .computer-side #computerImg,
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron Man.png"]) .player-side #playerImg {
+    animation: thanos-dust-out 2.6s ease-in forwards;
+}
+
+#battleArena:has(#playerImg[src*="Iron Man.png"]):has(#computerImg[src*="Thanos"]) .dust-effect {
+    animation: dust-right 2.6s ease-out forwards;
+}
+
+#battleArena:has(#playerImg[src*="Thanos"]):has(#computerImg[src*="Iron Man.png"]) .dust-effect {
+    left: 10%;
+    right: auto;
+    animation: dust-left 2.6s ease-out forwards;
+}
+
+/* 5. Make sure victory popup animates when JS sets display: flex + victory class */
+#winBanner.player-victory,
+#winBanner.computer-victory {
+    display: flex;
+}
+/* =========================================
+   ONE-SCREEN NO-SCROLL BATTLE MODE
+   (Keeps your script.js 100% untouched)
+========================================= */
+
+body.battle-started {
+    padding: 6px;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.battle-started .comic-page {
+    height: calc(100vh - 12px);
+    max-height: calc(100vh - 12px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-width: 5px;
+    box-shadow: 6px 6px 0 #000;
+}
+
+/* Compact navbar & greeting */
+body.battle-started .site-nav {
+    flex-shrink: 0;
+    padding: 6px 14px;
+}
+
+body.battle-started .navbar-brand {
+    font-size: 24px;
+    padding: 2px 10px;
+}
+
+body.battle-started .nav-tag {
+    font-size: 16px;
+}
+
+body.battle-started .container {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px 8px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+body.battle-started .comic-header {
+    flex-shrink: 0;
+    margin: 0 0 6px;
+    padding: 4px 10px;
+    box-shadow: 3px 3px #111;
+}
+
+body.battle-started .comic-header h1 {
+    font-size: clamp(22px, 3vw, 34px);
+    text-shadow: 2px 2px #111;
+    -webkit-text-stroke: 1px #111;
+}
+
+/* Battle panel fills remaining viewport height */
+body.battle-started .battle-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 10px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body.battle-started .battle-panel > .panel-heading {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    font-size: 15px;
+}
+
+/* Compact scoreboard */
+body.battle-started .scoreboard {
+    flex-shrink: 0;
+    max-width: 460px;
+    width: 100%;
+    margin: 6px auto;
+    padding: 4px 12px;
+    box-shadow: 3px 3px #111;
+}
+
+body.battle-started .score-card h3 {
+    font-size: 15px;
+}
+
+body.battle-started .score-card span {
+    font-size: clamp(24px, 3.5vh, 34px);
+    line-height: 1;
+}
+
+body.battle-started .score-versus {
+    font-size: 20px;
+}
+
+/* Arena stretches to fit whatever space is left, never overflowing */
+body.battle-started .battle-arena {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-width: 4px;
+    box-shadow: 4px 4px #111;
+}
+
+body.battle-started .arena-top,
+body.battle-started .arena-bottom {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+body.battle-started .arena-background {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px clamp(8px, 3vw, 24px) 10%;
+    align-items: flex-end;
+}
+
+body.battle-started .fighter-side {
+    height: 100%;
+    min-height: 0;
+    justify-content: flex-end;
+}
+
+body.battle-started .fighter-name {
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    font-size: clamp(12px, 1.8vh, 16px);
+}
+
+body.battle-started .fighter-frame {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+}
+
+body.battle-started .fighter-frame img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Compact battle report & Pick New Character button */
+body.battle-started .result-panel {
+    flex-shrink: 0;
+    margin-top: 6px;
+    border-width: 3px;
+    box-shadow: 3px 3px #111;
+}
+
+body.battle-started .result-panel .panel-heading {
+    padding: 2px 10px;
+    font-size: 13px;
+    border-bottom-width: 3px;
+}
+
+body.battle-started .result-panel h2 {
+    min-height: 0;
+    padding: 6px 8px;
+    font-size: clamp(16px, 2.4vh, 22px);
+}
+
+body.battle-started .battle-controls {
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+
+body.battle-started .new-character-btn {
+    padding: 6px 20px;
+    font-size: clamp(16px, 2.2vh, 20px);
+    border-width: 3px;
+    box-shadow: 3px 3px 0 #111;
+}
+
+/* Hide below-the-fold sections during active combat so zero scrolling occurs */
+body.battle-started .gauntlet-panel,
+body.battle-started .footer {
+    display: none;
+}
+
+/* Extra compact tweak for short laptop screens */
+@media (max-height: 680px) {
+    body.battle-started .action-burst {
+        width: 42px;
+        height: 42px;
+        font-size: 11px;
+    }
+
+    body.battle-started .arena-vs {
+        width: 44px;
+        height: 44px;
+    }
+
+    body.battle-started .arena-vs span {
+        font-size: 17px;
+    }
+}
+/* =========================================
+   UPGRADED COMIC TEXT BOXES & AURAS
+   (Pure CSS — keeps script.js untouched)
+========================================= */
+
+/* 1. Dynamic comic speech bubble under each fighter's nameplate */
+.fighter-side::after {
+    position: relative;
+    z-index: 7;
+    margin-top: 6px;
+    padding: 4px 10px;
+    max-width: 95%;
+    font-family: "Bangers", cursive;
+    font-size: clamp(11px, 1.6vh, 14px);
+    letter-spacing: 1px;
+    text-align: center;
+    background: #fff5df;
+    color: #111;
+    border: 3px solid #111;
+    box-shadow: 3px 3px 0 #111;
+    opacity: 0;
+    transform: scale(0.7);
+    animation: bubble-pop 0.45s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+@keyframes bubble-pop {
+    from { opacity: 0; transform: scale(0.6) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* --- IRON MAN: Gold/Red Repulsor Aura + Quote --- */
+.player-side:has(#playerImg[src*="Iron"])::after,
+.computer-side:has(#computerImg[src*="Iron"])::after {
+    content: "\"I AM IRON MAN!\"";
+    background: #c9232c;
+    color: #ffe36b;
+}
+
+.player-side:has(#playerImg[src*="Iron"]) .fighter-name,
+.computer-side:has(#computerImg[src*="Iron"]) .fighter-name {
+    background: linear-gradient(135deg, #c9232c 0%, #8f141a 100%);
+    color: #ffe36b;
+    border-color: #ffe36b;
+    box-shadow: 0 0 12px #ef7a28, 3px 3px 0 #111;
+}
+
+.player-side:has(#playerImg[src*="Iron"]) .fighter-frame img,
+.computer-side:has(#computerImg[src*="Iron"]) .fighter-frame img {
+    filter: drop-shadow(0 0 14px rgba(239, 122, 40, 0.85))
+            drop-shadow(4px 5px 0 #111);
+}
+
+/* --- CAPTAIN AMERICA: Vibranium Blue/White Aura + Quote --- */
+.player-side:has(#playerImg[src*="CA.png"])::after,
+.computer-side:has(#computerImg[src*="CA.png"])::after {
+    content: "\"I CAN DO THIS ALL DAY.\"";
+    background: #173b69;
+    color: #fff;
+}
+
+.player-side:has(#playerImg[src*="CA.png"]) .fighter-name,
+.computer-side:has(#computerImg[src*="CA.png"]) .fighter-name {
+    background: linear-gradient(135deg, #2461a3 0%, #173b69 100%);
+    color: #fff;
+    border-color: #fff;
+    box-shadow: 0 0 12px #2878bd, 3px 3px 0 #111;
+}
+
+.player-side:has(#playerImg[src*="CA.png"]) .fighter-frame img,
+.computer-side:has(#computerImg[src*="CA.png"]) .fighter-frame img {
+    filter: drop-shadow(0 0 14px rgba(40, 120, 189, 0.85))
+            drop-shadow(4px 5px 0 #111);
+}
+
+/* --- THANOS: Purple/Gold Cosmic Aura + Quote --- */
+.player-side:has(#playerImg[src*="Thanos"])::after,
+.computer-side:has(#computerImg[src*="Thanos"])::after {
+    content: "\"I AM INEVITABLE.\"";
+    background: #4b2369;
+    color: #e9bd4d;
+}
+
+.player-side:has(#playerImg[src*="Thanos"]) .fighter-name,
+.computer-side:has(#computerImg[src*="Thanos"]) .fighter-name {
+    background: linear-gradient(135deg, #5d2b82 0%, #34164a 100%);
+    color: #e9bd4d;
+    border-color: #e9bd4d;
+    box-shadow: 0 0 14px #9b51e0, 3px 3px 0 #111;
+}
+
+.player-side:has(#playerImg[src*="Thanos"]) .fighter-frame img,
+.computer-side:has(#computerImg[src*="Thanos"]) .fighter-frame img {
+    filter: drop-shadow(0 0 16px rgba(155, 81, 224, 0.85))
+            drop-shadow(4px 5px 0 #111);
+}
+
+/* --- DOCTOR DOOM: Latverian Green Aura + Quote --- */
+.player-side:has(#playerImg[src*="Doctor"])::after {
+    content: "\"KNEEL BEFORE DOOM!\"";
+    background: #244a27;
+    color: #c8ff9e;
+    box-shadow: 0 0 12px #79b84d, 3px 3px 0 #111;
+}
+
+.player-side:has(#playerImg[src*="Doctor"]) .fighter-name {
+    background: linear-gradient(135deg, #315b35 0%, #172b1b 100%);
+    color: #e8f2c9;
+    border-color: #8fc85c;
+    box-shadow: 0 0 14px #79b84d, 3px 3px 0 #111;
+}
+
+/* Hide speech bubble while mystery image is showing */
+.fighter-side:has(img[src*="mystery"])::after {
+    display: none;
+}
+
+/* =========================================
+   2. ARENA IMPACT SHAKE & COMIC FLASH
+========================================= */
+
+/* Shake the whole arena right when the clash happens */
+#battleArena:has(#playerImg:not([src*="mystery"])):has(#computerImg:not([src*="mystery"])) {
+    animation: arena-impact-shake 0.45s 0.85s ease-in-out;
+}
+
+@keyframes arena-impact-shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-6px, 3px); }
+    40% { transform: translate(6px, -3px); }
+    60% { transform: translate(-4px, -2px); }
+    80% { transform: translate(4px, 2px); }
+}
+
+/* Comic-book action bursts pulse faster during active fights */
+#battleArena:has(#playerImg:not([src*="mystery"])) .action-burst {
+    animation: clash-burst 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes clash-burst {
+    from { transform: scale(0.95) rotate(-10deg); }
+    to { transform: scale(1.18) rotate(8deg); }
+}
+
+/* Subtle pulsing border on the active battle report box */
+body.battle-started .result-panel {
+    animation: report-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes report-glow {
+    from { box-shadow: 3px 3px 0 #111; }
+    to { box-shadow: 4px 4px 0 #c9232c; }
 }

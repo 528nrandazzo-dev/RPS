@@ -25,19 +25,28 @@ const playerScore = document.getElementById("playerScore");
 const computerScore = document.getElementById("computerScore");
 const roundResult = document.getElementById("roundResult");
 const buttons = document.querySelectorAll("#choiceButtons button");
+const doomBtn = document.getElementById("doomBtn");
 
-// DOCTOR DOOM SPECIAL CHARACTER
+// DOCTOR DOOM UNLOCK (shows button option instead of forcing Doom)
 let doomMode = normalizedName === "doctor doom";
 
-// PLAYER INFINITY STONES
+if (doomMode && doomBtn) {
+    doomBtn.hidden = false;
+}
+
+// PLAYER INFINITY STONES (matches your game.html IDs)
 const playerStones = [
-    "playerGreen",
-    "playerYellow",
-    "playerRed"
+    "snap1",
+    "snap2",
+    "snap3"
 ];
 
 // DETERMINE WINNER
 function determineWinner(playerChoice, computerChoice) {
+
+    if (playerChoice === "Doctor Doom") {
+        return "The Player Wins!";
+    }
 
     if (playerChoice === computerChoice) {
         return "The game is a tie!";
@@ -57,16 +66,20 @@ function determineWinner(playerChoice, computerChoice) {
 // ADD AN INFINITY STONE
 function roundWon() {
 
-    if (stonesWon >= 3) {
+    if (stonesWon >= playerStones.length) {
         return;
     }
 
-    document.getElementById(playerStones[stonesWon]).checked = true;
+    const stoneEl = document.getElementById(playerStones[stonesWon]);
+
+    if (stoneEl) {
+        stoneEl.checked = true;
+    }
 
     stonesWon++;
 
     // SNAP WHEN ALL THREE EXTRA STONES ARE FILLED
-    if (stonesWon === 3) {
+    if (stonesWon === playerStones.length) {
 
         const snap = document.getElementById("snapOverlay");
 
@@ -89,26 +102,19 @@ function playRound(playerChoice) {
 
     animationLocked = true;
 
-    let computerChoice;
-
     const choices = ["CA", "Iron Man", "Thanos"];
 
-    computerChoice =
+    const computerChoice =
         choices[Math.floor(Math.random() * choices.length)];
 
-    // DOCTOR DOOM ALWAYS WINS
-    if (doomMode) {
-        playerChoice = "Doctor Doom";
-    }
-
-    // UPDATE CHARACTER IMAGES
+    // UPDATE CHARACTER IMAGES (uses whichever button you clicked)
     playerImage.src = "images/" + playerChoice + ".png";
     computerImage.src = "images/" + computerChoice + ".png";
 
-    // DETERMINE ROUND RESULT
+    // DETERMINE ROUND RESULT (Doom always wins when chosen)
     let result;
 
-    if (doomMode) {
+    if (playerChoice === "Doctor Doom") {
         result = "The Player Wins!";
     } else {
         result = determineWinner(playerChoice, computerChoice);
@@ -243,7 +249,10 @@ function resetGame() {
     stonesWon = 0;
 
     playerStones.forEach(function(stone) {
-        document.getElementById(stone).checked = false;
+        const stoneEl = document.getElementById(stone);
+        if (stoneEl) {
+            stoneEl.checked = false;
+        }
     });
 
     // REMOVE SNAP EFFECT
