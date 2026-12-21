@@ -1695,3 +1695,181 @@ body.battle-started .result-panel {
     from { box-shadow: 3px 3px 0 #111; }
     to { box-shadow: 4px 4px 0 #c9232c; }
 }
+/* =========================================
+POP-UP CHARACTER CARDS (ADD TO BOTTOM)
+========================================= */
+
+/* Reset fix */
+* {
+    box-sizing: border-box;
+}
+
+/* Staggered pop-up entrance for each card */
+.character-card {
+    animation: card-pop-up 0.45s cubic-bezier(0.2, 1.5, 0.5, 1) backwards;
+    transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.5, 1),
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.character-card:nth-child(1) { animation-delay: 0.08s; }
+.character-card:nth-child(2) { animation-delay: 0.16s; }
+.character-card:nth-child(3) { animation-delay: 0.24s; }
+.character-card:nth-child(4) { animation-delay: 0.32s; }
+
+/* Bigger pop on hover */
+.character-card:hover:not(:disabled) {
+    transform: translateY(-12px) scale(1.06) rotate(-1.5deg);
+    background: #ffe9a8;
+    box-shadow: 10px 14px 0 #111;
+    z-index: 5;
+}
+
+.character-card.doom-card:hover:not(:disabled) {
+    background: #c8d9ac;
+    box-shadow: 10px 14px 0 #172b1b;
+}
+
+@keyframes card-pop-up {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* =========================================
+SECRET WARS (2015) CHARACTER CARDS
+(ADD TO THE VERY BOTTOM OF style.css)
+========================================= */
+
+.character-card {
+    position: relative;
+    overflow: hidden;
+    background-color: #16161a;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px),
+        linear-gradient(165deg, #2a2a32 0%, #111114 55%, #2b0f12 100%);
+    background-size: 7px 7px, 100% 100%;
+    color: #fff;
+    border: 4px solid #000;
+    box-shadow: 0 0 0 2px #f5e8ce inset, 7px 7px 0 #000;
+    padding: 14px 12px 12px;
+    animation: card-pop-up 0.45s cubic-bezier(0.2, 1.5, 0.5, 1) backwards;
+    transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.5, 1),
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* Secret Wars comic corner stripe */
+.character-card::before {
+    content: "BATTLEWORLD";
+    position: absolute;
+    top: 10px;
+    left: -28px;
+    z-index: 3;
+    transform: rotate(-38deg);
+    background: #e3242b;
+    color: #ffe36b;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    padding: 2px 32px;
+    font-family: "Bangers", cursive;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 2px 0 #000;
+    pointer-events: none;
+}
+
+/* Dramatic spotlight behind the character */
+.character-card img {
+    position: relative;
+    z-index: 1;
+    height: 185px;
+    padding: 6px;
+    background: radial-gradient(circle, rgba(255, 227, 107, 0.35) 0%, rgba(227, 36, 43, 0.2) 48%, transparent 72%);
+    filter: drop-shadow(0 6px 0 #000) contrast(1.08);
+}
+
+/* High-contrast Secret Wars title typography */
+.character-card strong {
+    position: relative;
+    z-index: 2;
+    font-size: 27px;
+    letter-spacing: 1.8px;
+    color: #ffe36b;
+    -webkit-text-stroke: 1px #000;
+    text-shadow: 3px 3px 0 #000;
+    transform: skewX(-6deg);
+}
+
+.character-card small {
+    position: relative;
+    z-index: 2;
+    color: #e5e5e5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 0 #000;
+}
+
+/* Skewed comic action ribbon button */
+.character-card .select-text {
+    position: relative;
+    z-index: 2;
+    background: #e3242b;
+    color: #fff;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    font-size: 19px;
+    letter-spacing: 1.8px;
+    transform: skewX(-6deg);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hero/Villain hover flare */
+.character-card:hover:not(:disabled) {
+    transform: translateY(-12px) scale(1.06) rotate(-1.5deg);
+    background-image:
+        radial-gradient(rgba(255, 227, 107, 0.22) 1px, transparent 1.5px),
+        linear-gradient(165deg, #3c171b 0%, #111114 55%, #0e223d 100%);
+    border-color: #ffe36b;
+    box-shadow: 0 0 0 2px #000 inset, 10px 14px 0 #e3242b, 14px 18px 0 #000;
+    z-index: 5;
+}
+
+.character-card:hover:not(:disabled) .select-text {
+    background: #ffe36b;
+    color: #111;
+}
+
+/* Doctor Doom — God Emperor edition */
+.character-card.doom-card {
+    background-image:
+        radial-gradient(rgba(143, 200, 92, 0.2) 1px, transparent 1.5px),
+        linear-gradient(165deg, #1f3320 0%, #0d140e 55%, #2a3022 100%);
+    box-shadow: 0 0 0 2px #8fc85c inset, 7px 7px 0 #000;
+}
+
+.character-card.doom-card::before {
+content: "LATVERIA KING";
+    background: #315b35;
+    color: #e6ffcf;
+}
+
+.character-card.doom-card strong {
+    color: #b7ef86;
+}
+
+.character-card.doom-card .select-text {
+    background: #315b35;
+    color: #fff;
+}
+
+.character-card.doom-card:hover:not(:disabled) {
+    border-color: #8fc85c;
+    box-shadow: 0 0 0 2px #000 inset, 10px 14px 0 #315b35, 14px 18px 0 #000;
+}

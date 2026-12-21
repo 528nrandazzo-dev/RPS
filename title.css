@@ -7,416 +7,261 @@
 
 body {
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     overflow: hidden;
     background: #100a16;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Bangers', cursive;
     padding: 12px;
-}
-
-/* COMIC COVER */
-
-.comic-cover {
-    width: min(100%, 950px);
-    height: min(96vh, 850px);
-    min-height: 0;
-    position: relative;
-    overflow: hidden;
-    border: 7px solid #080609;
-    outline: 3px solid #c49a43;
-
-    background:
-        radial-gradient(circle, #ffffff20 1px, transparent 2px),
-        linear-gradient(145deg, #76152c, #310e25 48%, #100c24);
-
-    background-size: 7px 7px, cover;
-
-    box-shadow:
-        0 0 0 5px #1b111e,
-        0 0 35px #a51d40;
-}
-
-/* TOP BAR */
-
-.top-bar {
-    height: 42px;
-    background: #0b090c;
-    border-bottom: 4px solid #c49a43;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 15px;
-    color: white;
-    font-size: clamp(12px, 2vw, 19px);
-    letter-spacing: 2px;
-}
-
-.top-bar span:first-child {
-    background: #b51f36;
-    padding: 3px 9px;
-    font-family: 'Black Ops One', cursive;
+    font-family: 'Bangers', cursive;
 }
 
 /* MAIN COVER */
 
-.cover-content {
-    height: calc(100% - 76px);
+.comic-cover {
+    width: min(100%, 1100px);
+    height: min(96vh, 850px);
     position: relative;
-    text-align: center;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    isolation: isolate;
+
+    border: 7px solid #080609;
+    outline: 3px solid #c49a43;
+
+    background:
+        linear-gradient(#16091b33, #10071955),
+        url("images/secret-wars-bg.jpg") center / cover no-repeat;
+
+    box-shadow: 0 0 35px #a51d40;
 }
 
-.universe {
-    margin-top: 13px;
-    color: #e8c36c;
-    font-size: clamp(15px, 2.4vw, 23px);
-    letter-spacing: 5px;
-    text-shadow: 2px 2px black;
-}
+/* BACKGROUND LAYER */
 
-/* TITLE */
-
-h1 {
-    position: relative;
-    z-index: 3;
-    margin-top: 5px;
-    font-size: clamp(60px, 10vw, 105px);
-    line-height: .77;
-    color: white;
-    transform: rotate(-3deg);
-    -webkit-text-stroke: 3px black;
-    text-shadow:
-        5px 5px 0 #a51d36,
-        9px 9px 0 black;
-}
-
-h1 span {
-    display: block;
-    color: #e8c36c;
-    margin-top: 12px;
-}
-
-.secret-wars {
-    position: relative;
-    z-index: 4;
-    background: #b51f36;
-    border: 4px solid #080609;
-    outline: 2px solid #e8c36c;
-    color: white;
-    font-family: 'Black Ops One', cursive;
-    font-size: clamp(18px, 3vw, 30px);
-    letter-spacing: 6px;
-    padding: 5px 35px;
-    margin-top: 13px;
-    transform: skew(-8deg);
-}
-
-/* CHARACTER ART */
-
-.character-art {
-    position: relative;
-    width: 90%;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    margin-top: -5px;
-}
-
-.character-art img {
+.comic-cover::before {
+    content: "";
     position: absolute;
-    bottom: 0;
-    height: 100%;
-    width: 34%;
-    object-fit: contain;
-    object-position: bottom;
-    filter: drop-shadow(5px 5px 5px #000);
-    transition: transform .3s;
+    inset: 0;
+    z-index: 0;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    transition: opacity .45s ease, transform .7s ease;
+    pointer-events: none;
 }
 
-.ironman {
-    left: 2%;
+.comic-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     z-index: 1;
+    background: linear-gradient(
+        180deg,
+        #00000055,
+        transparent 45%,
+        #00000088
+    );
+    pointer-events: none;
 }
 
-.captain {
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-}
+/* TOP BLACK NAVBAR */
 
-.thanos {
-    right: 2%;
-    z-index: 1;
-}
-
-/* COMIC TEXT */
-
-.battle-text {
+.top-bar {
     position: relative;
     z-index: 5;
-    color: white;
-    font-size: clamp(19px, 3.5vw, 31px);
-    letter-spacing: 4px;
-    text-shadow: 3px 3px black;
-    margin-bottom: 8px;
-}
+    height: 65px;
+    width: 100%;
 
-.battle-text span {
-    color: #e8c36c;
-}
-
-/* PLAY BUTTON */
-
-.play-area {
-    position: relative;
-    z-index: 6;
-    margin-bottom: 12px;
-}
-
-.play-button {
-    display: inline-block;
-    text-decoration: none;
-    color: #130b12;
-    background: #e8c36c;
-    border: 5px solid black;
-    outline: 2px solid white;
-    padding: 9px 40px;
-    font-size: clamp(24px, 4vw, 38px);
-    letter-spacing: 3px;
-    transform: skew(-5deg);
-    box-shadow: 6px 6px 0 black;
-    transition: .2s;
-}
-
-.play-button:hover {
-    background: white;
-    color: #a51d36;
-    transform: scale(1.08) skew(-5deg);
-    box-shadow: 0 0 25px #e8c36c;
-}
-
-/* BOTTOM BAR */
-
-.bottom-bar {
-    height: 34px;
     background: #09070c;
-    border-top: 3px solid #c49a43;
-    color: #e8c36c;
+    border-bottom: 4px solid #c49a43;
+
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: clamp(11px, 2vw, 17px);
-    letter-spacing: 3px;
+    justify-content: center;
 }
 
-/* ISSUE NUMBER */
+.nav-title {
+    color: #ffd75e;
+    font-size: clamp(25px, 4vw, 43px);
+    letter-spacing: 5px;
 
-.issue-circle {
+    -webkit-text-stroke: 1.5px black;
+
+    text-shadow:
+        3px 3px #a51d36,
+        5px 5px black;
+}
+
+/* CHARACTER AREA */
+
+.character-art {
     position: absolute;
-    top: 55px;
-    right: 12px;
-    z-index: 7;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #e8c36c;
-    color: black;
-    border: 3px solid black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-    transform: rotate(10deg);
-}
+    z-index: 3;
 
-/* SMALL SCREENS */
+    top: 65px;
+    bottom: 100px;
+    left: 0;
 
-@media (max-width: 600px) {
+    width: 100%;
 
-    .comic-cover {
-        height: 96vh;
-        border-width: 4px;
-    }
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    justify-items: center;
 
-    .top-bar {
-        padding: 0 5px;
-        letter-spacing: 0;
-    }
-
-    .universe {
-        letter-spacing: 2px;
-    }
-
-    .secret-wars {
-        letter-spacing: 3px;
-        padding: 5px 15px;
-    }
-
-    .character-art {
-        width: 100%;
-    }
-
-    .character-art img {
-        width: 37%;
-    }
-
-    .battle-text {
-        letter-spacing: 2px;
-    }
-
-    .play-button {
-        padding: 8px 25px;
-    }
-
-    .bottom-bar {
-        letter-spacing: 1px;
-    }
-}
-
-/* CHARACTER HOVER EFFECTS */
-
-.comic-cover {
-    transition: background .4s, box-shadow .4s;
-}
-
-/* IRON MAN */
-
-.comic-cover:has(.ironman-card:hover) {
-    background:
-        radial-gradient(circle at 20% 55%, #ff9d24, transparent 40%),
-        linear-gradient(135deg, #a81720, #390b12 75%);
-    box-shadow: 0 0 35px #ff4b19;
-}
-
-.ironman-card:hover img {
-    filter:
-        drop-shadow(0 0 15px #ff8c24)
-        drop-shadow(0 0 30px #ff3010);
-    transform: scale(1.12);
-}
-
-/* CAPTAIN AMERICA */
-
-.comic-cover:has(.captain-card:hover) {
-    background:
-        radial-gradient(circle at 50% 55%, #3479dc, transparent 45%),
-        linear-gradient(135deg, #102e70, #101426 75%);
-    box-shadow: 0 0 35px #287bff;
-}
-
-.captain-card:hover img {
-    filter:
-        drop-shadow(0 0 15px #4ca4ff)
-        drop-shadow(0 0 30px white);
-    transform: translateX(-50%) scale(1.12);
-}
-
-/* THANOS */
-
-.comic-cover:has(.thanos-card:hover) {
-    background:
-        radial-gradient(circle at 80% 55%, #7135c9, transparent 45%),
-        linear-gradient(135deg, #25104d, #080719 75%);
-    box-shadow: 0 0 35px #873bff;
-}
-
-.thanos-card:hover img {
-    filter:
-        drop-shadow(0 0 15px #a34bff)
-        drop-shadow(0 0 30px #e4b84d);
-    transform: scale(1.12);
+    padding: 12px;
 }
 
 /* CHARACTER CARDS */
 
 .character {
     height: 100%;
-    width: 34%;
-    position: absolute;
-    bottom: 0;
+    width: 100%;
+    min-width: 0;
+
     display: flex;
-    justify-content: center;
     align-items: flex-end;
+    justify-content: center;
+
     cursor: pointer;
-    z-index: 2;
 }
 
-.ironman-card {
-    left: 2%;
-}
-
-.captain-card {
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.thanos-card {
-    right: 2%;
-}
+/* CHARACTER IMAGES */
 
 .character img {
-    position: static;
+    display: block;
+
     width: 100%;
     height: 100%;
+    max-width: 250px;
+
     object-fit: contain;
-    object-position: bottom;
-    transition: .3s;
+    object-position: center bottom;
+
+    filter: drop-shadow(5px 5px 8px black);
+
+    transition: transform .35s ease, filter .35s ease;
+}
+
+/* HOVER ANIMATIONS */
+
+.ironman-card:hover img {
+    transform: scale(1.1) translateY(-8px);
+    filter: drop-shadow(0 0 20px #ff571b);
 }
 
 .captain-card:hover img {
-    transform: scale(1.12);
+    transform: scale(1.1) translateY(-8px);
+    filter: drop-shadow(0 0 20px #287bff);
 }
 
-/* SMOOTH COVER TRANSITION */
-
-.comic-cover {
-    transition: background .5s ease, box-shadow .5s ease;
+.thanos-card:hover img {
+    transform: scale(1.1) translateY(-8px);
+    filter: drop-shadow(0 0 20px #963bff);
 }
 
-/* HIDE CHECKBOX */
-
-#rules-toggle {
-    display: none;
+.doom-card:hover img {
+    transform: scale(1.1) translateY(-8px);
+    filter: drop-shadow(0 0 20px #20c879);
 }
 
-/* HOW TO PLAY BUTTON */
+/* CHARACTER BACKGROUNDS */
+
+.comic-cover:has(.ironman-card:hover)::before {
+    background-image: url("images/ironman-comic-bg.jpg");
+    opacity: 1;
+    transform: none;
+}
+
+.comic-cover:has(.captain-card:hover)::before {
+    background-image: url("images/captain-comic-bg.jpg");
+    opacity: 1;
+    transform: none;
+}
+
+.comic-cover:has(.thanos-card:hover)::before {
+    background-image: url("images/thanos-comic-bg.jpg");
+    opacity: 1;
+    transform: none;
+}
+
+.comic-cover:has(.doom-card:hover)::before {
+    background-image: url("images/doom-comic-bg.jpg");
+    opacity: 1;
+    transform: none;
+}
+
+/* PLAY BUTTONS */
+
+.play-area {
+    position: absolute;
+    z-index: 6;
+
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.play-button,
+.how-button {
+    display: inline-block;
+
+    padding: 11px 28px;
+
+    font-family: 'Bangers', cursive;
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 2px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    border: 4px solid black;
+    box-shadow: 5px 5px black;
+
+    transition: .2s;
+}
+
+.play-button {
+    background: #e8c36c;
+    color: #130b12;
+    outline: 2px solid white;
+}
 
 .how-button {
     background: #a51d36;
     color: white;
-    border: 4px solid black;
     outline: 2px solid #e8c36c;
-    padding: 10px 25px;
-    font-family: 'Bangers', cursive;
-    font-size: clamp(20px, 3vw, 30px);
-    letter-spacing: 2px;
-    cursor: pointer;
-    box-shadow: 5px 5px black;
-    transition: .2s;
 }
 
+.play-button:hover,
 .how-button:hover {
-    background: #e8c36c;
-    color: black;
-    transform: scale(1.08);
+    transform: translateY(-5px) scale(1.05);
+    background: white;
+    color: #a51d36;
 }
 
-/* POPUP */
+/* RULES POPUP */
+
+#rules-toggle {
+    display: none;
+}
 
 .rules-overlay {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 100;
+
     background: #000000dc;
+
     justify-content: center;
     align-items: center;
     padding: 15px;
@@ -426,28 +271,31 @@ h1 span {
     display: flex;
 }
 
-/* POPUP BOX */
-
 .rules-box {
     position: relative;
     width: 100%;
     max-width: 600px;
     max-height: 90vh;
     overflow-y: auto;
+
     background:
         radial-gradient(circle, #ffffff15 1px, transparent 2px),
         linear-gradient(145deg, #76152c, #160d27);
+
     background-size: 7px 7px, cover;
+
     border: 6px solid black;
     outline: 3px solid #e8c36c;
+
     padding: 25px;
     text-align: center;
+
     box-shadow: 0 0 35px #a51d36;
 }
 
 .rules-box h2 {
     font-size: clamp(35px, 7vw, 55px);
-    color: #e8c36c;
+    color: #ffd75e;
     text-shadow: 3px 3px black;
 }
 
@@ -457,8 +305,6 @@ h1 span {
     letter-spacing: 2px;
     margin: 10px 0 20px;
 }
-
-/* MATCHUPS */
 
 .matchup {
     background: #100b17e8;
@@ -486,31 +332,32 @@ h1 span {
 }
 
 .matchup small {
-    color: #e8c36c;
+    color: #ffd75e;
     letter-spacing: 1px;
     font-size: 11px;
 }
 
 .rules-footer {
-    color: #e8c36c;
+    color: #ffd75e;
     font-size: 23px;
     margin-top: 18px;
 }
-
-/* CLOSE BUTTON */
 
 .close-button {
     position: absolute;
     top: 8px;
     right: 10px;
+
     background: #a51d36;
     color: white;
+
     border: 3px solid black;
     width: 35px;
     height: 35px;
-    font-family: 'Bangers', cursive;
+
     font-size: 22px;
     cursor: pointer;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -520,23 +367,578 @@ h1 span {
     background: #e8c36c;
     color: black;
 }
-/* BLACK OUTLINE AROUND GOLD TEXT */
 
-/* EXTRA VISIBLE GOLD TEXT */
+/* TABLETS */
 
-.universe,
-h1 span,
-.secret-wars,
-.bottom-bar,
-.battle-text span,
-.rules-box h2,
-.rules-footer,
-.matchup small {
-    color: #ffd75e;
-    -webkit-text-stroke: 2px #000;
-    paint-order: stroke fill;
-    text-shadow:
-        3px 3px 0 #000,
-        5px 5px 0 #000,
-        0 0 8px #ffcf45;
+@media (max-width: 750px) {
+    .character img {
+        max-width: 190px;
+    }
+
+    .character-art {
+        padding: 5px;
+    }
+
+    .play-area {
+        gap: 12px;
+    }
+}
+
+/* PHONES */
+
+@media (max-width: 550px) {
+    body {
+        padding: 5px;
+    }
+
+    .comic-cover {
+        height: 96vh;
+        border-width: 4px;
+    }
+
+    .top-bar {
+        height: 55px;
+    }
+
+    .nav-title {
+        font-size: clamp(21px, 6vw, 30px);
+        letter-spacing: 2px;
+    }
+
+    .character-art {
+        top: 55px;
+        bottom: 110px;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+
+        padding: 5px;
+    }
+
+    .character img {
+        max-width: 155px;
+    }
+
+    .play-area {
+        bottom: 15px;
+        gap: 10px;
+    }
+
+    .play-button,
+    .how-button {
+        padding: 9px 12px;
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+}
+
+/* SMALL SCREEN HEIGHTS */
+
+@media (max-height: 600px) and (min-width: 551px) {
+    .top-bar {
+        height: 48px;
+    }
+
+    .character-art {
+        top: 48px;
+        bottom: 75px;
+    }
+
+    .play-area {
+        bottom: 10px;
+    }
+
+    .play-button,
+    .how-button {
+        padding: 6px 20px;
+        font-size: 21px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* =====================================
+   FINAL RESPONSIVE COMIC BACKGROUND FIX
+   This section replaces the conflicting
+   background rules above it.
+===================================== */
+
+/* Keep the page fitted to the visible screen */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* The comic frame is the boundary for every background */
+.comic-cover {
+    width: min(100%, 1100px);
+    height: min(96vh, 850px);
+    height: min(96dvh, 850px);
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    /* The image itself is displayed on the clipped layer below */
+    background-color: #100719;
+    background-image: none;
+}
+
+/* Default Secret Wars image and all hover images use this same layer */
+.comic-cover::before {
+    content: "";
+    position: absolute;
+
+    /* Start directly BELOW the 65px black navbar */
+    top: 65px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 0;
+    background-image: url("images/secret-wars-bg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transform: none;
+    transition: background-image .25s ease, opacity .25s ease;
+    pointer-events: none;
+}
+
+/* Darken artwork slightly so the characters and buttons remain clear */
+.comic-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        #00000035,
+        transparent 42%,
+        #00000055
+    );
+    pointer-events: none;
+}
+
+/* Character-specific comic backgrounds */
+.comic-cover:has(.ironman-card:hover)::before {
+    background-image: url("images/ironman-comic-bg.jpg");
+}
+
+.comic-cover:has(.captain-card:hover)::before {
+    background-image: url("images/captain-comic-bg.jpg");
+}
+
+.comic-cover:has(.thanos-card:hover)::before {
+    background-image: url("images/thanos-comic-bg.jpg");
+}
+
+.comic-cover:has(.doom-card:hover)::before {
+    background-image: url("images/doom-comic-bg.jpg");
+}
+
+/* Keep foreground content above the background layers */
+.top-bar {
+    position: relative;
+    z-index: 5;
+}
+
+.character-art {
+    z-index: 3;
+    min-width: 0;
+    min-height: 0;
+}
+
+.character {
+    min-width: 0;
+    min-height: 0;
+}
+
+.character img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.play-area {
+    z-index: 6;
+}
+
+/* Phones: preserve the entire image inside the smaller comic frame */
+@media (max-width: 550px) {
+    body {
+        padding: 5px;
+    }
+
+    .comic-cover {
+        width: 100%;
+        height: calc(100vh - 10px);
+        height: calc(100dvh - 10px);
+        background-color: #100719;
+    }
+
+    .comic-cover::before {
+        top: 65px;
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* Short landscape screens */
+@media (max-height: 600px) {
+    .comic-cover {
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
+    }
+}
+
+
+/* =========================================
+   FINAL LARGE + SMALL SCREEN RESPONSIVE FIX
+   ========================================= */
+
+/* The navbar and background always share the same measured top edge. */
+.comic-cover {
+    --nav-height: 65px;
+    width: min(calc(100vw - 24px), 1100px);
+    height: min(calc(100dvh - 24px), 850px);
+}
+
+.top-bar {
+    height: var(--nav-height);
+    flex: 0 0 var(--nav-height);
+}
+
+.comic-cover::before {
+    top: var(--nav-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-size: cover;
+    background-position: center center;
+}
+
+/* Keep the character grid below the navbar at every size. */
+.character-art {
+    top: var(--nav-height);
+    min-height: 0;
+}
+
+/* Mid-size screens: give the art and buttons room to breathe. */
+@media (max-width: 900px) {
+    .comic-cover {
+        width: calc(100vw - 16px);
+        height: calc(100dvh - 16px);
+    }
+
+    .character-art {
+        padding: 8px;
+    }
+
+    .character img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+}
+
+/* Phones and narrow screens. */
+@media (max-width: 550px) {
+    .comic-cover {
+        --nav-height: 55px;
+        width: calc(100vw - 10px);
+        height: calc(100dvh - 10px);
+    }
+
+    .top-bar {
+        height: var(--nav-height);
+    }
+
+    .comic-cover::before {
+        top: var(--nav-height);
+        background-size: cover;
+        background-position: center center;
+    }
+
+    .character-art {
+        top: var(--nav-height);
+        bottom: 110px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        padding: 5px;
+    }
+
+    .character img {
+        width: 100%;
+        height: 100%;
+        max-width: 155px;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .play-area {
+        bottom: 12px;
+        gap: 8px;
+    }
+}
+
+/* Short screens, including phones held sideways.
+   This comes last so it also updates the background's navbar offset. */
+@media (max-height: 600px) {
+    .comic-cover {
+        --nav-height: 48px;
+        height: calc(100dvh - 12px);
+    }
+
+    .top-bar {
+        height: var(--nav-height);
+    }
+
+    .comic-cover::before {
+        top: var(--nav-height);
+    }
+
+    .character-art {
+        top: var(--nav-height);
+        bottom: 72px;
+    }
+
+    .play-area {
+        bottom: 8px;
+    }
+}
+/* =========================================
+LOCK HOVER BACKGROUNDS INSIDE COMIC BOX
+(ADD TO THE VERY BOTTOM OF style.css)
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.comic-cover {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #100719;
+    background-image: none;
+}
+
+/* Single clipped background layer strictly inside the frame */
+.comic-cover::before {
+    content: "";
+    position: absolute;
+    top: var(--nav-height, 65px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+
+    background-color: #100719;
+    background-image: url("images/secret-wars-bg.jpg");
+    background-position: center center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+/* Keep the overlay strictly inside the frame too */
+.comic-cover::after {
+    content: "";
+    position: absolute;
+    top: var(--nav-height, 65px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Lock each hover comic to the exact same frame & sizing */
+.comic-cover:has(.ironman-card:hover)::before {
+    background-image: url("images/ironman-comic-bg.jpg");
+    background-size: 100% 100%;
+    background-position: center center;
+    transform: none;
+}
+
+.comic-cover:has(.captain-card:hover)::before {
+    background-image: url("images/captain-comic-bg.jpg");
+    background-size: 100% 100%;
+    background-position: center center;
+    transform: none;
+}
+
+.comic-cover:has(.thanos-card:hover)::before {
+    background-image: url("images/thanos-comic-bg.jpg");
+    background-size: 100% 100%;
+    background-position: center center;
+    transform: none;
+}
+
+.comic-cover:has(.doom-card:hover)::before {
+    background-image: url("images/doom-comic-bg.jpg");
+    background-size: 100% 100%;
+    background-position: center center;
+    transform: none;
+}
+/* Hide Doctor Doom until unlocked */
+#doomCard[hidden] {
+    display: none !important;
+}
+
+/* Keep the grid evenly spaced with 3 cards OR 4 cards */
+.character-art {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+/* Keep Doctor Doom hidden until unlocked (no JS changes needed) */
+#doomCard[hidden] {
+    display: none !important;
+}
+
+/* Keep the 3 remaining cards evenly spaced when Doom is hidden */
+.character-art {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+/* =========================================
+MAKE ALL CHARACTERS THE SAME SIZE ON FRONT
+(ADD TO THE VERY BOTTOM OF title.css)
+========================================= */
+
+.character {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 8px;
+}
+
+.character img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 240px !important;
+    max-height: 460px !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+}
+
+/* Keep them matched on tablets */
+@media (max-width: 750px) {
+    .character img {
+        max-width: 180px !important;
+        max-height: 360px !important;
+    }
+}
+
+/* Keep them matched on phones */
+@media (max-width: 550px) {
+    .character img {
+        max-width: 145px !important;
+        max-height: 220px !important;
+    }
+}
+/* =========================================
+FORCE ALL CHARACTERS TO THE SAME HEIGHT
+(ADD TO THE VERY BOTTOM OF title.css)
+========================================= */
+
+.character {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 6px !important;
+}
+
+.character img {
+    height: 380px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+}
+
+/* Tablets */
+@media (max-width: 750px) {
+    .character img {
+        height: 280px !important;
+    }
+}
+
+/* Phones */
+@media (max-width: 550px) {
+    .character img {
+        height: 185px !important;
+    }
+}
+/* =========================================
+FIX DOCTOR DOOM SIZE & VISIBILITY
+(ADD TO THE VERY BOTTOM OF title.css)
+========================================= */
+
+/* Keep Doctor Doom hidden until unlocked (overrides display: flex !important) */
+#doomCard[hidden],
+.doom-card[hidden] {
+    display: none !important;
+}
+
+/* Match Doctor Doom's size and alignment when unlocked */
+.doom-card {
+    width: 100% !important;
+    height: 100% !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+}
+
+.doom-card img {
+    height: 380px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+}
+/* =========================================
+SCALE DOCTOR DOOM UP TO MATCH OTHERS
+(ADD TO THE VERY BOTTOM OF title.css)
+========================================= */
+
+.doom-card img {
+    transform: scale(1.25) !important;
+    transform-origin: center bottom !important;
+}
+
+/* Keep his hover pop bigger than his base scale */
+.doom-card:hover img {
+    transform: scale(1.35) translateY(-8px) !important;
 }

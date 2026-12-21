@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secret Wars | Avengers Battle</title>
+
+    <title>Avengers Battle World</title>
 
     <link rel="stylesheet" href="title.css">
 
@@ -15,120 +16,112 @@
 
     <div class="comic-cover">
 
-        <div class="top-bar">
-            <span>MARVEL</span>
-            <span>SECRET WARS</span>
-            <span>2015 • ISSUE #001</span>
-        </div>
+        <!-- TOP NAVIGATION -->
 
-        <div class="cover-content">
+        <nav class="top-bar">
+            <div class="nav-title">AVENGERS BATTLE WORLD</div>
+        </nav>
 
-            <div class="universe">THE FATE OF THE UNIVERSE</div>
+        <!-- CHARACTERS -->
 
-            <h1>
-                AVENGERS
-                <span>BATTLE WORLD</span>
-            </h1>
+        <div class="character-art">
 
-            <div class="secret-wars">SECRET WARS</div>
-
-          
-<div class="character-art">
-
-    <div class="character ironman-card">
-        <img src="images/Iron Man.png" alt="Iron Man">
-    </div>
-
-    <div class="character captain-card">
-        <img src="images/CA.png" alt="Captain America">
-    </div>
-
-    <div class="character thanos-card">
-        <img src="images/Thanos.png" alt="Thanos">
-    </div>
-
-</div>
-
-
-            <div class="battle-text">
-                THREE WARRIORS.
-                <span>ONE FINAL BATTLE.</span>
+            <div class="character ironman-card">
+                <img src="images/Iron Man.png" alt="Iron Man">
             </div>
 
-         
-<div class="play-area">
+            <div class="character captain-card">
+                <img src="images/CA.png" alt="Captain America">
+            </div>
 
-    <a href="game.html" class="play-button">
-        READY TO PLAY!
-    </a>
+            <div class="character thanos-card">
+                <img src="images/Thanos.png" alt="Thanos">
+            </div>
 
-    <label for="rules-toggle" class="how-button">
-        HOW TO PLAY?
-    </label>
+            <!-- DOCTOR DOOM (Hidden until unlocked) -->
+            <div class="character doom-card" id="doomCard" hidden>
+                <img src="images/Doctor Doom.png" alt="Doctor Doom">
+            </div>
 
-</div>
-
-<input type="checkbox" id="rules-toggle">
-
-<div class="rules-overlay">
-
-    <div class="rules-box">
-
-        <label for="rules-toggle" class="close-button">X</label>
-
-        <h2>HOW TO PLAY!</h2>
-
-        <p class="rules-intro">
-            THREE HEROES. THREE MATCHUPS. ONE WINNER.
-        </p>
-
-        <div class="matchup">
-            <h3>IRON MAN <span>BEATS</span> THANOS</h3>
-            <p>
-                Iron Man's intelligence and advanced armor
-                give him the advantage against Thanos.
-            </p>
-            <small>INSPIRED BY: AVENGERS: ENDGAME</small>
         </div>
 
-        <div class="matchup">
-            <h3>THANOS <span>BEATS</span> CAPTAIN AMERICA</h3>
-            <p>
-                Thanos' incredible strength and durability
-                overpower Captain America's fighting skills.
-            </p>
-            <small>INSPIRED BY: AVENGERS: ENDGAME</small>
+        <!-- BUTTONS -->
+
+        <div class="play-area">
+
+            <a href="game.html" class="play-button">
+                READY TO START!
+            </a>
+
+            <label for="rules-toggle" class="how-button">
+                HOW TO PLAY?
+            </label>
+
         </div>
 
-        <div class="matchup">
-            <h3>CAPTAIN AMERICA <span>BEATS</span> IRON MAN</h3>
-            <p>
-                Captain America's shield and determination
-                give him the edge over Iron Man.
-            </p>
-            <small>INSPIRED BY: CAPTAIN AMERICA: CIVIL WAR</small>
-        </div>
+        <!-- RULES POPUP -->
 
-        <p class="rules-footer">
-            FIRST TO 3 WINS TAKES THE BATTLE!
-        </p>
+        <input type="checkbox" id="rules-toggle">
+
+        <div class="rules-overlay">
+
+            <div class="rules-box">
+
+                <label for="rules-toggle" class="close-button">X</label>
+
+                <h2>HOW TO PLAY!</h2>
+
+                <p class="rules-intro">
+                    THREE HEROES. THREE MATCHUPS. ONE WINNER.
+                </p>
+
+                <div class="matchup">
+                    <h3>IRON MAN <span>BEATS</span> THANOS</h3>
+                    <p>Iron Man's intelligence and advanced armor give him the advantage against Thanos.</p>
+                    <small>INSPIRED BY: AVENGERS: ENDGAME</small>
+                </div>
+
+                <div class="matchup">
+                    <h3>THANOS <span>BEATS</span> CAPTAIN AMERICA</h3>
+                    <p>Thanos' incredible strength and durability overpower Captain America's fighting skills.</p>
+                    <small>INSPIRED BY: AVENGERS: ENDGAME</small>
+                </div>
+
+                <div class="matchup">
+                    <h3>CAPTAIN AMERICA <span>BEATS</span> IRON MAN</h3>
+                    <p>Captain America's shield and determination give him the edge over Iron Man.</p>
+                    <small>INSPIRED BY: CAPTAIN AMERICA: CIVIL WAR</small>
+                </div>
+
+                <p class="rules-footer">
+                    FIRST TO 3 WINS TAKES THE BATTLE!
+                </p>
+
+            </div>
+
+        </div>
 
     </div>
 
-</div>
+    <!-- NAME PROMPT & DOCTOR DOOM UNLOCK -->
+    <script>
+        let playerName = prompt("What Is Your Name?");
 
+        if (playerName === null || playerName.trim() === "") {
+            playerName = "Spoiled little kid";
+        }
 
-        </div>
+        // Save the name so game.html can use it too
+        localStorage.setItem("playerName", playerName);
 
-        <div class="bottom-bar">
-            BATTLEWORLD AWAITS • WHO WILL SURVIVE?
-        </div>
+        const normalizedName = playerName.trim().toLowerCase();
+        const doomCard = document.getElementById("doomCard");
 
-        <div class="issue-circle">
-            001
-        </div>
-
-    </div>
+        // Only show Doctor Doom on the front page if the name is "doctor doom"
+        if (doomCard && normalizedName === "doctor doom") {
+            doomCard.hidden = false;
+        }
+    </script>
 
 </body>
 </html>

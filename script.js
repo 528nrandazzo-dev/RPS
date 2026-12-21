@@ -1,8 +1,12 @@
-// GET PLAYER NAME
-let playerName = prompt("What Is Your Name?");
+// GET PLAYER NAME (from index.html)
+let playerName = localStorage.getItem("playerName");
 
-if (playerName === null || playerName.trim() === "") {
-    playerName = "Spoiled little kid";
+if (!playerName || playerName.trim() === "") {
+    playerName = prompt("What Is Your Name?");
+    if (playerName === null || playerName.trim() === "") {
+        playerName = "Spoiled little kid";
+    }
+    localStorage.setItem("playerName", playerName);
 }
 
 let normalizedName = playerName.trim().toLowerCase();
