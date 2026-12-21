@@ -140,22 +140,21 @@ body {
    5. CHARACTER SELECTION POPUP
 ========================================= */
 
-.character-selection {
+#characterSelection {
+    display: flex;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(3px);
-    overflow-y: auto;
 }
 
-.character-selection.hidden {
-    display: none;
+#characterSelection.hidden {
+    display: none !important;
 }
+
+body.battle-started #characterSelection {
+    display: none !important;
+}
+
 
 .character-popup {
     width: min(1050px, 100%);
