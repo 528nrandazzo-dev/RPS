@@ -18,7 +18,7 @@
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Full-screen layout -->
+    <!-- Full-screen layout: ORIGINAL CSS -->
     <style>
         html, body {
             width: 100%;
@@ -103,6 +103,7 @@
             }
         }
     </style>
+
 </head>
 
 <body>
@@ -111,25 +112,35 @@
 
     <!-- NAVBAR -->
     <nav class="site-nav">
+
         <a href="title.html" class="navbar-brand">MARVEL</a>
+
         <span class="nav-tag">AVENGERS BATTLE WORLD</span>
 
         <div class="theme-control">
+
             <label for="themeSelect">THEME:</label>
+
             <select id="themeSelect" aria-label="Select Color Theme">
+
                 <option value="secret-wars">SECRET WARS</option>
                 <option value="midnight">MIDNIGHT</option>
                 <option value="marvel">CLASSIC AVENGERS</option>
                 <option value="cosmic">COSMIC</option>
                 <option value="latveria">LATVERIA</option>
+
             </select>
+
         </div>
+
     </nav>
+
 
     <main class="container">
 
         <!-- COMIC HEADER -->
         <header class="comic-header">
+
             <h1 id="greeting">WELCOME, PLAYER!</h1>
 
             <div class="issue-strip">
@@ -137,7 +148,9 @@
                 <span>BATTLEWORLD</span>
                 <span>ISSUE #001</span>
             </div>
+
         </header>
+
 
         <!-- CHARACTER SELECTION -->
         <section id="characterSelection" class="character-selection">
@@ -150,65 +163,132 @@
                 </div>
 
                 <h2>CHOOSE YOUR FIGHTER!</h2>
+
                 <p>SELECT YOUR CHAMPION AND ENTER THE BATTLE.</p>
+
 
                 <div class="character-grid" id="choiceButtons">
 
-                    <button type="button" id="CAbtn"
+                    <!-- CAPTAIN AMERICA -->
+                    <button type="button"
+                        id="CAbtn"
                         class="character-card"
                         onclick="startBattle('CA')">
 
                         <img src="images/CA.png" alt="Captain America">
+
                         <strong>CAPTAIN AMERICA</strong>
+
                         <small>THE FIRST AVENGER</small>
+
                         <span class="select-text">SELECT HERO</span>
+
                     </button>
 
-                    <button type="button" id="IMbtn"
+
+                    <!-- IRON MAN -->
+                    <button type="button"
+                        id="IMbtn"
                         class="character-card"
                         onclick="startBattle('Iron Man')">
 
                         <img src="images/Ironman.png" alt="Iron Man">
+
                         <strong>IRON MAN</strong>
+
                         <small>GENIUS. BILLIONAIRE.</small>
+
                         <span class="select-text">SELECT HERO</span>
+
                     </button>
 
-                    <button type="button" id="THbtn"
+
+                    <!-- THANOS -->
+                    <button type="button"
+                        id="THbtn"
                         class="character-card"
                         onclick="startBattle('Thanos')">
 
                         <img src="images/Thanos.png" alt="Thanos">
+
                         <strong>THANOS</strong>
+
                         <small>THE MAD TITAN</small>
+
                         <span class="select-text">SELECT VILLAIN</span>
+
                     </button>
 
-                    <button type="button" id="doomBtn"
+
+                    <!-- DOCTOR DOOM -->
+                    <button type="button"
+                        id="doomBtn"
                         class="character-card doom-card"
-                        onclick="startBattle('Doctor Doom')" hidden>
+                        onclick="startBattle('Doctor Doom')"
+                        hidden>
 
                         <img src="images/Doctor Doom.png" alt="Doctor Doom">
+
                         <strong>DOCTOR DOOM</strong>
+
                         <small>RULER OF LATVERIA</small>
+
                         <span class="select-text">SECRET CHARACTER</span>
+
                     </button>
 
                 </div>
+
 
                 <div class="selection-caption">
                     ★ CHOOSE WISELY. THE UNIVERSE IS WATCHING! ★
                 </div>
 
             </div>
+
         </section>
+
 
         <!-- BATTLE PANEL -->
         <section class="battle-panel" id="battlePanel">
 
             <div class="panel-heading blue-heading">
+
                 <span>02 — THE BATTLE ARENA</span>
+
                 <span>LIVE COMBAT</span>
+
             </div>
 
-           
+
+            <!-- SCOREBOARD -->
+            <div class="scoreboard">
+
+                <div class="player-score">
+
+                    <span id="playerLabel">PLAYER</span>
+
+                    <strong id="playerScore">0</strong>
+
+                </div>
+
+                <div class="score-divider">VS</div>
+
+                <div class="computer-score">
+
+                    <span>COMPUTER</span>
+
+                    <strong id="computerScore">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- BATTLE ARENA -->
+            <div class="battle-arena">
+
+                <div class="arena-background">
+
+                    <!-- PLAYER CHARACTER -->
+                    <div class

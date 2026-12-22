@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -40,6 +40,7 @@
             </div>
 
             <!-- DOCTOR DOOM (Hidden until unlocked) -->
+
             <div class="character doom-card" id="doomCard" hidden>
                 <img src="images/Doctor Doom.png" alt="Doctor Doom">
             </div>
@@ -77,21 +78,39 @@
                 </p>
 
                 <div class="matchup">
+
                     <h3>IRON MAN <span>BEATS</span> THANOS</h3>
-                    <p>Iron Man's intelligence and advanced armor give him the advantage against Thanos.</p>
+
+                    <p>
+                        Iron Man's intelligence and advanced armor give him the advantage against Thanos.
+                    </p>
+
                     <small>INSPIRED BY: AVENGERS: ENDGAME</small>
+
                 </div>
 
                 <div class="matchup">
+
                     <h3>THANOS <span>BEATS</span> CAPTAIN AMERICA</h3>
-                    <p>Thanos' incredible strength and durability overpower Captain America's fighting skills.</p>
+
+                    <p>
+                        Thanos' incredible strength and durability overpower Captain America's fighting skills.
+                    </p>
+
                     <small>INSPIRED BY: AVENGERS: ENDGAME</small>
+
                 </div>
 
                 <div class="matchup">
+
                     <h3>CAPTAIN AMERICA <span>BEATS</span> IRON MAN</h3>
-                    <p>Captain America's shield and determination give him the edge over Iron Man.</p>
+
+                    <p>
+                        Captain America's shield and determination give him the edge over Iron Man.
+                    </p>
+
                     <small>INSPIRED BY: CAPTAIN AMERICA: CIVIL WAR</small>
+
                 </div>
 
                 <p class="rules-footer">
@@ -103,6 +122,7 @@
         </div>
 
     </div>
+
 
     <!-- SECRET WARS NAME PICKER -->
 
@@ -140,14 +160,18 @@
                 type="button"
                 id="confirmNameButton"
                 onclick="savePlayerName()">
+
                 ENTER BATTLEWORLD
+
             </button>
 
             <button
                 type="button"
                 class="name-cancel-button"
                 onclick="closeNamePopup()">
+
                 GO BACK
+
             </button>
 
             <div class="secret-wars-bottom">
@@ -158,53 +182,122 @@
 
     </div>
 
-    <!-- NAME PICKER JAVASCRIPT -->
 
- 
-<script>
+    <!-- JAVASCRIPT -->
 
-    const namePopup = document.getElementById("namePopup");
-    const nameInput = document.getElementById("playerNameInput");
+    <script>
 
-    function openNamePopup() {
-        namePopup.style.display = "flex";
-        nameInput.focus();
-    }
+        const namePopup = document.getElementById("namePopup");
 
-    function closeNamePopup() {
-        namePopup.style.display = "none";
-    }
+        const nameInput = document.getElementById("playerNameInput");
 
-    function savePlayerName() {
+        const doomCard = document.getElementById("doomCard");
 
-        const playerName = nameInput.value.trim();
 
-        if (!playerName) {
-            nameInput.placeholder = "A NAME IS REQUIRED!";
+        // CHECK IF DOCTOR DOOM IS UNLOCKED
+
+        function checkDoctorDoom() {
+
+            const savedName =
+                localStorage.getItem("playerName") || "";
+
+            if (savedName.trim().toLowerCase() === "doctor doom") {
+
+                doomCard.hidden = false;
+
+            } else {
+
+                doomCard.hidden = true;
+
+            }
+
+        }
+
+
+        // OPEN NAME POPUP
+
+        function openNamePopup() {
+
+            namePopup.style.display = "flex";
+
             nameInput.focus();
-            return;
+
         }
 
-        localStorage.setItem("playerName", playerName);
 
-        window.location.href = "game.html";
-    }
+        // CLOSE NAME POPUP
 
-    nameInput.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            savePlayerName();
+        function closeNamePopup() {
+
+            namePopup.style.display = "none";
+
         }
-    });
 
-    // Automatically open the name picker after choosing a new name
-    const urlParams = new URLSearchParams(window.location.search);
 
-    if (urlParams.get("changeName") === "true") {
-        openNamePopup();
-    }
+        // SAVE PLAYER NAME
 
-</script>
+        function savePlayerName() {
 
+            const playerName = nameInput.value.trim();
+
+            if (!playerName) {
+
+                nameInput.placeholder = "A NAME IS REQUIRED!";
+
+                nameInput.focus();
+
+                return;
+
+            }
+
+
+            // SAVE PLAYER NAME
+
+            localStorage.setItem("playerName", playerName);
+
+
+            // CHECK DOCTOR DOOM
+
+            checkDoctorDoom();
+
+
+            // GO TO GAME PAGE
+
+            window.location.href = "game.html";
+
+        }
+
+
+        // ENTER KEY SUPPORT
+
+        nameInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                savePlayerName();
+
+            }
+
+        });
+
+
+        // AUTOMATICALLY OPEN NAME PICKER AFTER CHANGING NAME
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        if (urlParams.get("changeName") === "true") {
+
+            openNamePopup();
+
+        }
+
+
+        // CHECK DOCTOR DOOM WHEN PAGE LOADS
+
+        checkDoctorDoom();
+
+
+    </script>
 
 </body>
 </html>
