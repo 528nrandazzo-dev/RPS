@@ -2955,3 +2955,89 @@ body.theme-marvel .computer-side .fighter-name {
     color: #171717;
     background: #f0d47c;
 }
+/* STOP ALL PAGE SCROLLING */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* MAIN PAGE */
+.comic-page {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVIGATION */
+.site-nav {
+    flex-shrink: 0;
+}
+
+/* MAIN CONTENT */
+main.container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.comic-header {
+    flex-shrink: 0;
+    margin-bottom: 8px;
+}
+
+/* CHARACTER SELECTION */
+.character-selection {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* BATTLE PANEL */
+.battle-panel {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* FOOTER */
+.footer {
+    flex-shrink: 0;
+    padding: 8px;
+}
+
+/* HIDE UNUSED SECTIONS */
+.gauntlet-panel {
+    display: none !important;
+}
+
+/* SMALL SCREENS */
+@media (max-width: 768px) {
+    .comic-header {
+        margin-bottom: 4px;
+    }
+
+    .character-grid {
+        gap: 8px;
+    }
+
+    .character-card img {
+        max-height: 90px;
+        object-fit: contain;
+    }
+
+    .footer {
+        padding: 4px;
+    }
+}
