@@ -1872,3 +1872,142 @@ content: "LATVERIA KING";
     border-color: #8fc85c;
     box-shadow: 0 0 0 2px #000 inset, 10px 14px 0 #315b35, 14px 18px 0 #000;
 }
+
+/* DARK COMIC BACKGROUND BEHIND CHARACTER POPUP */
+
+.character-selection {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.82),
+            rgba(0, 0, 0, 0.88)
+        ),
+        url("images/comic-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.character-popup {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.name-choice-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 20px;
+}
+
+.name-choice-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    text-align: center;
+    background: #fff1c7;
+    border: 6px solid #171717;
+    box-shadow: 10px 10px 0 #e63946;
+}
+
+.name-choice-box h2 {
+    font-family: "Bangers", cursive;
+    font-size: 42px;
+    color: #e63946;
+}
+
+.name-choice-box p {
+    font-family: "Comic Neue", cursive;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.name-choice-box button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    border: 3px solid #171717;
+    background: #244b8f;
+    color: white;
+    font-family: "Bangers", cursive;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.name-choice-box button:hover {
+    background: #e63946;
+}
+/* NAME CHOICE BUTTONS */
+#keepNameBtn,
+#changeNameBtn {
+    display: inline-block;
+    padding: 13px 24px;
+    margin: 10px;
+    border: 3px solid #111;
+    border-radius: 5px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+    color: #111;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 #111;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* KEEP SAME NAME */
+#keepNameBtn {
+    background: #f9d342;
+    border-color: #111;
+}
+
+#keepNameBtn:hover {
+    background: #ffe66d;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #111;
+}
+
+/* CHANGE NAME */
+#changeNameBtn {
+    background: #e63946;
+    color: white;
+    border-color: #111;
+}
+
+#changeNameBtn:hover {
+    background: #ff5964;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #111;
+}
+
+/* CLICK EFFECT */
+#keepNameBtn:active,
+#changeNameBtn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 #111;
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 500px) {
+    #keepNameBtn,
+    #changeNameBtn {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+    }
+}

@@ -1,47 +1,101 @@
-// GET PLAYER NAME
-let playerName = prompt("What Is Your Name?");
 
-if (playerName === null || playerName.trim() === "") {
+/* =====================================
+   PLAYER NAME
+===================================== */
+
+let playerName = localStorage.getItem("playerName");
+
+if (!playerName || playerName.trim() === "") {
     playerName = "Spoiled little kid";
 }
 
 let normalizedName = playerName.trim().toLowerCase();
 
-// UPDATE GREETING
-document.getElementById("greeting").textContent =
-    "Welcome, " + playerName + "!";
 
-// GAME VARIABLES
+/* =====================================
+   GAME VARIABLES
+===================================== */
+
 let playerWins = 0;
 let computerWins = 0;
+
 let gameOver = false;
 let animationLocked = false;
-let animationTimer;
-let stonesWon = 0;
+let animationTimer = null;
+
 let currentCharacter = null;
 
-// ELEMENTS
+
+/* =====================================
+   EXACT CHARACTER IMAGE PATHS
+===================================== */
+
+const characterImages = {
+    "CA": "images/CA.png",
+    "Iron Man": "images/Iron Man.png",
+    "Thanos": "images/Thanos.png",
+    "Doctor Doom": "images/Doctor Doom.png"
+};
+
+const mysteryImage = "images/mystery.svg";
+
+
+/* =====================================
+   HTML ELEMENTS
+===================================== */
+
 const playerImage = document.getElementById("playerImg");
 const computerImage = document.getElementById("computerImg");
+
 const playerScore = document.getElementById("playerScore");
 const computerScore = document.getElementById("computerScore");
+
 const roundResult = document.getElementById("roundResult");
-const buttons = document.querySelectorAll("#choiceButtons button");
+
 const doomBtn = document.getElementById("doomBtn");
-const characterSelection =
-    document.getElementById("characterSelection");
+const characterSelection = document.getElementById("characterSelection");
 
-// CHARACTER OPTIONS
-const playerStones = ["snap1", "snap2", "snap3"];
+const nextRoundBtn = document.getElementById("nextRoundBtn");
 
-// DOCTOR DOOM UNLOCK
-let doomMode = normalizedName === "doctor doom";
+const winBanner = document.getElementById("winBanner");
+const winMessage = document.getElementById("winMessage");
 
-if (doomMode && doomBtn) {
-    doomBtn.hidden = false;
+const nameChoicePopup = document.getElementById("nameChoicePopup");
+
+const buttons = document.querySelectorAll("#choiceButtons button");
+
+const greeting = document.getElementById("greeting");
+const playerLabel = document.getElementById("playerLabel");
+
+
+/* =====================================
+   UPDATE PLAYER NAME
+===================================== */
+
+function updatePlayerName() {
+
+    normalizedName = playerName.trim().toLowerCase();
+
+    if (greeting) {
+        greeting.textContent = "Welcome, " + playerName + "!";
+    }
+
+    if (playerLabel) {
+        playerLabel.textContent = playerName;
+    }
+
+    if (doomBtn) {
+        doomBtn.hidden = normalizedName !== "doctor doom";
+    }
 }
 
-// INITIALIZE CHARACTER POPUP
+updatePlayerName();
+
+
+/* =====================================
+   CHARACTER SELECTION
+===================================== */
+
 function showCharacterSelection() {
 
     document.body.classList.remove("battle-started");
@@ -50,9 +104,13 @@ function showCharacterSelection() {
         characterSelection.classList.remove("hidden");
         characterSelection.style.display = "flex";
     }
+
+    buttons.forEach(function(button) {
+        button.disabled = false;
+    });
 }
 
-// CLOSE CHARACTER POPUP
+
 function hideCharacterSelection() {
 
     if (characterSelection) {
@@ -61,145 +119,203 @@ function hideCharacterSelection() {
     }
 }
 
-// DETERMINE WINNER
+
+/* =====================================
+   DETERMINE WINNER
+===================================== */
+
 function determineWinner(playerChoice, computerChoice) {
 
     if (playerChoice === "Doctor Doom") {
-        return "The Player Wins!";
+        return "player";
     }
 
     if (playerChoice === computerChoice) {
-        return "The game is a tie!";
+        return "tie";
     }
 
     if (
-        (playerChoice === "CA" && computerChoice === "Iron Man") ||
         (playerChoice === "Iron Man" && computerChoice === "Thanos") ||
-        (playerChoice === "Thanos" && computerChoice === "CA")
+        (playerChoice === "Thanos" && computerChoice === "CA") ||
+        (playerChoice === "CA" && computerChoice === "Iron Man")
     ) {
-        return "The Player Wins!";
+        return "player";
     }
 
-    return "The Computer Wins!";
+    return "computer";
 }
 
-// ADD INFINITY STONE
-function roundWon() {
 
-    if (stonesWon >= playerStones.length) return;
+/* =====================================
+   UPDATE SCOREBOARD
+===================================== */
 
-    const stoneEl =
-        document.getElementById(playerStones[stonesWon]);
+function updateScoreboard() {
 
-    if (stoneEl) {
-        stoneEl.checked = true;
+    if (playerScore) {
+        playerScore.textContent = playerWins;
     }
 
-    stonesWon++;
-
-    if (stonesWon === playerStones.length) {
-
-        const snap = document.getElementById("snapOverlay");
-
-        if (snap) {
-            snap.classList.add("active");
-
-            setTimeout(function() {
-                snap.classList.remove("active");
-            }, 2000);
-        }
+    if (computerScore) {
+        computerScore.textContent = computerWins;
     }
 }
 
-// PLAY ROUND
+
+/* =====================================
+   PLAY ROUND
+===================================== */
+
 function playRound(playerChoice) {
 
-    if (gameOver || animationLocked) return;
+    if (gameOver || animationLocked || !playerChoice) {
+        return;
+    }
 
     animationLocked = true;
 
+    if (nextRoundBtn) {
+        nextRoundBtn.hidden = true;
+    }
+
+    // COMPUTER CHOICES
     const choices = ["CA", "Iron Man", "Thanos"];
 
-    const computerChoice =
+    let computerChoice =
         choices[Math.floor(Math.random() * choices.length)];
 
-    playerImage.src = "images/" + playerChoice + ".png";
-    computerImage.src = "images/" + computerChoice + ".png";
+    // AUTOMATICALLY REROLL TIES
+    while (
+        computerChoice === playerChoice &&
+        playerChoice !== "Doctor Doom"
+    ) {
+        computerChoice =
+            choices[Math.floor(Math.random() * choices.length)];
+    }
 
-    const result =
-        determineWinner(playerChoice, computerChoice);
+    // DISPLAY PLAYER IMAGE
+    if (playerImage) {
 
-    if (result === "The Player Wins!") {
+        playerImage.onerror = function() {
+            console.error("Player image failed to load:", this.src);
+        };
+
+        playerImage.src = characterImages[playerChoice] || mysteryImage;
+    }
+
+    // DISPLAY COMPUTER IMAGE
+    if (computerImage) {
+
+        computerImage.onerror = function() {
+            console.error("Computer image failed to load:", this.src);
+        };
+
+        computerImage.src = characterImages[computerChoice] || mysteryImage;
+    }
+
+    // DETERMINE WINNER
+    const result = determineWinner(
+        playerChoice,
+        computerChoice
+    );
+
+    // AWARD POINTS
+    if (result === "player") {
 
         playerWins++;
 
-        roundResult.textContent =
-            playerName + " WINS THE ROUND!";
-
-        roundWon();
-
-    } else if (result === "The Computer Wins!") {
-
-        computerWins++;
-
-        roundResult.textContent =
-            "COMPUTER WINS THE ROUND!";
+        if (roundResult) {
+            roundResult.textContent =
+                playerName + " WINS THIS ROUND!";
+        }
 
     } else {
 
-        roundResult.textContent = "THE ROUND IS A TIE!";
+        computerWins++;
+
+        if (roundResult) {
+            roundResult.textContent =
+                "COMPUTER WINS THIS ROUND!";
+        }
     }
 
-    playerScore.textContent = playerWins;
-    computerScore.textContent = computerWins;
+    // UPDATE SCORE
+    updateScoreboard();
 
+    // CHECK CHAMPIONSHIP
     if (playerWins >= 3 || computerWins >= 3) {
         gameOver = true;
     }
 
+    clearTimeout(animationTimer);
+
+    // ROUND ANIMATION DELAY
     animationTimer = setTimeout(function() {
 
         animationLocked = false;
 
         if (gameOver) {
-
-            const winBanner =
-                document.getElementById("winBanner");
-
-            const winMessage =
-                document.getElementById("winMessage");
-
-            if (playerWins >= 3) {
-
-                winMessage.textContent =
-                    playerName + " WINS THE CHAMPIONSHIP!";
-
-                winBanner.classList.add("player-victory");
-                winBanner.classList.remove("computer-victory");
-
-            } else {
-
-                winMessage.textContent =
-                    "COMPUTER WINS THE CHAMPIONSHIP!";
-
-                winBanner.classList.add("computer-victory");
-                winBanner.classList.remove("player-victory");
-            }
-
-            winBanner.style.display = "flex";
+            showVictory();
+            return;
         }
 
-        buttons.forEach(function(button) {
-            button.disabled = gameOver;
-        });
+        if (nextRoundBtn) {
+            nextRoundBtn.hidden = false;
+        }
 
     }, 3400);
 }
 
-// START BATTLE
+
+/* =====================================
+   NEXT ROUND
+===================================== */
+
+function nextRound() {
+
+    if (gameOver || animationLocked || !currentCharacter) {
+        return;
+    }
+
+    clearTimeout(animationTimer);
+
+    if (nextRoundBtn) {
+        nextRoundBtn.hidden = true;
+    }
+
+    currentCharacter = null;
+
+    if (playerImage) {
+        playerImage.src = mysteryImage;
+    }
+
+    if (computerImage) {
+        computerImage.src = mysteryImage;
+    }
+
+    if (roundResult) {
+        roundResult.textContent =
+            "CHOOSE YOUR FIGHTER FOR THE NEXT ROUND!";
+    }
+
+    showCharacterSelection();
+}
+
+
+/* =====================================
+   START BATTLE
+===================================== */
+
 function startBattle(playerChoice) {
 
-    if (animationLocked) return;
+    if (animationLocked || gameOver) {
+        return;
+    }
+
+    if (!characterImages[playerChoice]) {
+        console.error("Unknown character:", playerChoice);
+        return;
+    }
 
     currentCharacter = playerChoice;
 
@@ -207,78 +323,194 @@ function startBattle(playerChoice) {
 
     document.body.classList.add("battle-started");
 
-    playRound(playerChoice);
+    playRound(currentCharacter);
 }
 
-// PICK NEW CHARACTER
-function pickNewCharacter() {
 
-    clearTimeout(animationTimer);
+/* =====================================
+   CHAMPIONSHIP WIN BANNER
+===================================== */
 
-    animationLocked = false;
-    currentCharacter = null;
+function showVictory() {
 
-    playerWins = 0;
-    computerWins = 0;
-    gameOver = false;
-    stonesWon = 0;
+    if (!winBanner || !winMessage) {
+        return;
+    }
 
-    playerScore.textContent = "0";
-    computerScore.textContent = "0";
+    if (playerWins >= 3) {
 
-    playerImage.src = "images/mystery.svg";
-    computerImage.src = "images/mystery.svg";
+        winMessage.textContent =
+            playerName + " WINS THE CHAMPIONSHIP!";
 
-    roundResult.textContent = "CHOOSE YOUR NEXT FIGHTER!";
+        winBanner.classList.add("player-victory");
+        winBanner.classList.remove("computer-victory");
 
-    buttons.forEach(function(button) {
-        button.disabled = false;
-    });
+    } else {
 
-    playerStones.forEach(function(stone) {
-        const element = document.getElementById(stone);
+        winMessage.textContent =
+            "COMPUTER WINS THE CHAMPIONSHIP!";
 
-        if (element) element.checked = false;
-    });
+        winBanner.classList.add("computer-victory");
+        winBanner.classList.remove("player-victory");
+    }
 
-    const winBanner = document.getElementById("winBanner");
+    winBanner.style.display = "flex";
+
+    if (nextRoundBtn) {
+        nextRoundBtn.hidden = true;
+    }
+}
+
+
+/* =====================================
+   PLAY AGAIN NAME CHOICE
+===================================== */
+
+function showNameChoice() {
 
     if (winBanner) {
         winBanner.style.display = "none";
+    }
+
+    if (nameChoicePopup) {
+        nameChoicePopup.style.display = "flex";
+    }
+}
+
+
+/* =====================================
+   KEEP SAME NAME
+===================================== */
+
+function keepSameName() {
+
+    if (nameChoicePopup) {
+        nameChoicePopup.style.display = "none";
+    }
+
+    resetGame();
+}
+
+
+/* =====================================
+   CHOOSE NEW NAME
+===================================== */
+
+function pickNewName() {
+
+    let newName = prompt("What is your new player name?");
+
+    if (newName === null) {
+        return;
+    }
+
+    while (newName.trim() === "") {
+
+        newName = prompt("Please enter a name:");
+
+        if (newName === null) {
+            return;
+        }
+    }
+
+    playerName = newName.trim();
+
+    localStorage.setItem("playerName", playerName);
+
+    updatePlayerName();
+
+    if (nameChoicePopup) {
+        nameChoicePopup.style.display = "none";
+    }
+
+    resetGame();
+}
+
+// Supports HTML using chooseNewName()
+function chooseNewName() {
+    pickNewName();
+}
+
+
+/* =====================================
+   RESET GAME
+===================================== */
+
+function resetGame() {
+
+    clearTimeout(animationTimer);
+
+    playerWins = 0;
+    computerWins = 0;
+
+    gameOver = false;
+    animationLocked = false;
+
+    currentCharacter = null;
+
+    updateScoreboard();
+
+    if (playerImage) {
+        playerImage.src = mysteryImage;
+    }
+
+    if (computerImage) {
+        computerImage.src = mysteryImage;
+    }
+
+    if (roundResult) {
+        roundResult.textContent =
+            "CHOOSE YOUR CHAMPION TO BEGIN!";
+    }
+
+    if (winBanner) {
+
+        winBanner.style.display = "none";
+
         winBanner.classList.remove(
             "player-victory",
             "computer-victory"
         );
     }
 
+    if (nameChoicePopup) {
+        nameChoicePopup.style.display = "none";
+    }
+
+    if (nextRoundBtn) {
+        nextRoundBtn.hidden = true;
+    }
+
     showCharacterSelection();
 }
 
-// RESET ENTIRE GAME
-function resetGame() {
 
-    pickNewCharacter();
+/* =====================================
+   TEST AUTO-WIN
+===================================== */
 
-    const snap = document.getElementById("snapOverlay");
+function testWinBanner() {
 
-    if (snap) {
-        snap.classList.remove("active");
+    clearTimeout(animationTimer);
+
+    playerWins = 3;
+    computerWins = 0;
+
+    gameOver = true;
+    animationLocked = false;
+
+    updateScoreboard();
+
+    if (nextRoundBtn) {
+        nextRoundBtn.hidden = true;
     }
 
-    // RESET WIN BANNER
-    const winBanner =
-        document.getElementById("winBanner");
-
-    winBanner.style.display = "none";
-
-    winBanner.classList.remove("player-victory");
-    winBanner.classList.remove("computer-victory");
-
-    // ENABLE CHARACTER BUTTONS
-    buttons.forEach(function(button) {
-        button.disabled = false;
-    });
-
-    // RETURN TO CHARACTER SELECTION
-    document.body.classList.remove("battle-started");
+    showVictory();
 }
+
+
+/* =====================================
+   INITIAL SCORE
+===================================== */
+
+updateScoreboard();
