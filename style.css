@@ -2011,3 +2011,893 @@ content: "LATVERIA KING";
         margin: 12px 0;
     }
 }
+
+/* COLOR THEME SELECTOR */
+
+.theme-picker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: #111;
+    color: #ffe36b;
+    font-family: "Bangers", cursive;
+    font-size: 19px;
+}
+
+.theme-picker select {
+    padding: 8px 12px;
+    border: 3px solid #111;
+    background: #fff5df;
+    color: #111;
+    font-family: "Comic Neue", sans-serif;
+    font-weight: bold;
+}
+
+/* MIDNIGHT */
+body.theme-midnight {
+    --red: #7136a8;
+    --blue: #142b50;
+    --yellow: #36d9e8;
+}
+
+/* CLASSIC MARVEL */
+body.theme-marvel {
+    --red: #d71920;
+    --blue: #164a9c;
+    --yellow: #ffc928;
+}
+
+/* COSMIC */
+body.theme-cosmic {
+    --red: #9b3cbb;
+    --blue: #17204d;
+    --yellow: #48e5e8;
+}
+
+/* LATVERIA */
+body.theme-latveria {
+    --red: #315b35;
+    --blue: #172b1b;
+    --yellow: #b7ef86;
+}
+
+
+/* =====================================
+   COLOR SCHEME SELECTOR
+===================================== */
+
+.theme-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 18px auto;
+    padding: 10px 16px;
+    background: #171717;
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0 #111;
+    transform: rotate(-1deg);
+}
+
+.theme-label {
+    width: 100%;
+    text-align: center;
+    color: #ffe36b;
+    font-family: "Bangers", cursive;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.theme-control label {
+    color: white;
+    font-family: "Bangers", cursive;
+    font-size: 16px;
+}
+
+.theme-control select {
+    max-width: 100%;
+    padding: 7px 12px;
+    border: 3px solid #111;
+    border-radius: 3px;
+    background: #ffe36b;
+    color: #111;
+    font-family: "Bangers", cursive;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.theme-control select:focus {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+    .theme-control {
+        width: 90%;
+        gap: 7px;
+    }
+
+    .theme-control select {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   THEME COLOR VARIABLES
+===================================== */
+
+body {
+    --theme-main: #d71920;
+    --theme-secondary: #164a9c;
+    --theme-accent: #ffc928;
+    --theme-paper: #fff1d1;
+    --theme-ink: #171717;
+}
+
+/* MIDNIGHT */
+body.theme-midnight {
+    --theme-main: #7136a8;
+    --theme-secondary: #142b50;
+    --theme-accent: #36d9e8;
+    --theme-paper: #e9e2ff;
+    --theme-ink: #101020;
+}
+
+/* CLASSIC MARVEL */
+body.theme-marvel {
+    --theme-main: #d71920;
+    --theme-secondary: #164a9c;
+    --theme-accent: #ffc928;
+    --theme-paper: #fff1d1;
+    --theme-ink: #171717;
+}
+
+/* COSMIC */
+body.theme-cosmic {
+    --theme-main: #9b3cbb;
+    --theme-secondary: #17204d;
+    --theme-accent: #48e5e8;
+    --theme-paper: #f4e4ff;
+    --theme-ink: #160d24;
+}
+
+/* LATVERIA */
+body.theme-latveria {
+    --theme-main: #315b35;
+    --theme-secondary: #172b1b;
+    --theme-accent: #b7ef86;
+    --theme-paper: #e5efdc;
+    --theme-ink: #101b12;
+}
+
+/* =====================================
+   APPLY THEME COLORS
+===================================== */
+
+.site-nav {
+    background: var(--theme-main) !important;
+}
+
+.nav-tag {
+    color: var(--theme-accent) !important;
+}
+
+.comic-header h1 {
+    color: var(--theme-main) !important;
+}
+
+.issue-strip {
+    background: var(--theme-secondary) !important;
+    color: white !important;
+}
+
+.panel-heading,
+.red-heading {
+    background: var(--theme-main) !important;
+    color: white !important;
+}
+
+.yellow-heading {
+    background: var(--theme-accent) !important;
+    color: var(--theme-ink) !important;
+}
+
+.blue-heading {
+    background: var(--theme-secondary) !important;
+    color: white !important;
+}
+
+.score-card {
+    background: var(--theme-paper) !important;
+    border-color: var(--theme-main) !important;
+    color: var(--theme-ink) !important;
+}
+
+.score-versus {
+    color: var(--theme-main) !important;
+}
+
+.character-card {
+    border-color: var(--theme-main) !important;
+}
+
+.character-card:hover {
+    box-shadow: 0 0 18px var(--theme-accent) !important;
+}
+
+.arena-top,
+.arena-bottom {
+    background: var(--theme-secondary) !important;
+    color: white !important;
+}
+
+.arena-vs span {
+    background: var(--theme-main) !important;
+}
+
+.result-panel {
+    border-color: var(--theme-main) !important;
+}
+
+.result-panel h2 {
+    color: var(--theme-main) !important;
+}
+
+.new-character-btn,
+#resetBtn {
+    background: var(--theme-main) !important;
+    color: white !important;
+    border-color: var(--theme-ink) !important;
+}
+
+.gauntlet-panel {
+    border-color: var(--theme-secondary) !important;
+}
+
+.footer {
+    background: var(--theme-ink) !important;
+    border-top: 5px solid var(--theme-main) !important;
+}
+
+.footer h2 {
+    color: var(--theme-accent) !important;
+}
+
+.victory-popup {
+    border-color: var(--theme-main) !important;
+}
+
+.victory-top,
+.victory-bottom {
+    background: var(--theme-secondary) !important;
+}
+
+.victory-explosion {
+    background: var(--theme-accent) !important;
+}
+
+.name-choice-box {
+    border-color: var(--theme-main) !important;
+}
+
+.name-choice-box button {
+    background: var(--theme-main) !important;
+    color: white !important;
+}
+/* COMPACT TOP-RIGHT COLOR SELECTOR */
+
+.comic-header {
+    position: relative;
+}
+
+.theme-control {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 9px;
+}
+
+.theme-control .theme-label {
+    display: none;
+}
+
+.theme-control label {
+    display: none;
+}
+
+.theme-control select {
+    width: 95px;
+    height: 22px;
+    padding: 1px 3px;
+    margin: 0;
+
+    font-size: 9px;
+    line-height: 1;
+    box-sizing: border-box;
+}
+/* =========================================
+   FULL THEME SYSTEM + COMPACT NAVBAR SELECTOR
+   (ADD TO THE VERY BOTTOM OF style.css)
+========================================= */
+
+/* THEME VARIABLES */
+body,
+body.theme-secret-wars,
+body.theme-marvel {
+    --main: #d71920;
+    --secondary: #164a9c;
+    --accent: #ffc928;
+    --paper: #fff1d1;
+    --ink: #171717;
+    --arena: #f4c94f;
+    --card: #fff1d1;
+    --button-text: #ffffff;
+}
+
+body.theme-midnight {
+    --main: #7136a8;
+    --secondary: #142b50;
+    --accent: #36d9e8;
+    --paper: #e9e2ff;
+    --ink: #101020;
+    --arena: #25204c;
+    --card: #ded5f5;
+    --button-text: #ffffff;
+}
+
+body.theme-cosmic {
+    --main: #9b3cbb;
+    --secondary: #17204d;
+    --accent: #48e5e8;
+    --paper: #f4e4ff;
+    --ink: #160d24;
+    --arena: #38265e;
+    --card: #ead8fa;
+    --button-text: #ffffff;
+}
+
+body.theme-latveria {
+    --main: #315b35;
+    --secondary: #172b1b;
+    --accent: #b7ef86;
+    --paper: #e5efdc;
+    --ink: #101b12;
+    --arena: #344b32;
+    --card: #e0ead8;
+    --button-text: #ffffff;
+}
+
+/* NAVBAR: Keep exact same height with selector inline */
+.site-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    background: var(--main) !important;
+    border-bottom: 4px solid var(--ink) !important;
+}
+
+.site-nav .nav-tag {
+    margin-left: auto !important;
+    margin-right: 10px !important;
+    color: var(--accent) !important;
+    white-space: nowrap !important;
+}
+
+/* Reset old absolute positioning so it sits neatly in the navbar */
+.site-nav .theme-control {
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+}
+
+.site-nav .theme-control label {
+    display: inline !important;
+    color: var(--accent) !important;
+    font-family: "Bangers", cursive !important;
+    font-size: 15px !important;
+    letter-spacing: 1px !important;
+    margin: 0 !important;
+}
+
+.site-nav .theme-control select {
+    width: auto !important;
+    min-width: 115px !important;
+    height: 30px !important;
+    padding: 2px 6px !important;
+    margin: 0 !important;
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: 2px solid var(--ink) !important;
+    border-radius: 3px !important;
+    font-family: "Bangers", cursive !important;
+    font-size: 14px !important;
+    letter-spacing: 0.5px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+
+.site-nav .theme-control select:hover,
+.site-nav .theme-control select:focus {
+    background: var(--accent) !important;
+    color: var(--ink) !important;
+    outline: none !important;
+}
+
+/* APPLY THEME TO ENTIRE PAGE */
+body {
+    background-color: var(--ink) !important;
+    background-image: radial-gradient(var(--accent) 1px, transparent 1.5px) !important;
+    background-size: 14px 14px !important;
+}
+
+.comic-page {
+    background-color: var(--paper) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 10px 10px 0 var(--main) !important;
+}
+
+.comic-header {
+    background: var(--main) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 6px 6px 0 var(--ink) !important;
+}
+
+.comic-header h1 {
+    color: #ffffff !important;
+    text-shadow: 3px 3px 0 var(--ink), 5px 5px 0 var(--secondary) !important;
+}
+
+.issue-strip {
+    background: var(--secondary) !important;
+    color: var(--accent) !important;
+    border-color: var(--ink) !important;
+}
+
+/* CHARACTER SELECTION */
+.character-popup {
+    background: var(--paper) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 10px 10px 0 var(--main) !important;
+}
+
+.character-popup h2 {
+    color: var(--main) !important;
+}
+
+.character-popup p {
+    color: var(--ink) !important;
+}
+
+.character-card {
+    background: var(--card) !important;
+    color: var(--ink) !important;
+    border-color: var(--main) !important;
+    box-shadow: 5px 5px 0 var(--ink) !important;
+}
+
+.character-card strong {
+    color: var(--main) !important;
+}
+
+.character-card small {
+    color: var(--ink) !important;
+}
+
+.character-card .select-text {
+    background: var(--main) !important;
+    color: var(--button-text) !important;
+    border-color: var(--ink) !important;
+}
+
+.character-card:hover:not(:disabled) {
+    background: var(--accent) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 8px 10px 0 var(--secondary) !important;
+}
+
+.selection-caption {
+    background: var(--secondary) !important;
+    color: var(--accent) !important;
+    border-color: var(--ink) !important;
+}
+
+/* BATTLE PANEL & SCOREBOARD */
+.battle-panel,
+.gauntlet-panel,
+.result-panel {
+    background: var(--paper) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 6px 6px 0 var(--main) !important;
+    color: var(--ink) !important;
+}
+
+.red-heading {
+    background: var(--main) !important;
+    color: #ffffff !important;
+}
+
+.blue-heading {
+    background: var(--secondary) !important;
+    color: #ffffff !important;
+}
+
+.yellow-heading {
+    background: var(--accent) !important;
+    color: var(--ink) !important;
+}
+
+.scoreboard {
+    background: var(--card) !important;
+    border-color: var(--ink) !important;
+    box-shadow: 4px 4px 0 var(--main) !important;
+}
+
+.score-card h3 {
+    color: var(--main) !important;
+}
+
+.score-card span {
+    color: var(--secondary) !important;
+    text-shadow: 2px 2px var(--accent) !important;
+}
+
+.score-versus {
+    color: var(--main) !important;
+}
+
+/* BATTLE ARENA */
+.battle-arena {
+    border-color: var(--ink) !important;
+    box-shadow: 5px 5px 0 var(--ink) !important;
+}
+
+.arena-top,
+.arena-bottom {
+    background: var(--secondary) !important;
+    color: var(--accent) !important;
+    border-color: var(--ink) !important;
+}
+
+.arena-background {
+    background-color: var(--arena) !important;
+    background-image:
+        radial-gradient(circle, var(--main) 1.5px, transparent 2px) !important;
+    background-size: 14px 14px !important;
+}
+
+.arena-floor {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--secondary) 0 50px,
+        var(--ink) 50px 100px
+    ) !important;
+    border-top-color: var(--ink) !important;
+}
+
+.arena-vs {
+    background: var(--accent) !important;
+    color: var(--main) !important;
+    border-color: var(--ink) !important;
+}
+
+.arena-vs span {
+    background: transparent !important;
+    color: var(--main) !important;
+}
+
+.fighter-name {
+    background: var(--secondary) !important;
+    color: #ffffff !important;
+    border-color: var(--ink) !important;
+}
+
+.action-burst {
+    background: var(--accent) !important;
+    color: var(--main) !important;
+}
+
+/* BUTTONS, REPORT, FOOTER & POPUPS */
+.result-panel h2 {
+    color: var(--main) !important;
+}
+
+.new-character-btn,
+#resetBtn,
+.name-choice-box button {
+    background: var(--main) !important;
+    color: var(--button-text) !important;
+    border-color: var(--ink) !important;
+}
+
+.new-character-btn:hover,
+#resetBtn:hover,
+.name-choice-box button:hover {
+    background: var(--secondary) !important;
+    color: var(--accent) !important;
+}
+
+.gauntlet-content h2 {
+    color: var(--main) !important;
+}
+
+.gauntlet-content p,
+.stones {
+    color: var(--ink) !important;
+}
+
+.footer {
+    background: var(--ink) !important;
+    color: #ffffff !important;
+    border-top: 5px solid var(--main) !important;
+}
+
+.footer h2,
+.footer-issue {
+    color: var(--accent) !important;
+}
+
+.victory-popup,
+.name-choice-box {
+    background: var(--paper) !important;
+    border-color: var(--main) !important;
+    color: var(--ink) !important;
+}
+
+.victory-top,
+.victory-bottom {
+    background: var(--secondary) !important;
+    color: #ffffff !important;
+}
+
+.victory-content h2,
+.name-choice-box h2 {
+    color: var(--main) !important;
+}
+
+.victory-star {
+    color: var(--accent) !important;
+}
+
+.victory-explosion {
+    background: var(--accent) !important;
+    color: var(--main) !important;
+}
+
+/* MOBILE: keep it compact so navbar doesn't wrap awkwardly */
+@media (max-width: 600px) {
+    .site-nav .nav-tag {
+        display: none !important;
+    }
+
+    .site-nav .theme-control label {
+        display: none !important;
+    }
+}
+/* =========================================
+   2015 SECRET WARS THEME (NO BLUE)
+   (ADD TO THE VERY BOTTOM OF style.css)
+========================================= */
+
+body,
+body.theme-secret-wars {
+    --main: #b31217;        /* Secret Wars Crimson Red */
+    --secondary: #121010;   /* Obsidian Black (replaced blue) */
+    --accent: #e5b842;      /* Battleworld Metallic Gold */
+    --paper: #f0e4cc;       /* Aged Comic Parchment */
+    --ink: #080707;         /* Heavy Ink Black */
+    --arena: #1c1816;       /* Dark Battleworld Stone */
+    --card: #faf2e1;        /* Bone White Card */
+    --button-text: #ffffff;
+}
+
+/* Override the blue arena heading & floor for Secret Wars */
+body:not([class*="theme-"]) .blue-heading,
+body.theme-secret-wars .blue-heading {
+    background: #121010 !important;
+    color: #e5b842 !important;
+    border-bottom: 4px solid #b31217 !important;
+}
+
+body:not([class*="theme-"]) .arena-top,
+body.theme-secret-wars .arena-top,
+body:not([class*="theme-"]) .arena-bottom,
+body.theme-secret-wars .arena-bottom {
+    background: #121010 !important;
+    color: #e5b842 !important;
+}
+
+body:not([class*="theme-"]) .arena-floor,
+body.theme-secret-wars .arena-floor {
+    background: repeating-linear-gradient(
+        90deg,
+        #1a1715 0 50px,
+        #2b2520 50px 100px
+    ) !important;
+    border-top: 4px solid #b31217 !important;
+}
+
+body:not([class*="theme-"]) .selection-caption,
+body.theme-secret-wars .selection-caption {
+    background: #121010 !important;
+    color: #e5b842 !important;
+}
+
+body:not([class*="theme-"]) .fighter-name,
+body.theme-secret-wars .fighter-name {
+    background: #b31217 !important;
+    color: #f0e4cc !important;
+}
+
+body:not([class*="theme-"]) .computer-side .fighter-name,
+body.theme-secret-wars .computer-side .fighter-name {
+    background: #121010 !important;
+    color: #e5b842 !important;
+}
+
+/* =========================================
+   2012 AVENGERS (ORIGINAL 6) THEME
+   (Use with value="marvel" / Classic Marvel)
+========================================= */
+
+body.theme-marvel {
+    --main: #b81d24;        /* Iron Man Red */
+    --secondary: #1b4d89;   /* Captain America Blue */
+    --accent: #e8c03c;      /* Iron Man Gold */
+    --paper: #eef2f5;       /* Thor Silver-White */
+    --ink: #111315;         /* Black Widow Black */
+    --arena: #2f5e3b;       /* Hulk Gamma Green */
+    --card: #f7f9fb;        /* Clean Armor White */
+    --button-text: #ffffff;
+}
+
+/* Add subtle Hawkeye purple accent on borders & arena dots */
+body.theme-marvel .arena-background {
+    background-image: radial-gradient(circle, #5b3b7d 1.5px, transparent 2px) !important;
+    background-size: 14px 14px !important;
+}
+
+body.theme-marvel .battle-panel,
+body.theme-marvel .gauntlet-panel {
+    box-shadow: 6px 6px 0 #5b3b7d !important; /* Hawkeye Purple */
+}
+
+/* =========================================
+   2015 SECRET WARS (NO BLUE)
+   (ADD TO THE VERY BOTTOM OF style.css)
+========================================= */
+
+body,
+body.theme-secret-wars {
+    --main: #b31217;        /* Secret Wars Crimson Red */
+    --secondary: #121010;   /* Obsidian Black (no blue) */
+    --accent: #e5b842;      /* Battleworld Metallic Gold */
+    --paper: #f0e4cc;       /* Aged Comic Parchment */
+    --ink: #080707;         /* Heavy Ink Black */
+    --arena: #1c1816;       /* Dark Battleworld Stone */
+    --card: #faf2e1;        /* Bone White Card */
+    --button-text: #ffffff;
+}
+
+body:not([class*="theme-"]) .blue-heading,
+body.theme-secret-wars .blue-heading {
+    background: #121010 !important;
+    color: #e5b842 !important;
+    border-bottom: 4px solid #b31217 !important;
+}
+
+body:not([class*="theme-"]) .arena-top,
+body.theme-secret-wars .arena-top,
+body:not([class*="theme-"]) .arena-bottom,
+body.theme-secret-wars .arena-bottom {
+    background: #121010 !important;
+    color: #e5b842 !important;
+}
+
+body:not([class*="theme-"]) .arena-floor,
+body.theme-secret-wars .arena-floor {
+    background: repeating-linear-gradient(
+        90deg,
+        #1a1715 0 50px,
+        #2b2520 50px 100px
+    ) !important;
+    border-top: 4px solid #b31217 !important;
+}
+
+body:not([class*="theme-"]) .selection-caption,
+body.theme-secret-wars .selection-caption {
+    background: #121010 !important;
+    color: #e5b842 !important;
+}
+
+body:not([class*="theme-"]) .fighter-name,
+body.theme-secret-wars .fighter-name {
+    background: #b31217 !important;
+    color: #f0e4cc !important;
+}
+
+body:not([class*="theme-"]) .computer-side .fighter-name,
+body.theme-secret-wars .computer-side .fighter-name {
+    background: #121010 !important;
+    color: #e5b842 !important;
+}
+
+/* =========================================
+   AVENGERS (2012 — ORIGINAL 6)
+   Uses existing value="marvel" / .theme-marvel
+========================================= */
+
+body.theme-marvel {
+    --main: #b81d24;        /* Iron Man Red */
+    --secondary: #1b4d89;   /* Captain America Blue */
+    --accent: #e8c03c;      /* Iron Man Gold */
+    --paper: #eef2f5;       /* Thor Silver-White */
+    --ink: #111315;         /* Black Widow Black */
+    --arena: #2f5e3b;       /* Hulk Gamma Green */
+    --card: #f7f9fb;        /* Clean Armor White */
+    --button-text: #ffffff;
+}
+
+body.theme-marvel .arena-background {
+    background-image: radial-gradient(circle, #5b3b7d 1.5px, transparent 2px) !important;
+    background-size: 14px 14px !important;
+}
+
+body.theme-marvel .battle-panel,
+body.theme-marvel .gauntlet-panel {
+    box-shadow: 6px 6px 0 #5b3b7d !important; /* Hawkeye Purple */
+}
+
+body.theme-marvel .blue-heading,
+body.theme-marvel .arena-top,
+body.theme-marvel .arena-bottom,
+body.theme-marvel .selection-caption {
+    background: #1b4d89 !important;
+    color: #e8c03c !important;
+}
+
+body.theme-marvel .arena-floor {
+    background: repeating-linear-gradient(
+        90deg,
+        #1b4d89 0 50px,
+        #265fa3 50px 100px
+    ) !important;
+    border-top: 4px solid #111315 !important;
+}
+
+body.theme-marvel .fighter-name {
+    background: #b81d24 !important;
+    color: #ffffff !important;
+}
+
+body.theme-marvel .computer-side .fighter-name {
+    background: #1b4d89 !important;
+    color: #e8c03c !important;
+}
