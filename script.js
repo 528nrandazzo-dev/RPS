@@ -17,7 +17,7 @@ const mysteryImage = "images/mystery.svg";
 
 const characterImages = {
     "CA": "images/CA.png",
-    "Iron Man": "images/Iron Man.png",
+    "Iron Man": "images/Ironman.png",
     "Thanos": "images/Thanos.png",
     "Doctor Doom": "images/Doctor Doom.png"
 };
