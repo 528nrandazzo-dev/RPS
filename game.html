@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,6 +17,92 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Full-screen layout -->
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .comic-page {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .site-nav {
+            flex-shrink: 0;
+        }
+
+        main.container {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .comic-header {
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+
+        .character-selection {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .battle-panel {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .gauntlet-panel {
+            display: none !important;
+        }
+
+        .footer {
+            flex-shrink: 0;
+            padding: 5px;
+        }
+
+        .battle-arena {
+            min-height: 0;
+        }
+
+        .arena-background {
+            min-height: 0;
+        }
+
+        @media (max-width: 768px) {
+            .comic-header {
+                margin-bottom: 3px;
+            }
+
+            .character-grid {
+                gap: 8px;
+            }
+
+            .character-card img {
+                max-height: 75px;
+                object-fit: contain;
+            }
+
+            .footer {
+                padding: 3px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -45,6 +131,7 @@
         <!-- COMIC HEADER -->
         <header class="comic-header">
             <h1 id="greeting">WELCOME, PLAYER!</h1>
+
             <div class="issue-strip">
                 <span>SECRET WARS</span>
                 <span>BATTLEWORLD</span>
@@ -54,6 +141,7 @@
 
         <!-- CHARACTER SELECTION -->
         <section id="characterSelection" class="character-selection">
+
             <div class="character-popup">
 
                 <div class="issue-strip">
@@ -66,32 +154,40 @@
 
                 <div class="character-grid" id="choiceButtons">
 
-                    <button type="button" id="CAbtn" class="character-card"
+                    <button type="button" id="CAbtn"
+                        class="character-card"
                         onclick="startBattle('CA')">
+
                         <img src="images/CA.png" alt="Captain America">
                         <strong>CAPTAIN AMERICA</strong>
                         <small>THE FIRST AVENGER</small>
                         <span class="select-text">SELECT HERO</span>
                     </button>
 
-                    <button type="button" id="IMbtn" class="character-card"
+                    <button type="button" id="IMbtn"
+                        class="character-card"
                         onclick="startBattle('Iron Man')">
+
                         <img src="images/Ironman.png" alt="Iron Man">
                         <strong>IRON MAN</strong>
                         <small>GENIUS. BILLIONAIRE.</small>
                         <span class="select-text">SELECT HERO</span>
                     </button>
 
-                    <button type="button" id="THbtn" class="character-card"
+                    <button type="button" id="THbtn"
+                        class="character-card"
                         onclick="startBattle('Thanos')">
+
                         <img src="images/Thanos.png" alt="Thanos">
                         <strong>THANOS</strong>
                         <small>THE MAD TITAN</small>
                         <span class="select-text">SELECT VILLAIN</span>
                     </button>
 
-                    <button type="button" id="doomBtn" class="character-card doom-card"
+                    <button type="button" id="doomBtn"
+                        class="character-card doom-card"
                         onclick="startBattle('Doctor Doom')" hidden>
+
                         <img src="images/Doctor Doom.png" alt="Doctor Doom">
                         <strong>DOCTOR DOOM</strong>
                         <small>RULER OF LATVERIA</small>
@@ -115,214 +211,4 @@
                 <span>LIVE COMBAT</span>
             </div>
 
-            <!-- SCOREBOARD -->
-            <div class="scoreboard">
-                <div class="score-card">
-                    <h3 id="playerLabel">PLAYER</h3>
-                    <span id="playerScore">0</span>
-                </div>
-
-                <div class="score-versus">VS</div>
-
-                <div class="score-card">
-                    <h3>COMPUTER</h3>
-                    <span id="computerScore">0</span>
-                </div>
-            </div>
-
-            <!-- BATTLE ARENA -->
-            <div id="battleArena" class="battle-arena">
-
-                <div class="arena-top">
-                    <span>MARVEL CHAMPIONSHIP</span>
-                    <span>THE UNIVERSE IS WATCHING!</span>
-                </div>
-
-                <div class="arena-background">
-
-                    <div class="arena-rays"></div>
-                    <div class="arena-stars"></div>
-                    <div class="arena-halftone"></div>
-
-                    <!-- PLAYER -->
-                    <div class="fighter-side player-side">
-                        <div class="fighter-name" id="playerName">PLAYER</div>
-                        <div class="fighter-frame">
-                            <img id="playerImg" src="images/mystery.svg" alt="Player fighter">
-                        </div>
-                    </div>
-
-                    <!-- VERSUS -->
-                    <div class="arena-vs">
-                        <span>VS</span>
-                    </div>
-
-                    <!-- COMPUTER -->
-                    <div class="fighter-side computer-side">
-                        <div class="fighter-name" id="computerName">COMPUTER</div>
-                        <div class="fighter-frame">
-                            <img id="computerImg" src="images/mystery.svg" alt="Computer fighter">
-                        </div>
-                    </div>
-
-                    <!-- EFFECTS -->
-                    <div class="blast-effect"></div>
-                    <div class="dust-effect"></div>
-                    <div class="shield-effect">★</div>
-
-                    <div class="doom-energy">
-                        <span class="doom-burst-word">DOOM!</span>
-                    </div>
-
-                    <div class="action-burst burst-left">POW!</div>
-                    <div class="action-burst burst-right">BAM!</div>
-
-                    <div class="arena-floor"></div>
-
-                </div>
-
-                <div class="arena-bottom">
-                    WHO WILL PREVAIL?
-                </div>
-
-            </div>
-
-            <!-- BATTLE REPORT -->
-            <div class="result-panel">
-                <div class="panel-heading yellow-heading">
-                    BATTLE REPORT
-                </div>
-                <h2 id="roundResult">WAITING FOR BATTLE...</h2>
-            </div>
-
-            <!-- CONTROLS -->
-            <div class="battle-controls">
-                <button type="button" id="nextRoundBtn"
-                    class="new-character-btn"
-                    onclick="nextRound()" hidden>
-                    ↩ PICK NEW CHARACTER
-                </button>
-            </div>
-
-        </section>
-
-        <!-- INFINITY GAUNTLET -->
-        <section class="gauntlet-panel">
-
-            <div class="panel-heading red-heading">
-                <span>03 — THE INFINITY GAUNTLET</span>
-                <span>COLLECT THE STONES</span>
-            </div>
-
-            <div class="gauntlet-content">
-                <h2>THE SIX STONES OF POWER</h2>
-                <p>Collect the stones and unlock the power of the universe.</p>
-
-                <div class="gauntlet-stack">
-
-                    <label class="stones">
-                        <input type="checkbox" id="snap1" disabled>
-                        <span class="stone power-stone"></span>
-                        <span>POWER</span>
-                    </label>
-
-                    <label class="stones">
-                        <input type="checkbox" id="snap2" disabled>
-                        <span class="stone space-stone"></span>
-                        <span>SPACE</span>
-                    </label>
-
-                    <label class="stones">
-                        <input type="checkbox" id="snap3" disabled>
-                        <span class="stone reality-stone"></span>
-                        <span>REALITY</span>
-                    </label>
-
-                    <label class="stones">
-                        <input type="checkbox" id="snap4" disabled>
-                        <span class="stone soul-stone"></span>
-                        <span>SOUL</span>
-                    </label>
-
-                    <label class="stones">
-                        <input type="checkbox" id="snap5" disabled>
-                        <span class="stone time-stone"></span>
-                        <span>TIME</span>
-                    </label>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <h2>AVENGERS ASSEMBLE!</h2>
-        <p>THE END... OR IS IT?</p>
-        <div class="footer-issue">
-            BATTLE CHRONICLES • ISSUE #01
-        </div>
-    </footer>
-
-</div>
-
-<!-- VICTORY POPUP -->
-<div id="winBanner" class="win-banner">
-    <div class="victory-popup">
-
-        <div class="victory-top">
-            <span>MARVEL BATTLE CHRONICLES</span>
-            <span>FINAL ISSUE</span>
-        </div>
-
-        <div class="victory-content">
-            <div class="victory-star">★</div>
-            <h2 id="winMessage">YOU WIN!</h2>
-            <p>THE UNIVERSE HAS A NEW CHAMPION!</p>
-            <div class="victory-explosion">VICTORY!</div>
-
-            <button type="button" id="resetBtn" onclick="showNameChoice()">
-                PLAY AGAIN
-            </button>
-        </div>
-
-        <div class="victory-bottom">
-            TO BE CONTINUED...
-        </div>
-
-    </div>
-</div>
-
-<!-- PLAY AGAIN NAME CHOICE POPUP -->
-<div id="nameChoicePopup" class="name-choice-overlay">
-    <div class="name-choice-box">
-
-        <h2>THE BATTLE IS OVER!</h2>
-        <p>WHAT WILL YOUR NEXT DESTINY BE?</p>
-
-        <button type="button" onclick="keepSameName()">
-            KEEP SAME NAME
-        </button>
-
-        <button type="button" onclick="chooseNewName()">
-            CHOOSE NEW NAME
-        </button>
-
-    </div>
-</div>
-
-<!-- SNAP POPUP -->
-<div id="snapOverlay" class="snap-overlay">
-    <div class="snap-flash"></div>
-    <div class="snap-bubble">SNAP!</div>
-    <div class="snap-caption">
-        THE POWER OF THE INFINITY STONES!
-    </div>
-</div>
-
-<!-- JAVASCRIPT -->
-<script src="script.js"></script>
-
-</body>
-</html>
+           
