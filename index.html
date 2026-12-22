@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -49,9 +50,9 @@
 
         <div class="play-area">
 
-            <a href="game.html" class="play-button">
+            <button type="button" class="play-button" onclick="openNamePopup()">
                 READY TO START!
-            </a>
+            </button>
 
             <label for="rules-toggle" class="how-button">
                 HOW TO PLAY?
@@ -103,25 +104,107 @@
 
     </div>
 
-    <!-- NAME PROMPT & DOCTOR DOOM UNLOCK -->
-    <script>
-        let playerName = prompt("What Is Your Name?");
+    <!-- SECRET WARS NAME PICKER -->
 
-        if (playerName === null || playerName.trim() === "") {
-            playerName = "Spoiled little kid";
+    <div id="namePopup" class="secret-wars-name-overlay">
+
+        <div class="secret-wars-name-box">
+
+            <div class="secret-wars-top">
+                MARVEL MULTIVERSE
+                <span>2015 • SECRET WARS</span>
+            </div>
+
+            <div class="secret-wars-energy"></div>
+
+            <h1>CHOOSE YOUR DESTINY</h1>
+
+            <p class="secret-wars-subtitle">
+                THE BATTLEWORLD REMEMBERS YOU.
+            </p>
+
+            <div class="secret-wars-divider"></div>
+
+            <label for="playerNameInput">
+                ENTER YOUR PLAYER NAME
+            </label>
+
+            <input
+                type="text"
+                id="playerNameInput"
+                maxlength="20"
+                placeholder="ENTER NAME..."
+                autocomplete="off">
+
+            <button
+                type="button"
+                id="confirmNameButton"
+                onclick="savePlayerName()">
+                ENTER BATTLEWORLD
+            </button>
+
+            <button
+                type="button"
+                class="name-cancel-button"
+                onclick="closeNamePopup()">
+                GO BACK
+            </button>
+
+            <div class="secret-wars-bottom">
+                THERE IS ONLY ONE BATTLEWORLD.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NAME PICKER JAVASCRIPT -->
+
+ 
+<script>
+
+    const namePopup = document.getElementById("namePopup");
+    const nameInput = document.getElementById("playerNameInput");
+
+    function openNamePopup() {
+        namePopup.style.display = "flex";
+        nameInput.focus();
+    }
+
+    function closeNamePopup() {
+        namePopup.style.display = "none";
+    }
+
+    function savePlayerName() {
+
+        const playerName = nameInput.value.trim();
+
+        if (!playerName) {
+            nameInput.placeholder = "A NAME IS REQUIRED!";
+            nameInput.focus();
+            return;
         }
 
-        // Save the name so game.html can use it too
         localStorage.setItem("playerName", playerName);
 
-        const normalizedName = playerName.trim().toLowerCase();
-        const doomCard = document.getElementById("doomCard");
+        window.location.href = "game.html";
+    }
 
-        // Only show Doctor Doom on the front page if the name is "doctor doom"
-        if (doomCard && normalizedName === "doctor doom") {
-            doomCard.hidden = false;
+    nameInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            savePlayerName();
         }
-    </script>
+    });
+
+    // Automatically open the name picker after choosing a new name
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get("changeName") === "true") {
+        openNamePopup();
+    }
+
+</script>
+
 
 </body>
 </html>

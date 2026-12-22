@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Avengers Battle World</title>
 
     <!-- Bootstrap -->
@@ -28,7 +28,6 @@
         <a href="title.html" class="navbar-brand">MARVEL</a>
         <span class="nav-tag">AVENGERS BATTLE WORLD</span>
 
-        <!-- COMPACT THEME SELECTOR -->
         <div class="theme-control">
             <label for="themeSelect">THEME:</label>
             <select id="themeSelect" aria-label="Select Color Theme">
@@ -53,9 +52,8 @@
             </div>
         </header>
 
-        <!-- CHARACTER SELECTION POPUP -->
+        <!-- CHARACTER SELECTION -->
         <section id="characterSelection" class="character-selection">
-
             <div class="character-popup">
 
                 <div class="issue-strip">
@@ -64,65 +62,39 @@
                 </div>
 
                 <h2>CHOOSE YOUR FIGHTER!</h2>
-
                 <p>SELECT YOUR CHAMPION AND ENTER THE BATTLE.</p>
 
                 <div class="character-grid" id="choiceButtons">
 
-                    <!-- CAPTAIN AMERICA -->
-                    <button type="button"
-                        id="CAbtn"
-                        class="character-card"
+                    <button type="button" id="CAbtn" class="character-card"
                         onclick="startBattle('CA')">
-
                         <img src="images/CA.png" alt="Captain America">
-
                         <strong>CAPTAIN AMERICA</strong>
                         <small>THE FIRST AVENGER</small>
-
                         <span class="select-text">SELECT HERO</span>
                     </button>
 
-                    <!-- IRON MAN -->
-                    <button type="button"
-                        id="IMbtn"
-                        class="character-card"
+                    <button type="button" id="IMbtn" class="character-card"
                         onclick="startBattle('Iron Man')">
-
                         <img src="images/Ironman.png" alt="Iron Man">
-
                         <strong>IRON MAN</strong>
                         <small>GENIUS. BILLIONAIRE.</small>
-
                         <span class="select-text">SELECT HERO</span>
                     </button>
 
-                    <!-- THANOS -->
-                    <button type="button"
-                        id="THbtn"
-                        class="character-card"
+                    <button type="button" id="THbtn" class="character-card"
                         onclick="startBattle('Thanos')">
-
                         <img src="images/Thanos.png" alt="Thanos">
-
                         <strong>THANOS</strong>
                         <small>THE MAD TITAN</small>
-
                         <span class="select-text">SELECT VILLAIN</span>
                     </button>
 
-                    <!-- DOCTOR DOOM -->
-                    <button type="button"
-                        id="doomBtn"
-                        class="character-card doom-card"
-                        onclick="startBattle('Doctor Doom')"
-                        hidden>
-
+                    <button type="button" id="doomBtn" class="character-card doom-card"
+                        onclick="startBattle('Doctor Doom')" hidden>
                         <img src="images/Doctor Doom.png" alt="Doctor Doom">
-
                         <strong>DOCTOR DOOM</strong>
                         <small>RULER OF LATVERIA</small>
-
                         <span class="select-text">SECRET CHARACTER</span>
                     </button>
 
@@ -145,7 +117,6 @@
 
             <!-- SCOREBOARD -->
             <div class="scoreboard">
-
                 <div class="score-card">
                     <h3 id="playerLabel">PLAYER</h3>
                     <span id="playerScore">0</span>
@@ -157,7 +128,6 @@
                     <h3>COMPUTER</h3>
                     <span id="computerScore">0</span>
                 </div>
-
             </div>
 
             <!-- BATTLE ARENA -->
@@ -225,17 +195,14 @@
                 <h2 id="roundResult">WAITING FOR BATTLE...</h2>
             </div>
 
-<!-- CONTROLS -->
-<div class="battle-controls">
-    <button
-        type="button"
-        id="nextRoundBtn"
-        class="new-character-btn"
-        onclick="nextRound()"
-        hidden>
-        ↩ PICK NEW CHARACTER
-    </button>
-</div>
+            <!-- CONTROLS -->
+            <div class="battle-controls">
+                <button type="button" id="nextRoundBtn"
+                    class="new-character-btn"
+                    onclick="nextRound()" hidden>
+                    ↩ PICK NEW CHARACTER
+                </button>
+            </div>
 
         </section>
 
@@ -248,7 +215,6 @@
             </div>
 
             <div class="gauntlet-content">
-
                 <h2>THE SIX STONES OF POWER</h2>
                 <p>Collect the stones and unlock the power of the universe.</p>
 
@@ -285,9 +251,7 @@
                     </label>
 
                 </div>
-
             </div>
-
         </section>
 
     </main>
@@ -305,7 +269,6 @@
 
 <!-- VICTORY POPUP -->
 <div id="winBanner" class="win-banner">
-
     <div class="victory-popup">
 
         <div class="victory-top">
@@ -318,7 +281,8 @@
             <h2 id="winMessage">YOU WIN!</h2>
             <p>THE UNIVERSE HAS A NEW CHAMPION!</p>
             <div class="victory-explosion">VICTORY!</div>
-            <button type="button" id="resetBtn" onclick="resetGame()">
+
+            <button type="button" id="resetBtn" onclick="showNameChoice()">
                 PLAY AGAIN
             </button>
         </div>
@@ -328,7 +292,24 @@
         </div>
 
     </div>
+</div>
 
+<!-- PLAY AGAIN NAME CHOICE POPUP -->
+<div id="nameChoicePopup" class="name-choice-overlay">
+    <div class="name-choice-box">
+
+        <h2>THE BATTLE IS OVER!</h2>
+        <p>WHAT WILL YOUR NEXT DESTINY BE?</p>
+
+        <button type="button" onclick="keepSameName()">
+            KEEP SAME NAME
+        </button>
+
+        <button type="button" onclick="chooseNewName()">
+            CHOOSE NEW NAME
+        </button>
+
+    </div>
 </div>
 
 <!-- SNAP POPUP -->
