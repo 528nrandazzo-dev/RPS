@@ -4,291 +4,301 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Avengers Battle World</title>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="title.css">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Full-screen layout: ORIGINAL CSS -->
-    <style>
-        html, body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-        }
-
-        .comic-page {
-            width: 100%;
-            height: 100vh;
-            height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .site-nav {
-            flex-shrink: 0;
-        }
-
-        main.container {
-            flex: 1;
-            min-height: 0;
-            width: 100%;
-            max-width: 1200px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .comic-header {
-            flex-shrink: 0;
-            margin-bottom: 6px;
-        }
-
-        .character-selection {
-            flex: 1;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .battle-panel {
-            flex: 1;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .gauntlet-panel {
-            display: none !important;
-        }
-
-        .footer {
-            flex-shrink: 0;
-            padding: 5px;
-        }
-
-        .battle-arena {
-            min-height: 0;
-        }
-
-        .arena-background {
-            min-height: 0;
-        }
-
-        @media (max-width: 768px) {
-            .comic-header {
-                margin-bottom: 3px;
-            }
-
-            .character-grid {
-                gap: 8px;
-            }
-
-            .character-card img {
-                max-height: 75px;
-                object-fit: contain;
-            }
-
-            .footer {
-                padding: 3px;
-            }
-        }
-    </style>
-
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Black+Ops+One&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="comic-page">
+    <div class="comic-cover">
 
-    <!-- NAVBAR -->
-    <nav class="site-nav">
+        <!-- TOP NAVIGATION -->
 
-        <a href="title.html" class="navbar-brand">MARVEL</a>
+        <nav class="top-bar">
+            <div class="nav-title">AVENGERS BATTLE WORLD</div>
+        </nav>
 
-        <span class="nav-tag">AVENGERS BATTLE WORLD</span>
+        <!-- CHARACTERS -->
 
-        <div class="theme-control">
+        <div class="character-art">
 
-            <label for="themeSelect">THEME:</label>
+            <div class="character ironman-card">
+                <img src="images/Ironman.png" alt="Iron Man">
+            </div>
 
-            <select id="themeSelect" aria-label="Select Color Theme">
+            <div class="character captain-card">
+                <img src="images/CA.png" alt="Captain America">
+            </div>
 
-                <option value="secret-wars">SECRET WARS</option>
-                <option value="midnight">MIDNIGHT</option>
-                <option value="marvel">CLASSIC AVENGERS</option>
-                <option value="cosmic">COSMIC</option>
-                <option value="latveria">LATVERIA</option>
+            <div class="character thanos-card">
+                <img src="images/Thanos.png" alt="Thanos">
+            </div>
 
-            </select>
+            <!-- DOCTOR DOOM (Hidden until unlocked) -->
+
+            <div class="character doom-card" id="doomCard" hidden>
+                <img src="images/Doctor Doom.png" alt="Doctor Doom">
+            </div>
 
         </div>
 
-    </nav>
+        <!-- BUTTONS -->
 
+        <div class="play-area">
 
-    <main class="container">
+            <button type="button" class="play-button" onclick="openNamePopup()">
+                READY TO START!
+            </button>
 
-        <!-- COMIC HEADER -->
-        <header class="comic-header">
+            <label for="rules-toggle" class="how-button">
+                HOW TO PLAY?
+            </label>
 
-            <h1 id="greeting">WELCOME, PLAYER!</h1>
+        </div>
 
-            <div class="issue-strip">
-                <span>SECRET WARS</span>
-                <span>BATTLEWORLD</span>
-                <span>ISSUE #001</span>
-            </div>
+        <!-- RULES POPUP -->
 
-        </header>
+        <input type="checkbox" id="rules-toggle">
 
+        <div class="rules-overlay">
 
-        <!-- CHARACTER SELECTION -->
-        <section id="characterSelection" class="character-selection">
+            <div class="rules-box">
 
-            <div class="character-popup">
+                <label for="rules-toggle" class="close-button">X</label>
 
-                <div class="issue-strip">
-                    <span>AVENGERS BATTLE CHRONICLES</span>
-                    <span>ISSUE #01</span>
-                </div>
+                <h2>HOW TO PLAY!</h2>
 
-                <h2>CHOOSE YOUR FIGHTER!</h2>
+                <p class="rules-intro">
+                    THREE HEROES. THREE MATCHUPS. ONE WINNER.
+                </p>
 
-                <p>SELECT YOUR CHAMPION AND ENTER THE BATTLE.</p>
+                <div class="matchup">
 
+                    <h3>IRON MAN <span>BEATS</span> THANOS</h3>
 
-                <div class="character-grid" id="choiceButtons">
+                    <p>
+                        Iron Man's intelligence and advanced armor give him the advantage against Thanos.
+                    </p>
 
-                    <!-- CAPTAIN AMERICA -->
-                    <button type="button"
-                        id="CAbtn"
-                        class="character-card"
-                        onclick="startBattle('CA')">
-
-                        <img src="images/CA.png" alt="Captain America">
-
-                        <strong>CAPTAIN AMERICA</strong>
-
-                        <small>THE FIRST AVENGER</small>
-
-                        <span class="select-text">SELECT HERO</span>
-
-                    </button>
-
-
-                    <!-- IRON MAN -->
-                    <button type="button"
-                        id="IMbtn"
-                        class="character-card"
-                        onclick="startBattle('Iron Man')">
-
-                        <img src="images/Ironman.png" alt="Iron Man">
-
-                        <strong>IRON MAN</strong>
-
-                        <small>GENIUS. BILLIONAIRE.</small>
-
-                        <span class="select-text">SELECT HERO</span>
-
-                    </button>
-
-
-                    <!-- THANOS -->
-                    <button type="button"
-                        id="THbtn"
-                        class="character-card"
-                        onclick="startBattle('Thanos')">
-
-                        <img src="images/Thanos.png" alt="Thanos">
-
-                        <strong>THANOS</strong>
-
-                        <small>THE MAD TITAN</small>
-
-                        <span class="select-text">SELECT VILLAIN</span>
-
-                    </button>
-
-
-                    <!-- DOCTOR DOOM -->
-                    <button type="button"
-                        id="doomBtn"
-                        class="character-card doom-card"
-                        onclick="startBattle('Doctor Doom')"
-                        hidden>
-
-                        <img src="images/Doctor Doom.png" alt="Doctor Doom">
-
-                        <strong>DOCTOR DOOM</strong>
-
-                        <small>RULER OF LATVERIA</small>
-
-                        <span class="select-text">SECRET CHARACTER</span>
-
-                    </button>
+                    <small>INSPIRED BY: AVENGERS: ENDGAME</small>
 
                 </div>
 
+                <div class="matchup">
 
-                <div class="selection-caption">
-                    ★ CHOOSE WISELY. THE UNIVERSE IS WATCHING! ★
+                    <h3>THANOS <span>BEATS</span> CAPTAIN AMERICA</h3>
+
+                    <p>
+                        Thanos' incredible strength and durability overpower Captain America's fighting skills.
+                    </p>
+
+                    <small>INSPIRED BY: AVENGERS: ENDGAME</small>
+
                 </div>
+
+                <div class="matchup">
+
+                    <h3>CAPTAIN AMERICA <span>BEATS</span> IRON MAN</h3>
+
+                    <p>
+                        Captain America's shield and determination give him the edge over Iron Man.
+                    </p>
+
+                    <small>INSPIRED BY: CAPTAIN AMERICA: CIVIL WAR</small>
+
+                </div>
+
+                <p class="rules-footer">
+                    FIRST TO 3 WINS TAKES THE BATTLE!
+                </p>
 
             </div>
 
-        </section>
+        </div>
+
+    </div>
 
 
-        <!-- BATTLE PANEL -->
-        <section class="battle-panel" id="battlePanel">
+    <!-- SECRET WARS NAME PICKER -->
 
-            <div class="panel-heading blue-heading">
+    <div id="namePopup" class="secret-wars-name-overlay">
 
-                <span>02 — THE BATTLE ARENA</span>
+        <div class="secret-wars-name-box">
 
-                <span>LIVE COMBAT</span>
-
+            <div class="secret-wars-top">
+                MARVEL MULTIVERSE
+                <span>2015 • SECRET WARS</span>
             </div>
 
+            <div class="secret-wars-energy"></div>
 
-            <!-- SCOREBOARD -->
-            <div class="scoreboard">
+            <h1>CHOOSE YOUR DESTINY</h1>
 
-                <div class="player-score">
+            <p class="secret-wars-subtitle">
+                THE BATTLEWORLD REMEMBERS YOU.
+            </p>
 
-                    <span id="playerLabel">PLAYER</span>
+            <div class="secret-wars-divider"></div>
 
-                    <strong id="playerScore">0</strong>
+            <label for="playerNameInput">
+                ENTER YOUR PLAYER NAME
+            </label>
 
-                </div>
+            <input
+                type="text"
+                id="playerNameInput"
+                maxlength="20"
+                placeholder="ENTER NAME..."
+                autocomplete="off">
 
-                <div class="score-divider">VS</div>
+            <button
+                type="button"
+                id="confirmNameButton"
+                onclick="savePlayerName()">
 
-                <div class="computer-score">
+                ENTER BATTLEWORLD
 
-                    <span>COMPUTER</span>
+            </button>
 
-                    <strong id="computerScore">0</strong>
+            <button
+                type="button"
+                class="name-cancel-button"
+                onclick="closeNamePopup()">
 
-                </div>
+                GO BACK
 
+            </button>
+
+            <div class="secret-wars-bottom">
+                THERE IS ONLY ONE BATTLEWORLD.
             </div>
 
+        </div>
 
-            <!-- BATTLE ARENA -->
-            <div class="battle-arena">
+    </div>
 
-                <div class="arena-background">
 
-                    <!-- PLAYER CHARACTER -->
-                    <div class
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const namePopup = document.getElementById("namePopup");
+
+        const nameInput = document.getElementById("playerNameInput");
+
+        const doomCard = document.getElementById("doomCard");
+
+
+        // CHECK IF DOCTOR DOOM IS UNLOCKED
+
+        function checkDoctorDoom() {
+
+            const savedName =
+                localStorage.getItem("playerName") || "";
+
+            if (savedName.trim().toLowerCase() === "doctor doom") {
+
+                doomCard.hidden = false;
+
+            } else {
+
+                doomCard.hidden = true;
+
+            }
+
+        }
+
+
+        // OPEN NAME POPUP
+
+        function openNamePopup() {
+
+            namePopup.style.display = "flex";
+
+            nameInput.focus();
+
+        }
+
+
+        // CLOSE NAME POPUP
+
+        function closeNamePopup() {
+
+            namePopup.style.display = "none";
+
+        }
+
+
+        // SAVE PLAYER NAME
+
+        function savePlayerName() {
+
+            const playerName = nameInput.value.trim();
+
+            if (!playerName) {
+
+                nameInput.placeholder = "A NAME IS REQUIRED!";
+
+                nameInput.focus();
+
+                return;
+
+            }
+
+
+            // SAVE PLAYER NAME
+
+            localStorage.setItem("playerName", playerName);
+
+
+            // CHECK DOCTOR DOOM
+
+            checkDoctorDoom();
+
+
+            // GO TO GAME PAGE
+
+            window.location.href = "game.html";
+
+        }
+
+
+        // ENTER KEY SUPPORT
+
+        nameInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                savePlayerName();
+
+            }
+
+        });
+
+
+        // AUTOMATICALLY OPEN NAME PICKER AFTER CHANGING NAME
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        if (urlParams.get("changeName") === "true") {
+
+            openNamePopup();
+
+        }
+
+
+        // CHECK DOCTOR DOOM WHEN PAGE LOADS
+
+        checkDoctorDoom();
+
+
+    </script>
+
+</body>
+</html>
+```
